@@ -38,7 +38,7 @@ function Shell() {
           <Route path="/insights" element={<InsightsPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/portfolio" element={<TerraEcoPortfolio />} />
-          {/* <Route path="/newsolution" element={<Solutions />} /> */}
+          <Route path="/newsolution" element={<Solutions />} />
           <Route path="*" element={<HomePage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy/>} />
            <Route path="/terms-of-service" element={<TermsAndConditions />} />
