@@ -1,6 +1,7 @@
 export const solutions = [
   {
     number: "01",
+    slug: "energy-efficiency",
     title: "Energy Efficiency",
     description:
       "Optimize industrial energy consumption through intelligent heating, cooling, pumping and heat recovery systems.",
@@ -9,6 +10,7 @@ export const solutions = [
   },
   {
     number: "02",
+    slug: "integrated-building-management",
     title: "Integrated Building Management",
     description:
       "Intelligent building systems designed to monitor, manage and optimize operational performance.",
@@ -17,6 +19,7 @@ export const solutions = [
   },
   {
     number: "03",
+    slug: "digital-solutions-automation",
     title: "Digital Solutions & Automation",
     description:
       "Digital transformation and industrial automation solutions built around Industry 4.0.",
@@ -25,6 +28,7 @@ export const solutions = [
   },
   {
     number: "04",
+    slug: "pre-fabricated-structures",
     title: "Pre-fabricated Structures",
     description:
       "Customized MS and SS structures for industrial facilities, equipment and infrastructure.",
@@ -33,6 +37,7 @@ export const solutions = [
   },
   {
     number: "05",
+    slug: "press-components",
     title: "Press Components",
     description:
       "Customized steel metal press components designed for industrial applications.",
@@ -41,6 +46,7 @@ export const solutions = [
   },
   {
     number: "06",
+    slug: "solar-wind-power",
     title: "Solar & Wind Power",
     description:
       "Renewable energy solutions through multi-megawatt supply and rooftop solar projects.",
@@ -49,6 +55,7 @@ export const solutions = [
   },
   {
     number: "07",
+    slug: "energy-audits",
     title: "Energy Audits",
     description:
       "Specific and comprehensive energy audits for industrial and commercial facilities.",
@@ -57,6 +64,7 @@ export const solutions = [
   },
   {
     number: "08",
+    slug: "sustainability-management",
     title: "Sustainability Management",
     description:
       "Carbon footprint, ISO 50001 and environment and social impact assessment services.",
