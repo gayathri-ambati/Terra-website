@@ -120,6 +120,7 @@
 
 
 
+
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
@@ -133,6 +134,7 @@ import {
   Newspaper,
   Menu,
   X,
+  Briefcase,
 } from "lucide-react";
 
 import logo from "../assets/logo.avif";
@@ -141,6 +143,7 @@ const NAV = [
   { to: "/about", label: "About", icon: Leaf },
   { to: "/solutions", label: "Solutions", icon: Lightbulb },
   { to: "/insights", label: "Insights", icon: Newspaper },
+  { to: "/portfolio", label: "Portfolio", icon: Briefcase }, 
   { to: "/impact", label: "Impact", icon: BarChart3 },
   { to: "/projects", label: "Projects", icon: FolderKanban },
   { to: "/agriculture", label: "Transform", icon: Sprout },

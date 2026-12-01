@@ -15,6 +15,8 @@ import { usePageMeta, useScrollTopOnNav } from '@/lib/meta';
 import WhatsAppButton from '@/WhatsAppButton';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsAndConditions from './pages/TermsAndConditions';
+import Solutions from './pages/NewSolutions';
+import TerraEcoPortfolio from './pages/TerraEcoPortfolio';
 
 function Shell() {
   const { pathname } = useLocation();
@@ -35,6 +37,8 @@ function Shell() {
           <Route path="/projects/:slug" element={<CaseStudyPage />} />
           <Route path="/insights" element={<InsightsPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/portfolio" element={<TerraEcoPortfolio />} />
+          {/* <Route path="/newsolution" element={<Solutions />} /> */}
           <Route path="*" element={<HomePage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy/>} />
            <Route path="/terms-of-service" element={<TermsAndConditions />} />

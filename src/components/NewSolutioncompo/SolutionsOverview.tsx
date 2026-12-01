@@ -1,0 +1,86 @@
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { solutions } from "../NewSolutioncompo/solutionsData";
+
+export function SolutionsOverview() {
+  return (
+    <section
+      id="solutions-overview"
+      className="bg-[#F7F7F2] py-24 md:py-32"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
+        <div className="mb-16 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <div>
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-[#467754]">
+              Our Solutions
+            </p>
+
+            <h2 className="max-w-3xl text-4xl font-medium leading-tight text-[#172B20] sm:text-5xl lg:text-6xl">
+              Eight disciplines.
+              <br />
+              <span className="text-[#64836B]">
+                One engineering vision.
+              </span>
+            </h2>
+          </div>
+
+          <p className="max-w-md text-base leading-8 text-[#66736A]">
+            From energy efficiency and automation to
+            renewable power and sustainability, we
+            deliver integrated engineering solutions.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
+          {solutions.map((item, index) => (
+            <motion.a
+              key={item.number}
+              href="#other-solutions"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ delay: index * 0.06 }}
+              className={`group relative min-h-[340px] overflow-hidden ${
+                index === 0 || index === 5
+                  ? "lg:col-span-7"
+                  : index === 1 || index === 6
+                    ? "lg:col-span-5"
+                    : "lg:col-span-4"
+              }`}
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-[#071910]/90 via-[#071910]/20 to-transparent" />
+
+              <div className="absolute left-6 top-6 flex h-10 w-10 items-center justify-center border border-white/40 text-sm text-white">
+                {item.number}
+              </div>
+
+              <div className="absolute bottom-0 left-0 right-0 p-7 md:p-9">
+                <h3 className="max-w-md text-2xl font-medium text-white sm:text-3xl">
+                  {item.title}
+                </h3>
+
+                <p className="mt-4 max-w-lg text-sm leading-7 text-white/70">
+                  {item.description}
+                </p>
+
+                <div className="mt-6 flex items-center gap-3 text-sm font-medium text-[#B4D5B4]">
+                  Explore solution
+                  <ArrowUpRight
+                    size={18}
+                    className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                  />
+                </div>
+              </div>
+            </motion.a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

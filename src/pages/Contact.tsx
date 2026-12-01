@@ -177,7 +177,7 @@ export function ContactPage() {
                   </span>
                   <div>
                     <span className="block text-xs uppercase tracking-wider text-ivory/50">Call</span>
-                    <span className="mt-1 block text-sm">+91 (0) 422 000 0000</span>
+                    <span className="mt-1 block text-sm">+91 91106 92701</span>
                   </div>
                 </li>
               </ul>
