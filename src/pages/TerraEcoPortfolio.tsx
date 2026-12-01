@@ -868,8 +868,8 @@
 
 
 import React from "react";
+import terraLogo from "../assets/logo.avif";
 
-/* Terra Ecopreneurs LLP — refined visual presentation */
 
 const imageCollection: Record<string, string> = {
   "ahu106-rooftop": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1800&q=85",
@@ -1506,12 +1506,19 @@ export default function TerraEcoPortfolio() {
         </div>
 
         <div className="rounded-3xl p-8 text-white shadow-2xl md:p-10" style={{ background: "linear-gradient(150deg,#1B7FB8,#0f5a83 65%,#0E2A26)" }}>
-          <div className="flex items-center gap-3">
-            <span className="rounded-full bg-white p-1.5">
-              <Logo />
-            </span>
-            <h2 className="tx-head text-2xl font-bold">Start with a site visit</h2>
-          </div>
+  <div className="flex items-center gap-5">
+  <span className="flex h-[100px] w-[100px] shrink-0 items-center justify-center">
+    <img
+      src={terraLogo}
+      alt="Terra Ecopreneurs LLP"
+      className="h-full w-full object-contain"
+    />
+  </span>
+
+  <h2 className="tx-head text-2xl font-bold leading-tight text-white md:text-[28px]">
+    Start with a site visit
+  </h2>
+</div>
 
           <p className="mt-5 leading-relaxed text-white/85">
             Let's identify opportunities to reduce energy consumption, improve operational performance and
