@@ -25,6 +25,7 @@ import PressComponentsPage from './pages/solutions/PressComponentsPage';
 import SolarWindPage from './pages/solutions/SolarWindPage';
 import EnergyAuditsPage from './pages/solutions/EnergyAuditsPage';
 import SustainabilityPage from './pages/solutions/SustainabilityPage';
+import VoiceAgent from "@/components/VoiceAgent/VoiceAgent"
 
 function Shell() {
   const { pathname } = useLocation();
@@ -65,6 +66,7 @@ function Shell() {
       </div>
       <Footer />
       <WhatsAppButton />
+      <VoiceAgent />
     </div>
   );
 }

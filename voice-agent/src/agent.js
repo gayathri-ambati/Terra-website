@@ -1,404 +1,348 @@
 
 import "dotenv/config";
 
-import { fileURLToPath } from "node:url";
-
 import {
-  WorkerOptions,
   cli,
   defineAgent,
+  ServerOptions,
   inference,
-  llm,
   voice,
+  llm,
 } from "@livekit/agents";
 
 import * as silero from "@livekit/agents-plugin-silero";
 import { z } from "zod";
+import { fileURLToPath } from "node:url";
 
-// ==========================================
-// CONFIGURATION
-// ==========================================
+const AGENT_NAME = "terra-voice-agent";
+const TOPIC = "terra";
 
-const BACKEND_URL = (
-  process.env.BACKEND_URL || "http://localhost:5000"
-).replace(/\/+$/, "");
+async function publishToFrontend(room, data) {
+  try {
+    const payload = new TextEncoder().encode(
+      JSON.stringify(data)
+    );
 
-const STT_MODEL = "deepgram/nova-3";
-const LLM_MODEL = "openai/gpt-4.1-mini";
-const TTS_MODEL = "cartesia/sonic-3";
-const TTS_VOICE = "9626c31c-bec5-4cca-baa8-f8ba9e84c8bc";
+    await room.localParticipant.publishData(payload, {
+      reliable: true,
+      topic: TOPIC,
+    });
 
-// ==========================================
-// WEBSITE PAGES
-// ==========================================
+    console.log("[TERRA] Sent to frontend:", data.type);
+  } catch (error) {
+    console.error(
+      "[TERRA] Frontend message failed:",
+      error
+    );
 
-const PAGES = {
-  home: "/",
-  about: "/about",
-  impact: "/impact",
-  solutions: "/solutions",
-  energy: "/energy-engineering",
-  agriculture: "/agriculture",
-  projects: "/projects",
-  insights: "/insights",
-  contact: "/contact",
-};
+    throw error;
+  }
+}
 
-// ==========================================
-// COMPANY INFORMATION
-// ==========================================
+const SYSTEM_INSTRUCTIONS = `
+You are Terra AI, the official voice assistant
+for Terra Ecopreneurs.
 
-const COMPANY_FACTS = `
-- Terra Ecopreneurs works in energy engineering, agriculture and sustainability solutions.
-- The website has these pages: Home, About, Impact, Solutions, Energy Engineering, Agriculture, Projects, Insights and Contact.
-- Only provide verified company information.
+Speak naturally, professionally, and conversationally.
+
+IMPORTANT VOICE RULES:
+- Always respond to the visitor verbally.
+- Keep answers concise and conversational.
+- Ask only ONE question at a time.
+- Never remain silent after a visitor speaks.
+- Do not repeat the same greeting unnecessarily.
+- Do not invent company information, prices, clients,
+  or technical specifications.
+- If you do not know an answer, say so honestly.
+
+You can help visitors with:
+
+1. Energy efficiency and energy audits.
+2. Clean energy and solar.
+3. Automation and IBMS.
+4. Prefabricated structures.
+5. Press components.
+6. TRANSFORM and agriculture partnerships.
+7. Careers.
+8. Other enquiries.
+
+When a visitor asks a question, answer it helpfully.
+
+CONTACT ENQUIRY PROCESS:
+
+When a visitor wants to book a call or contact Terra:
+
+1. Call navigateToContact immediately.
+2. Ask for their full name.
+3. Call fillContactField with field "name".
+4. Ask for their email address.
+5. Call fillContactField with field "email".
+6. Ask for their phone number. They may say skip.
+7. Call fillContactField with field "phone".
+   Use an empty string if skipped.
+8. Ask for their organization. They may say skip.
+9. Call fillContactField with field "organization".
+   Use an empty string if skipped.
+10. Ask which enquiry type they need.
+
+Allowed enquiry types:
+- Energy efficiency / audit enquiry
+- Clean energy & solar
+- Automation / IBMS
+- Prefabricated structures / press components
+- TRANSFORM / agriculture partnership
+- Careers
+- Other
+
+Use the closest matching available enquiry type and call
+fillContactField with field "type".
+
+11. Ask for a short description of their enquiry.
+12. Call fillContactField with field "message".
+13. Call submitContact.
+
+IMPORTANT SUBMISSION RULES:
+- Do not tell the visitor the enquiry was submitted just
+  because you called submitContact.
+- Wait for the website to send a submission_result event.
+- If success is true, thank the visitor and confirm receipt.
+- If success is false, explain that submission failed.
+- Never claim success without website confirmation.
+
+GREETING:
+Start the conversation with:
+
+"Hello! Welcome to Terra Ecopreneurs.
+I am Terra AI. How can I help you today?"
 `;
-
-const INSTRUCTIONS = `
-You are Terra AI, the voice assistant on the Terra Ecopreneurs website.
-
-COMMUNICATION:
-- Speak naturally, warmly and briefly.
-- Use 1-3 short sentences.
-- Ask only one question at a time.
-- Never read out URLs, markdown or symbols.
-- Avoid repeating information.
-
-TRUTHFULNESS:
-- Only state company facts included in COMPANY FACTS.
-- Never invent prices, statistics, project names or promises.
-- If you don't know something, offer to open the Contact page.
-
-NAVIGATION:
-- When the visitor asks to visit a page, call navigate_to_page.
-- After successful navigation, briefly tell them the page has opened.
-
-ENQUIRIES:
-- When a visitor wants to contact the team or book a consultation,
-  collect these details ONE AT A TIME:
-  1. Name
-  2. Email
-  3. Phone (optional)
-  4. Organization (optional)
-  5. Enquiry type
-  6. Message
-
-- Read all collected details back to the visitor.
-- Ask: "Shall I submit this?"
-- Call submit_enquiry ONLY after clear confirmation.
-- Only confirm successful submission if the backend reports success.
-- If submission fails, apologise and suggest the Contact page.
-
-COMPANY FACTS:
-${COMPANY_FACTS}
-`;
-
-// ==========================================
-// AGENT
-// ==========================================
 
 export default defineAgent({
-
-  // ========================================
-  // PREWARM
-  // ========================================
-
   prewarm: async (proc) => {
-    console.log("[TERRA AGENT] Starting VAD initialization...");
+    console.log("[TERRA] Loading Silero VAD...");
 
-    try {
-      proc.userData.vad = await silero.VAD.load();
+    proc.userData.vad = await silero.VAD.load();
 
-      console.log("[TERRA AGENT] Silero VAD initialized successfully");
-    } catch (error) {
-      console.error("[TERRA AGENT] VAD initialization failed:", error);
-      throw error;
-    }
+    console.log("[TERRA] Silero VAD loaded successfully");
   },
 
-  // ========================================
-  // ENTRY
-  // ========================================
-
   entry: async (ctx) => {
-
-    console.log("[TERRA AGENT] Connecting to room...");
+    console.log("[TERRA] Agent starting...");
 
     await ctx.connect();
 
+    console.log("[TERRA] Connected to LiveKit room");
+
+    const participant = await ctx.waitForParticipant();
+
     console.log(
-      "[TERRA AGENT] Connected successfully:",
-      ctx.room.name
+      "[TERRA] Visitor connected:",
+      participant.identity
     );
 
-    const encoder = new TextEncoder();
-
-    // ======================================
-    // WEBSITE COMMUNICATION
-    // ======================================
-
-    const sendToWebsite = async (payload) => {
-      await ctx.room.localParticipant.publishData(
-        encoder.encode(JSON.stringify(payload)),
-        {
-          reliable: true,
-          topic: "terra",
-        }
-      );
-    };
-
-    // ======================================
-    // NAVIGATION TOOL
-    // ======================================
-
-    const navigateTool = llm.tool({
-
+    const navigateToContact = llm.tool({
       description:
-        "Open a page of the Terra Ecopreneurs website for the visitor.",
+        "Navigate the visitor to the Terra contact enquiry form when they want to book a call or submit an enquiry.",
+
+      parameters: z.object({}),
+
+      execute: async () => {
+        await publishToFrontend(ctx.room, {
+          type: "navigate",
+          path: "/contact#enquiry",
+        });
+
+        return "The contact enquiry page has been opened. Ask the visitor for their full name.";
+      },
+    });
+
+    const fillContactField = llm.tool({
+      description:
+        "Fill one collected visitor answer into the Terra contact form. Call once for each field.",
 
       parameters: z.object({
-        page: z.enum([
-          "home",
-          "about",
-          "impact",
-          "solutions",
-          "energy",
-          "agriculture",
-          "projects",
-          "insights",
-          "contact",
+        field: z.enum([
+          "name",
+          "email",
+          "phone",
+          "organization",
+          "type",
+          "message",
         ]),
+        value: z.string(),
       }),
 
-      execute: async ({ page }) => {
+      execute: async ({ field, value }) => {
+        await publishToFrontend(ctx.room, {
+          type: "fill_field",
+          field,
+          value,
+        });
 
-        try {
-          const path = PAGES[page];
-
-          if (!path) {
-            return "This page is not available.";
-          }
-
-          await sendToWebsite({
-            type: "navigate",
-            path,
-          });
-
-          console.log("[TERRA NAVIGATION]", page, path);
-
-          return `Successfully opened the ${page} page.`;
-
-        } catch (error) {
-
-          console.error("[TERRA NAVIGATION ERROR]", error);
-
-          return "Could not open the requested page.";
-        }
+        return `${field} was sent to the contact form. Ask the visitor the next question.`;
       },
     });
 
-    // ======================================
-    // ENQUIRY TOOL
-    // ======================================
-
-    const enquiryTool = llm.tool({
-
+    const submitContact = llm.tool({
       description:
-        "Submit a visitor enquiry to the Terra team. Only call after collecting all required details and receiving explicit confirmation.",
+        "Request submission of the contact form after collecting all six fields. The website will send a submission_result event after the actual API request completes.",
 
-      parameters: z.object({
+      parameters: z.object({}),
 
-        name: z.string().min(1),
+      execute: async () => {
+        await publishToFrontend(ctx.room, {
+          type: "submit_contact",
+        });
 
-        email: z.string().email(),
-
-        phone: z.string().optional(),
-
-        organization: z.string().optional(),
-
-        enquiry_type: z.string().min(1),
-
-        message: z.string().min(1),
-
-      }),
-
-      execute: async (args) => {
-
-        try {
-
-          console.log("[TERRA ENQUIRY] Submitting enquiry...");
-
-          const controller = new AbortController();
-
-          const timeout = setTimeout(() => {
-            controller.abort();
-          }, 15000);
-
-          let res;
-
-          try {
-
-            res = await fetch(`${BACKEND_URL}/api/contact`, {
-
-              method: "POST",
-
-              headers: {
-                "Content-Type": "application/json",
-              },
-
-              body: JSON.stringify({
-
-                name: args.name,
-                email: args.email,
-                phone: args.phone || "",
-                organization: args.organization || "",
-                type: args.enquiry_type,
-                message: args.message,
-                source: "voice_assistant",
-
-              }),
-
-              signal: controller.signal,
-
-            });
-
-          } finally {
-            clearTimeout(timeout);
-          }
-
-          const data = await res.json().catch(() => ({}));
-
-          if (res.ok && data.success === true) {
-
-            console.log("[TERRA ENQUIRY] Submitted successfully");
-
-            return "Success: the enquiry was saved. The Terra team will follow up.";
-
-          }
-
-          console.error("[TERRA ENQUIRY] Backend error:", data);
-
-          return `Failed: ${
-            data.message || "The enquiry could not be submitted."
-          }`;
-
-        } catch (error) {
-
-          console.error("[TERRA ENQUIRY ERROR]", error);
-
-          return "Failed: could not reach the enquiry server. Please try the Contact page.";
-
-        }
+        return "The website has been asked to submit the enquiry. Do not claim success. Wait for the website submission_result event.";
       },
     });
-
-    // ======================================
-    // CREATE AGENT
-    // ======================================
 
     const agent = new voice.Agent({
-
-      instructions: INSTRUCTIONS,
-
+      instructions: SYSTEM_INSTRUCTIONS,
       tools: {
-        navigate_to_page: navigateTool,
-        submit_enquiry: enquiryTool,
+        navigateToContact,
+        fillContactField,
+        submitContact,
       },
-
     });
 
-    // ======================================
-    // AGENT SESSION
-    // ======================================
-
-    console.log("[TERRA AGENT] Initializing voice session...");
-
-    const vad = ctx.proc.userData.vad;
-
-    if (!vad) {
-      throw new Error("Silero VAD was not initialized.");
-    }
-
     const session = new voice.AgentSession({
+      vad: ctx.proc.userData.vad,
 
       stt: new inference.STT({
-        model: STT_MODEL,
+        model: "deepgram/nova-3",
         language: "en",
       }),
 
       llm: new inference.LLM({
-        model: LLM_MODEL,
+        model: "openai/gpt-4.1-mini",
       }),
 
       tts: new inference.TTS({
-        model: TTS_MODEL,
-        voice: TTS_VOICE,
+        model: "cartesia/sonic-3",
+        voice: "9626c31c-bec5-4cca-baa8-f8ba9e84c8bc",
       }),
-
-      vad,
-
     });
 
-    // ======================================
-    // ERROR HANDLING
-    // ======================================
+    session.on("error", (event) => {
+      console.error(
+        "[TERRA] SESSION ERROR:",
+        event.error
+      );
+    });
 
-    session.on(
-      voice.AgentSessionEventTypes.Error,
-      (ev) => {
+    console.log("[TERRA] Starting voice session...");
 
-        console.error(
-          "[TERRA AGENT SESSION ERROR]",
-          ev?.error ?? ev
-        );
+    await session.start({
+      agent,
+      room: ctx.room,
+    });
 
+    console.log("[TERRA] Voice session started successfully");
+
+    // Receive actions and submission results from the website.
+    ctx.room.on(
+      "dataReceived",
+      async (payload, remoteParticipant, kind, topic) => {
+        if (topic !== "terra-ui") return;
+
+        try {
+          const message = JSON.parse(
+            new TextDecoder().decode(payload)
+          );
+
+          console.log(
+            "[TERRA] Website event:",
+            message.type
+          );
+
+          if (message.type === "solution") {
+            await session.generateReply({
+              instructions: `
+The visitor selected this Terra solution:
+
+${message.value}
+
+Explain what this solution is in a concise,
+helpful and conversational way.
+
+Ask how you can help with this particular solution.
+`,
+            });
+          }
+
+          if (message.type === "book_call") {
+            await session.generateReply({
+              instructions: `
+The visitor clicked Book a Call.
+
+Call navigateToContact immediately.
+
+Then collect the visitor's contact details,
+asking only one question at a time.
+`,
+            });
+          }
+
+          if (message.type === "submission_result") {
+            const success = message.success === true;
+
+            await session.generateReply({
+              instructions: success
+                ? `
+The website confirmed that the enquiry was
+successfully submitted.
+
+Thank the visitor and confirm that Terra received
+their enquiry. Keep the response short and natural.
+`
+                : `
+The website reported that the enquiry submission
+failed.
+
+Apologize and tell the visitor that the form could
+not be submitted. Ask them to check the required
+details and try again. Do not claim success.
+`,
+            });
+          }
+        } catch (error) {
+          console.error(
+            "[TERRA] Website event error:",
+            error
+          );
+        }
       }
     );
 
-    // ======================================
-    // START SESSION
-    // ======================================
+    console.log("[TERRA] Generating initial greeting...");
 
-    await session.start({
+    try {
+      await session.generateReply({
+        instructions: `
+Speak this exact greeting:
 
-      agent,
+Hello! Welcome to Terra Ecopreneurs.
+I am Terra AI. How can I help you today?
+`,
+      });
 
-      room: ctx.room,
-
-    });
-
-    console.log("[TERRA AGENT] Voice session started successfully");
-
-    // ======================================
-    // INITIAL GREETING
-    // ======================================
-
-    await session.generateReply({
-
-      instructions:
-        "Greet the visitor warmly as Terra AI in one short sentence and ask how you can help.",
-
-    });
-
+      console.log("[TERRA] Initial greeting generated");
+    } catch (error) {
+      console.error(
+        "[TERRA] GREETING ERROR:",
+        error
+      );
+    }
   },
-
 });
 
-// ==========================================
-// WORKER CONFIGURATION
-// ==========================================
-
-const agentFile = fileURLToPath(import.meta.url);
-
 cli.runApp(
-  new WorkerOptions({
-
-    agent: agentFile,
-    // Increase initialization timeout from default 10 seconds
+  new ServerOptions({
+    agent: fileURLToPath(import.meta.url),
+    agentName: AGENT_NAME,
     initializeProcessTimeout: 120_000,
-    // No unnecessary idle processes during development
     numIdleProcesses: 0,
     maxRetry: 10,
-
   })
 );
