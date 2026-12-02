@@ -1,33 +1,39 @@
-import { MoreSolutions } from "@/components/NewSolutioncompo/SolutionPageParts";
 import { SolutionsCTA } from "@/components/NewSolutioncompo/SolutionsCTA";
-import { Sun, Wind, Zap, Home, LineChart, Compass } from "lucide-react";
-import { HeroCentered, ZigZag, ImmersiveIntro, ChipsBand, PathSteps } from "@/components/NewSolutioncompo/SolutionVariants";
+import { IMAGES } from "@/components/NewSolutioncompo/SolutionImages";
+import { Sun, Wind, Zap, Home, Wallet, Combine } from "lucide-react";
+import { HeroCentered, ZigZag, ImmersiveIntro, ChipsBand, PathSteps, MoreSolutions, bodyFont } from "@/components/NewSolutioncompo/SolutionVariants";
 
-const img = "/images/solutions/SolorWindPower.png";
+const I = IMAGES.solar;
 
 export default function SolarWindPage() {
   return (
-    <main className="overflow-hidden">
-      <HeroCentered number="06" title="Solar & Wind Power" image={img}
-        tagline="Renewable energy through multi-megawatt supply and rooftop solar projects."
-        stats={[{ value: "Multi MW", label: "solar and wind park supply" }, { value: "OPEX", label: "no-capex rooftop option" }, { value: "CAPEX", label: "own-asset rooftop option" }]} />
-      <ImmersiveIntro eyebrow="Overview" lead="Clean power for" highlight="industrial demand." image={img}
-        paragraphs={[
-          "We help industrial and commercial users source renewable energy, from rooftop solar on their own buildings to multi-megawatt supply arrangements.",
-          "Solar PV and wind hybrid systems sit alongside your efficiency measures to cut both energy cost and carbon.",
+    <main className="overflow-hidden" style={bodyFont}>
+      <HeroCentered number="06" title="Solar & Wind Power" image={I[0]}
+        tagline="Multi-MW supply from solar and wind parks, plus rooftop solar on OPEX or CAPEX terms, to reduce your energy cost."
+        stats={[
+          { value: "Multi MW", label: "solar and wind park supply" },
+          { value: "OPEX", label: "rooftop with no upfront capital" },
+          { value: "CAPEX", label: "rooftop on your own balance sheet" },
         ]} />
+      <ImmersiveIntro eyebrow="Overview" lead="Clean power for" highlight="industrial demand."
+        image={I[1]} image2={I[2]}
+        paragraphs={[
+          "Terra's vision includes cutting the cost of energy supply with multi-MW renewables, alongside lower specific energy use on the demand side.",
+          "Solar PV and wind hybrid systems sit next to efficiency measures, so you cut energy cost and carbon from both ends.",
+        ]}
+        points={["Solar parks", "Wind parks", "Rooftop PV", "Hybrid systems"]} />
       <ZigZag eyebrow="Capabilities" lead="Renewable supply," highlight="engineered for your site."
         items={[
-          { icon: Home, title: "Rooftop solar", description: "On-site PV designed around your roof and load profile, as OPEX or CAPEX." },
-          { icon: Zap, title: "Multi-megawatt supply", description: "Large-scale supply from solar and wind parks for industrial consumers." },
-          { icon: Wind, title: "Wind hybrid systems", description: "Combine solar and wind for a more balanced generation profile." },
-          { icon: Compass, title: "Feasibility & design", description: "Site assessment and system sizing before commitment." },
-          { icon: Sun, title: "Solar PV", description: "Photovoltaic systems for industrial and commercial facilities." },
-          { icon: LineChart, title: "Performance tracking", description: "Monitor generation against expectation." },
+          { icon: Zap, title: "Multi-MW supply", description: "Power from solar and wind parks for industrial consumers.", image: I[3] },
+          { icon: Home, title: "Rooftop solar", description: "On-site PV to reduce energy costs." },
+          { icon: Wallet, title: "OPEX model", description: "Rooftop solar without upfront capital." },
+          { icon: Sun, title: "CAPEX model", description: "Own the rooftop asset and its savings." },
+          { icon: Wind, title: "Wind supply", description: "Wind park power for large consumers.", image: I[4] },
+          { icon: Combine, title: "Solar and wind hybrid", description: "Combined systems for a steadier generation profile." },
         ]} />
-      <ChipsBand eyebrow="Where it fits" lead="Renewables across" highlight="our industries." image={img}
-        intro="Solar PV and wind hybrid systems are part of Terra's offering for these sectors."
-        items={["Automotive", "Auto ancillary", "Aerospace", "IT & commercial buildings", "Manufacturing plants"]} />
+      <ChipsBand eyebrow="Where it fits" lead="Renewables across" highlight="our industries." image={I[5]}
+        intro="Solar PV and wind hybrid systems in Terra's offering for these sectors."
+        items={["Automotive", "Auto ancillary", "Aerospace", "IT & commercial buildings"]} />
       <PathSteps eyebrow="Approach" lead="From feasibility" highlight="to generation."
         steps={[
           { title: "Study", description: "Review load, site and available resource." },

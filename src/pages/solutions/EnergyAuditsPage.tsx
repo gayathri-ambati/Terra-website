@@ -1,7 +1,6 @@
-import { MoreSolutions } from "@/components/NewSolutioncompo/SolutionPageParts";
 import { SolutionsCTA } from "@/components/NewSolutioncompo/SolutionsCTA";
 import { Flame, Wind, Droplets, FileBarChart } from "lucide-react";
-import { HeroCentered, Compare, DuoCards, ChipsBand, Timeline } from "@/components/NewSolutioncompo/SolutionVariants";
+import { HeroCentered, Compare, DuoCards, ChipsBand, Timeline, MoreSolutions } from "@/components/NewSolutioncompo/SolutionVariants";
 
 const img = "/images/solutions/EnergyAudits.png";
 
@@ -9,20 +8,25 @@ export default function EnergyAuditsPage() {
   return (
     <main className="overflow-hidden">
       <HeroCentered number="07" title="Energy Audits" image={img}
-        tagline="Specific and comprehensive audits for industrial and commercial facilities, ending in a ranked list of savings." />
-      <Compare eyebrow="Audit types" lead="Focused or" highlight="facility-wide." 
-        left={{ title: "Specific audit", blurb: "A targeted study of one system.", points: ["HVAC, compressed air or pumping", "Quick turnaround", "Clear fix list for that system"] }}
-        right={{ title: "Detailed audit", blurb: "A comprehensive study of the whole facility.", points: ["Energy use and losses across all systems", "Baseline for ISO 50001 or carbon work", "Ranked savings with indicative ROI"] }} />
+        tagline="Specific and comprehensive audits for industries and commercial buildings, leading to a clear list of savings measures."
+        stats={[
+          { value: "BEE", label: "certified energy auditor leads the practice" },
+          { value: "2", label: "audit types: specific and comprehensive" },
+          { value: "1.5–3.5 yrs", label: "typical project ROI across Terra's efficiency solutions" },
+        ]} />
+      <Compare eyebrow="Audit types" lead="Focused or" highlight="facility-wide."
+        left={{ title: "Specific audit", blurb: "A targeted study of one system.", points: ["HVAC, compressed air, boilers or pumping", "Clear fix list for that system", "Good first step before a retrofit"] }}
+        right={{ title: "Comprehensive audit", blurb: "A detailed study of the whole facility.", points: ["Energy use and losses across all systems", "Baseline for ISO 50001 or carbon-footprint work", "Savings measures matched to Terra's technologies"] }} />
       <DuoCards eyebrow="Audit scope" lead="Audits that" highlight="lead to action."
         items={[
-          { icon: Flame, title: "Boiler & steam systems", description: "Review generation, distribution and recoverable heat." },
-          { icon: Wind, title: "HVAC & air systems", description: "Assess fans, AHUs, chillers and compressed air." },
-          { icon: Droplets, title: "Pumps & motors", description: "Find opportunities for variable drives and right-sizing." },
-          { icon: FileBarChart, title: "Savings roadmap", description: "Ranked recommendations with indicative savings and ROI." },
+          { icon: Flame, title: "Boilers, steam and waste heat", description: "Boiler and furnace heat recovery, condensing economisers and steam distribution." },
+          { icon: Wind, title: "HVAC and compressed air", description: "AHUs, fans, chillers and compressor heat recovery." },
+          { icon: Droplets, title: "Pumps and motors", description: "Intelligent pumping and VSDs for pumps and motors." },
+          { icon: FileBarChart, title: "Savings roadmap", description: "Measures matched to savings and payback ranges from past projects." },
         ]} />
       <ChipsBand eyebrow="Where it fits" lead="Audits for" highlight="any facility." image={img}
-        intro="Suitable for industrial plants and commercial buildings."
-        items={["Manufacturing plants", "Commercial & IT buildings", "Hospitality & healthcare", "Pharma", "Textile", "FMCG", "Dairy", "Automotive"]} />
+        intro="Terra's target sectors for industrial and commercial energy audits."
+        items={["Automotive", "Auto ancillary", "Textile", "Pharma", "Rubber / Tyre", "Hospitality", "Healthcare", "Aerospace", "Dairy", "IT & commercial buildings", "FMCG", "Manufacturing"]} />
       <Timeline eyebrow="Approach" lead="How an audit" highlight="runs."
         steps={[
           { title: "Walk-through", description: "Survey the site and collect baseline data." },

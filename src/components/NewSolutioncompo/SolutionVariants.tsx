@@ -1,473 +1,661 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import {
+  ArrowLeft, ArrowRight, ArrowUpRight, Check, Sprout, Car, Cog, Shirt, Pill, CircleDot,
+  HeartPulse, Plane, Milk, Building2, ShoppingBasket, Factory,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { solutions } from "./solutionsData";
 
-/* Shared bits ------------------------------------------------------------ */
-const wrap = "mx-auto max-w-7xl px-5 sm:px-8 lg:px-16";
+/* ───────── Fonts: Outfit (headings) + DM Sans (body). Loaded once, no index.html edit needed ───────── */
+if (typeof document !== "undefined" && !document.getElementById("solution-fonts")) {
+  const l = document.createElement("link");
+  l.id = "solution-fonts";
+  l.rel = "stylesheet";
+  l.href = "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap";
+  document.head.appendChild(l);
+}
+export const display = { fontFamily: "'Outfit', system-ui, sans-serif", letterSpacing: "-0.025em" } as const;
+export const bodyFont = { fontFamily: "'DM Sans', system-ui, sans-serif" } as const;
 
-function Head({
-  eyebrow, lead, highlight, dark, center,
-}: { eyebrow?: string; lead: string; highlight?: string; dark?: boolean; center?: boolean }) {
+/* ───────── Design tokens (dark olive + lime on warm paper, from the reference layout) ───────── */
+const C = {
+  bg: "#F6F5EC",
+  white: "#FFFFFF",
+  card: "#FFFFFF",
+  dark: "#34411A",
+  darker: "#252E11",
+  lime: "#C9E35B",
+  limeSoft: "#E8F1B5",
+  ink: "#1D2410",
+  muted: "#667058",
+  line: "#E3E2D2",
+};
+
+/* ───────── helpers ───────── */
+function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   return (
-    <div className={`mb-12 md:mb-16 ${center ? "mx-auto text-center" : ""}`}>
-      {eyebrow && (
-        <p className={`mb-4 text-sm font-medium tracking-wide ${dark ? "text-[#B4D5B4]" : "text-[#467754]"}`}>{eyebrow}</p>
-      )}
-      <h2 className={`max-w-4xl text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl ${center ? "mx-auto" : ""} ${dark ? "text-white" : "text-[#172B20]"}`}>
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ delay, duration: 0.45 }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/** Photo that shows a green gradient instead of a broken icon if the URL fails. */
+export function Img({ src, alt = "", className = "" }: { src: string; alt?: string; className?: string }) {
+  const [bad, setBad] = useState(false);
+  if (bad) return <div aria-hidden className={className} style={{ background: `linear-gradient(135deg, ${C.dark}, #5B7A2A)` }} />;
+  return <img src={src} alt={alt} loading="lazy" onError={() => setBad(true)} className={`object-cover ${className}`} />;
+}
+
+function Eyebrow({ children, light }: { children: ReactNode; light?: boolean }) {
+  return (
+    <p className="mb-4 inline-flex items-center gap-2 text-sm font-medium" style={{ color: light ? C.limeSoft : C.dark }}>
+      <Sprout size={15} /> {children}
+    </p>
+  );
+}
+
+function Section({ children, tone = "cream", className = "" }: { children: ReactNode; tone?: "cream" | "white" | "panel"; className?: string }) {
+  const bg = tone === "cream" ? C.bg : tone === "white" ? "#fff" : "#EEEDDF";
+  return (
+    <section style={{ background: bg, ...bodyFont }} className={`py-16 md:py-24 ${className}`}>
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">{children}</div>
+    </section>
+  );
+}
+
+function Head({ eyebrow, lead, highlight, center, light }: { eyebrow?: string; lead: string; highlight?: string; center?: boolean; light?: boolean }) {
+  return (
+    <div className={`mb-10 md:mb-12 ${center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}`}>
+      {eyebrow && <Eyebrow light={light}>{eyebrow}</Eyebrow>}
+      <h2 style={{ ...display, color: light ? "#fff" : C.ink }} className="text-4xl font-semibold leading-[1.08] sm:text-5xl">
         {lead}
-        {highlight && <span className={dark ? "text-[#A5C8A8]"  : "text-[#64836B]"}> {highlight}</span>}
+        {highlight && <> {highlight}</>}
       </h2>
     </div>
   );
 }
 
-export type Item = { title: string; description: string; icon?: LucideIcon };
-
-/* 1. Hero: split (text one side, framed photo on the other) -------------- */
-export function HeroSplit({
-  number, title, tagline, image, reverse, chips = [],
-}: { number: string; title: string; tagline: string; image: string; reverse?: boolean; chips?: string[] }) {
+function LimeButton({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <section className="relative overflow-hidden bg-[#10251B] pb-20 pt-36 text-white md:pb-28 md:pt-44">
-      <div className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[#39804B]/20 blur-3xl" />
-      <div className={`${wrap} relative grid items-center gap-12 lg:grid-cols-2 lg:gap-20`}>
-        <div className={reverse ? "lg:order-2" : ""}>
-          <Link to="/solutions" className="mb-8 inline-flex items-center gap-2 text-sm text-[#B4D5B4] transition hover:text-white">
+    <a
+      href={href}
+      className="group inline-flex items-center gap-3 rounded-xl py-1.5 pl-5 pr-1.5 text-sm font-semibold transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+      style={{ background: C.lime, color: C.darker, outlineColor: C.lime }}
+    >
+      {children}
+      <span className="grid h-9 w-9 place-items-center rounded-lg" style={{ background: C.dark, color: C.lime }}>
+        <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </span>
+    </a>
+  );
+}
+
+function Chip({ children, dark }: { children: ReactNode; dark?: boolean }) {
+  return (
+    <span
+      className="rounded-full px-4 py-2 text-xs font-semibold"
+      style={dark ? { background: C.dark, color: C.lime } : { background: "rgba(255,255,255,.14)", color: "#fff", border: "1px solid rgba(255,255,255,.3)" }}
+    >
+      {children}
+    </span>
+  );
+}
+
+function DarkPanel({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <section style={{ background: C.bg, ...bodyFont }} className="py-6 md:py-10">
+      <div className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8">
+        <div className={`rounded-[2rem] p-6 text-white sm:p-10 lg:p-14 ${className}`} style={{ background: C.dark }}>
+          {children}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── Heroes ───────── */
+type HeroProps = {
+  number: string;
+  title: string;
+  tagline: string;
+  image: string;
+  chips?: string[];
+  stats?: { value: string; label: string }[];
+  reverse?: boolean;
+};
+
+function HeroBase({ number, title, tagline, image, chips, stats, reverse, centered }: HeroProps & { centered?: boolean }) {
+  const align = centered ? "items-center text-center" : reverse ? "items-end text-right" : "items-start";
+  const justify = centered ? "justify-center" : reverse ? "justify-end" : "";
+  return (
+    <section className="px-3 pt-3 sm:px-5 sm:pt-5" style={{ background: C.bg, ...bodyFont }}>
+      <div className="relative min-h-[80vh] overflow-hidden rounded-[2rem] text-white" style={{ background: C.darker }}>
+        <Img src={image} className="absolute inset-0 h-full w-full" />
+        <div
+          className={`absolute inset-0 ${
+            centered
+              ? "bg-[#12170A]/60"
+              : reverse
+              ? "bg-gradient-to-l from-[#12170A]/90 via-[#12170A]/55 to-transparent"
+              : "bg-gradient-to-r from-[#12170A]/90 via-[#12170A]/55 to-transparent"
+          }`}
+        />
+        <div className={`relative z-10 flex min-h-[80vh] flex-col justify-end px-6 pb-12 pt-36 sm:px-10 lg:px-14 ${align}`}>
+          <Link to="/solutions" className="mb-8 inline-flex items-center gap-2 text-sm text-white/75 transition hover:text-white">
             <ArrowLeft size={16} /> All solutions
           </Link>
-          <p className="mb-4 text-sm text-[#B4D5B4]">Solution {number}</p>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}
-            className="text-4xl font-medium leading-[1.05] tracking-tight sm:text-6xl">
+          <p className="mb-4 inline-flex items-center gap-2 text-sm font-medium" style={{ color: C.lime }}>
+            <Sprout size={15} /> Solution {number}
+          </p>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            style={display}
+            className="max-w-3xl text-5xl font-semibold leading-[1.04] sm:text-6xl lg:text-7xl"
+          >
             {title}
           </motion.h1>
-          <p className="mt-6 max-w-lg text-base leading-8 text-white/70 sm:text-lg">{tagline}</p>
-          {chips.length > 0 && (
-            <div className="mt-6 flex flex-wrap gap-2">
-              {chips.map((c) => (
-                <span key={c} className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/80">{c}</span>
+          <p className="mt-6 max-w-xl text-base leading-7 text-white/80 sm:text-lg">{tagline}</p>
+          {chips && (
+            <div className={`mt-6 flex flex-wrap gap-2 ${justify}`}>
+              {chips.map((c) => <Chip key={c}>{c}</Chip>)}
+            </div>
+          )}
+          <div className="mt-8">
+            <LimeButton href="#contact">Discuss this solution</LimeButton>
+          </div>
+          {stats && (
+            <div className="mt-10 grid w-full max-w-3xl gap-3 sm:grid-cols-3">
+              {stats.map((s) => (
+                <div key={s.label} className="rounded-2xl border border-white/20 bg-white/10 p-5 text-left backdrop-blur">
+                  <p style={display} className="text-3xl font-semibold">{s.value}</p>
+                  <p className="mt-1 text-xs leading-5 text-white/75">{s.label}</p>
+                </div>
               ))}
             </div>
           )}
-          <a href="#contact" className="group mt-9 inline-flex items-center gap-3 bg-[#B4D5B4] px-7 py-4 text-sm font-semibold text-[#11271B] transition hover:bg-white">
-            Discuss this solution
-            <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-          </a>
-        </div>
-        <div className={`relative ${reverse ? "lg:order-1" : ""}`}>
-          <div className="absolute -bottom-4 -right-4 h-full w-full border border-[#B4D5B4]/40" />
-          <img src={image} alt={title} className="relative h-[340px] w-full object-cover sm:h-[480px]" />
         </div>
       </div>
     </section>
   );
 }
 
-/* 2. Hero: centered over photo -------------------------------------------- */
-export function HeroCentered({
-  number, title, tagline, image, stats = [],
-}: { number: string; title: string; tagline: string; image: string; stats?: { value: string; label: string }[] }) {
+export const HeroSplit = (p: HeroProps) => <HeroBase {...p} />;
+export const HeroCentered = (p: HeroProps) => <HeroBase {...p} centered />;
+
+/* ───────── Stats strip ───────── */
+export function StatsBand({ stats, note }: { stats: { value: string; label: string }[]; note?: string }) {
   return (
-    <section className="relative flex min-h-[80vh] flex-col justify-end overflow-hidden bg-[#071910] text-white">
-      <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-[#071910]/60" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#071910] via-[#071910]/30 to-transparent" />
-      <div className={`${wrap} relative z-10 pb-14 pt-40 text-center`}>
-        <Link to="/solutions" className="mb-8 inline-flex items-center gap-2 text-sm text-[#B4D5B4] hover:text-white">
-          <ArrowLeft size={16} /> All solutions
-        </Link>
-        <p className="mb-4 text-sm text-[#B4D5B4]">Solution {number}</p>
-        <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}
-          className="mx-auto max-w-4xl text-4xl font-medium leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-          {title}
-        </motion.h1>
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">{tagline}</p>
-        {stats.length > 0 && (
-          <div className="mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-px bg-white/15 sm:grid-cols-3">
-            {stats.map((s) => (
-              <div key={s.label} className="bg-[#071910]/70 px-6 py-5 backdrop-blur">
-                <p className="text-2xl font-medium text-[#B4D5B4]">{s.value}</p>
-                <p className="mt-1 text-xs text-white/60">{s.label}</p>
+    <Section className="!py-10 md:!py-14">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {stats.map((s) => (
+          <div key={s.label} className="rounded-3xl border p-6" style={{ background: C.card, borderColor: C.line }}>
+            <p style={{ ...display, color: C.dark }} className="text-4xl font-semibold leading-none">{s.value}</p>
+            <p className="mt-3 text-sm leading-6" style={{ color: C.muted }}>{s.label}</p>
+          </div>
+        ))}
+      </div>
+      {note && <p className="mt-6 text-xs" style={{ color: C.muted }}>{note}</p>}
+    </Section>
+  );
+}
+
+/* ───────── Technology cards ───────── */
+type TechRow = { name: string; description: string; min: number; max: number; roi: string };
+
+export function TechTable({
+  rows, eyebrow = "Technologies", lead = "Proven ways to", highlight = "cut energy use.", images,
+}: { rows: TechRow[]; eyebrow?: string; lead?: string; highlight?: string; images?: readonly string[] }) {
+  return (
+    <Section tone="white">
+      <Head eyebrow={eyebrow} lead={lead} highlight={highlight} />
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {rows.map((r, i) => (
+          <Reveal key={r.name} delay={i * 0.04}>
+            <article className="flex h-full flex-col overflow-hidden rounded-3xl border" style={{ background: C.bg, borderColor: C.line }}>
+              {images?.[i] && <Img src={images[i]} alt={r.name} className="h-44 w-full" />}
+              <div className="flex flex-1 flex-col p-6">
+                <span className="w-fit rounded-full px-3 py-1 text-xs font-semibold" style={{ background: C.lime, color: C.darker }}>
+                  Saves {r.min}–{r.max}%
+                </span>
+                <h3 style={{ ...display, color: C.ink }} className="mt-4 text-2xl font-semibold leading-tight">{r.name}</h3>
+                <p className="mt-3 flex-1 text-sm leading-7" style={{ color: C.muted }}>{r.description}</p>
+                <div className="mt-5">
+                  <div className="relative h-2 rounded-full" style={{ background: "#E4E3D0" }}>
+                    <div className="absolute h-full rounded-full" style={{ left: `${r.min}%`, width: `${r.max - r.min}%`, background: C.dark }} />
+                  </div>
+                  <div className="mt-1 flex justify-between text-[10px]" style={{ color: C.muted }}><span>0%</span><span>100%</span></div>
+                </div>
+                <div className="mt-4 flex items-center justify-between border-t pt-4" style={{ borderColor: C.line }}>
+                  <div>
+                    <p className="text-xs" style={{ color: C.muted }}>Project ROI</p>
+                    <p style={display} className="text-xl font-semibold">{r.roi} yrs</p>
+                  </div>
+                  <span className="grid h-10 w-10 place-items-center rounded-xl" style={{ background: C.dark, color: C.lime }}>
+                    <ArrowUpRight size={16} />
+                  </span>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ───────── Case study ───────── */
+export function CaseStudy({
+  tag, title, intro, image, metrics, points, dark = true, gallery,
+}: {
+  tag: string; title: string; intro: string; image: string;
+  metrics: { value: string; label: string }[];
+  points?: string[]; dark?: boolean;
+  gallery?: { src: string; caption?: string }[];
+  imageFallback?: string; // kept so older pages still compile
+}) {
+  const fg = dark ? "#fff" : C.ink;
+  return (
+    <section style={{ background: C.bg, ...bodyFont }} className="py-4 md:py-6">
+      <div className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8">
+        <div className="rounded-[2rem] p-6 sm:p-10 lg:p-12" style={{ background: dark ? C.dark : "#EEEDDF", color: fg }}>
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <Eyebrow light={dark}>{tag}</Eyebrow>
+              <h2 style={display} className="text-4xl font-semibold leading-[1.1] sm:text-5xl">{title}</h2>
+              <p className="mt-5 text-sm leading-7 sm:text-base" style={{ color: dark ? "rgba(255,255,255,.8)" : C.muted }}>{intro}</p>
+              {points && (
+                <ul className="mt-6 space-y-3">
+                  {points.map((p) => (
+                    <li key={p} className="flex items-start gap-3 text-sm leading-6" style={{ color: dark ? "rgba(255,255,255,.85)" : C.muted }}>
+                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full" style={{ background: dark ? C.lime : C.dark, color: dark ? C.darker : C.lime }}>
+                        <Check size={12} strokeWidth={3} />
+                      </span>
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div className="lg:col-span-7">
+              <Img src={image} alt={title} className="h-[260px] w-full rounded-3xl sm:h-[360px]" />
+              {gallery && gallery.length > 0 && (
+                <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
+                  {gallery.map((g) => (
+                    <div key={g.src} className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                      <Img src={g.src} alt={g.caption} className="h-full w-full" />
+                      {g.caption && (
+                        <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3 pt-8 text-sm font-medium text-white">
+                          {g.caption}
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {metrics.map((m) => (
+              <div key={m.label} className="rounded-2xl p-5" style={{ background: dark ? "rgba(255,255,255,.1)" : C.card }}>
+                <p style={{ ...display, color: dark ? C.lime : C.dark }} className="text-3xl font-semibold leading-none">{m.value}</p>
+                <p className="mt-2 text-xs leading-5" style={{ color: dark ? "rgba(255,255,255,.75)" : C.muted }}>{m.label}</p>
               </div>
             ))}
           </div>
-        )}
+        </div>
       </div>
     </section>
   );
 }
 
-/* 3. Stats band ------------------------------------------------------------ */
-export function StatsBand({ stats, note }: { stats: { value: string; label: string }[]; note?: string }) {
+/* ───────── Industries ───────── */
+const industryIcons: Record<string, LucideIcon> = {
+  Automotive: Car, "Auto ancillary": Cog, Textile: Shirt, Pharma: Pill, "Rubber / Tyre": CircleDot,
+  "Hospitality & Healthcare": HeartPulse, Aerospace: Plane, Dairy: Milk, "IT & commercial buildings": Building2,
+  FMCG: ShoppingBasket, Manufacturing: Factory,
+};
+
+export function IndustryTabs({ industries }: { industries: { name: string; solutions: string[]; image?: string }[] }) {
+  const [active, setActive] = useState(0);
+  const current = industries[active];
   return (
-    <section className="bg-[#B4D5B4] py-14 text-[#11271B]">
-      <div className={wrap}>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="border-l-2 border-[#11271B]/30 pl-5">
-              <p className="text-4xl font-medium tracking-tight sm:text-5xl">{s.value}</p>
-              <p className="mt-2 text-sm text-[#11271B]/75">{s.label}</p>
+    <Section tone="white">
+      <Head eyebrow="Industries" lead="Solutions by" highlight="industry." center />
+      <div className="flex flex-wrap justify-center gap-x-5 gap-y-8">
+        {industries.map((ind, i) => {
+          const Icon = industryIcons[ind.name] ?? Factory;
+          const on = i === active;
+          return (
+            <button key={ind.name} onClick={() => setActive(i)} aria-pressed={on} className="group w-28 text-center focus:outline-none sm:w-32">
+              <span
+                className="mx-auto grid h-20 w-20 place-items-center overflow-hidden rounded-3xl transition group-focus-visible:ring-2 sm:h-24 sm:w-24"
+                style={{ background: on ? C.dark : C.limeSoft, color: on ? C.lime : C.dark }}
+              >
+                {ind.image ? <Img src={ind.image} className="h-full w-full" /> : <Icon size={32} strokeWidth={1.4} />}
+              </span>
+              <span style={{ ...display, color: on ? C.dark : C.ink }} className="mt-3 block text-base font-semibold leading-tight">{ind.name}</span>
+            </button>
+          );
+        })}
+      </div>
+      <motion.div
+        key={current.name}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mt-12 rounded-[2rem] p-6 sm:p-10"
+        style={{ background: C.bg }}
+      >
+        <h3 style={{ ...display, color: C.dark }} className="text-3xl font-semibold">{current.name}</h3>
+        <div className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+          {current.solutions.map((s) => (
+            <div key={s} className="flex items-start gap-3 border-b pb-3 text-sm leading-6" style={{ borderColor: C.line, color: C.muted }}>
+              <Check size={16} className="mt-1 shrink-0" style={{ color: C.dark }} />
+              {s}
             </div>
           ))}
         </div>
-        {note && <p className="mt-8 text-xs text-[#11271B]/60">{note}</p>}
-      </div>
-    </section>
+      </motion.div>
+    </Section>
   );
 }
 
-/* 4. Immersive intro: wide photo with overlapping text card --------------- */
-export function ImmersiveIntro({
-  eyebrow, lead, highlight, paragraphs, image,
-}: { eyebrow: string; lead: string; highlight: string; paragraphs: string[]; image: string }) {
+/* ───────── Process steps ───────── */
+type Step = { title: string; description: string };
+
+export function Timeline({ eyebrow, lead, highlight, steps }: { eyebrow: string; lead: string; highlight: string; steps: Step[] }) {
   return (
-    <section className="bg-[#F7F7F2] pb-24 pt-20 md:pb-32">
-      <div className={wrap}>
-        <div className="relative">
-          <img src={image} alt="" className="h-[360px] w-full object-cover sm:h-[520px]" />
-          <div className="relative -mt-20 ml-0 max-w-2xl bg-white p-8 shadow-xl sm:-mt-32 sm:ml-10 md:p-12">
-            <p className="mb-3 text-sm font-medium text-[#467754]">{eyebrow}</p>
-            <h2 className="text-3xl font-medium leading-tight text-[#172B20] sm:text-4xl">
-              {lead} <span className="text-[#64836B]">{highlight}</span>
-            </h2>
-            <div className="mt-6 space-y-4 text-sm leading-8 text-[#66736A] sm:text-base">
-              {paragraphs.map((p) => <p key={p}>{p}</p>)}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* 5. Sticky intro: sticky photo + heading on left, scrolling list right --- */
-export function StickyList({
-  eyebrow, lead, highlight, intro, image, items,
-}: { eyebrow: string; lead: string; highlight: string; intro: string; image: string; items: Item[] }) {
-  return (
-    <section className="bg-white py-24 md:py-32">
-      <div className={`${wrap} grid gap-14 lg:grid-cols-12 lg:gap-20`}>
-        <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-28">
-            <Head eyebrow={eyebrow} lead={lead} highlight={highlight} />
-            <p className="-mt-6 mb-8 max-w-md text-sm leading-8 text-[#66736A]">{intro}</p>
-            <img src={image} alt="" className="h-[300px] w-full object-cover lg:h-[360px]" />
-          </div>
-        </div>
-        <div className="lg:col-span-7">
-          {items.map(({ title, description, icon: Icon }) => (
-            <div key={title} className="flex gap-6 border-t border-[#D6DED3] py-8 first:border-t-0 first:pt-0">
-              {Icon && (
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#EAF2E7] text-[#27653F]">
-                  <Icon size={22} strokeWidth={1.5} />
-                </span>
-              )}
-              <div>
-                <h3 className="text-xl font-medium text-[#172B20]">{title}</h3>
-                <p className="mt-2 max-w-lg text-sm leading-7 text-[#66736A]">{description}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* 6. Zig-zag rows ---------------------------------------------------------- */
-export function ZigZag({
-  eyebrow, lead, highlight, items,
-}: { eyebrow: string; lead: string; highlight: string; items: Item[] }) {
-  return (
-    <section className="bg-[#142A20] py-24 text-white md:py-32">
-      <div className={wrap}>
-        <Head eyebrow={eyebrow} lead={lead} highlight={highlight} dark />
-        <div className="space-y-px bg-white/10">
-          {items.map(({ title, description, icon: Icon }, i) => (
-            <div key={title} className={`grid items-center gap-6 bg-[#142A20] py-10 md:grid-cols-12 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
-              <div className={`md:col-span-5 ${i % 2 ? "md:text-right" : ""}`}>
-                {Icon && <Icon size={34} strokeWidth={1.2} className={`text-[#B4D5B4] ${i % 2 ? "md:ml-auto" : ""}`} />}
-                <h3 className="mt-5 text-2xl font-medium sm:text-3xl">{title}</h3>
-              </div>
-              <div className="hidden md:col-span-2 md:block"><div className="mx-auto h-px w-full bg-white/20" /></div>
-              <p className="text-sm leading-8 text-white/65 md:col-span-5">{description}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* 7. Bento grid with a photo tile ----------------------------------------- */
-export function Bento({
-  eyebrow, lead, highlight, items, image, imageLabel,
-}: { eyebrow: string; lead: string; highlight: string; items: Item[]; image: string; imageLabel: string }) {
-  return (
-    <section className="bg-[#F7F7F2] py-24 md:py-32">
-      <div className={wrap}>
-        <Head eyebrow={eyebrow} lead={lead} highlight={highlight} />
-        <div className="grid gap-4 md:grid-cols-3 md:auto-rows-[minmax(190px,auto)]">
-          <div className="relative min-h-[300px] overflow-hidden md:col-span-2 md:row-span-2">
-            <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#071910]/85 to-transparent" />
-            <p className="absolute bottom-6 left-6 max-w-xs text-lg font-medium text-white">{imageLabel}</p>
-          </div>
-          {items.map(({ title, description, icon: Icon }, i) => (
-            <div key={title} className={`p-7 ${i === 2 ? "bg-[#18372A] text-white" : "bg-white text-[#172B20]"}`}>
-              {Icon && <Icon size={26} strokeWidth={1.4} className={i === 2 ? "text-[#B4D5B4]" : "text-[#39804B]"} />}
-              <h3 className="mt-5 text-lg font-medium">{title}</h3>
-              <p className={`mt-2 text-sm leading-7 ${i === 2 ? "text-white/65" : "text-[#66736A]"}`}>{description}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* 8. Icon cards in 2 columns, light --------------------------------------- */
-export function DuoCards({
-  eyebrow, lead, highlight, items,
-}: { eyebrow: string; lead: string; highlight: string; items: Item[] }) {
-  return (
-    <section className="bg-white py-24 md:py-32">
-      <div className={wrap}>
-        <Head eyebrow={eyebrow} lead={lead} highlight={highlight} />
-        <div className="grid gap-6 md:grid-cols-2">
-          {items.map(({ title, description, icon: Icon }) => (
-            <div key={title} className="group flex gap-6 border border-[#E3E8E0] bg-[#FBFBF8] p-8 transition hover:border-[#39804B]">
-              {Icon && (
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#18372A] text-[#B4D5B4]">
-                  <Icon size={24} strokeWidth={1.4} />
-                </span>
-              )}
-              <div>
-                <h3 className="text-xl font-medium text-[#172B20]">{title}</h3>
-                <p className="mt-2 text-sm leading-7 text-[#66736A]">{description}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* 9. Two-column compare (e.g. specific vs detailed audits) ---------------- */
-export function Compare({
-  eyebrow, lead, highlight, left, right,
-}: {
-  eyebrow: string; lead: string; highlight: string;
-  left: { title: string; blurb: string; points: string[] };
-  right: { title: string; blurb: string; points: string[] };
-}) {
-  const Col = ({ c, dark }: { c: typeof left; dark?: boolean }) => (
-    <div className={`p-8 md:p-12 ${dark ? "bg-[#18372A] text-white" : "bg-white text-[#172B20]"}`}>
-      <h3 className="text-2xl font-medium sm:text-3xl">{c.title}</h3>
-      <p className={`mt-3 text-sm leading-7 ${dark ? "text-white/65" : "text-[#66736A]"}`}>{c.blurb}</p>
-      <ul className="mt-8 space-y-4">
-        {c.points.map((p) => (
-          <li key={p} className="flex items-start gap-3 text-sm leading-6">
-            <Check size={17} className={`mt-0.5 shrink-0 ${dark ? "text-[#B4D5B4]" : "text-[#39804B]"}`} /> {p}
-          </li>
+    <Section tone="panel">
+      <Head eyebrow={eyebrow} lead={lead} highlight={highlight} center />
+      <div className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="absolute left-[12%] right-[12%] top-10 hidden border-t border-dashed lg:block" style={{ borderColor: `${C.dark}66` }} aria-hidden />
+        {steps.map((s, i) => (
+          <Reveal key={s.title} delay={i * 0.06} className="relative text-center">
+            <span className="relative mx-auto grid h-20 w-20 place-items-center rounded-3xl" style={{ background: C.dark }}>
+              <span style={{ ...display, color: C.lime }} className="text-2xl font-semibold">{i + 1}</span>
+            </span>
+            <h3 style={{ ...display, color: C.ink }} className="mt-5 text-xl font-semibold">{s.title}</h3>
+            <p className="mx-auto mt-2 max-w-[16rem] text-sm leading-7" style={{ color: C.muted }}>{s.description}</p>
+          </Reveal>
         ))}
-      </ul>
+      </div>
+    </Section>
+  );
+}
+
+export function PathSteps({
+  eyebrow, lead, highlight, steps, images,
+}: { eyebrow: string; lead: string; highlight: string; steps: Step[]; images?: readonly string[] }) {
+  return (
+    <Section tone="panel">
+      <Head eyebrow={eyebrow} lead={lead} highlight={highlight} />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((s, i) => (
+          <Reveal key={s.title} delay={i * 0.05}>
+            <div className="relative h-full overflow-hidden rounded-3xl border" style={{ background: C.card, borderColor: C.line }}>
+              {images?.[i] && <Img src={images[i]} alt={s.title} className="h-36 w-full" />}
+              <div className="p-6">
+                <span className="grid h-9 w-9 place-items-center rounded-xl text-sm font-semibold" style={{ ...display, background: C.lime, color: C.darker }}>{i + 1}</span>
+                <h3 style={{ ...display, color: C.ink }} className="mt-4 text-xl font-semibold">{s.title}</h3>
+                <p className="mt-2 text-sm leading-7" style={{ color: C.muted }}>{s.description}</p>
+              </div>
+              {i < steps.length - 1 && (
+                <ArrowRight size={18} className="absolute -right-3 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-white p-0.5 lg:block" style={{ color: C.dark }} />
+              )}
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ───────── Compare ───────── */
+type Side = { title: string; blurb: string; points: string[] };
+
+export function Compare({ eyebrow, lead, highlight, left, right }: { eyebrow: string; lead: string; highlight: string; left: Side; right: Side }) {
+  return (
+    <Section>
+      <Head eyebrow={eyebrow} lead={lead} highlight={highlight} />
+      <div className="grid gap-5 md:grid-cols-2">
+        {[left, right].map((s, i) => {
+          const dark = i === 1;
+          return (
+            <Reveal key={s.title} delay={i * 0.06}>
+              <div className="h-full rounded-[2rem] border p-8 sm:p-10" style={{ background: dark ? C.dark : C.card, borderColor: dark ? C.dark : C.line, color: dark ? "#fff" : C.ink }}>
+                <h3 style={display} className="text-3xl font-semibold">{s.title}</h3>
+                <p className="mt-2 text-sm" style={{ color: dark ? "rgba(255,255,255,.75)" : C.muted }}>{s.blurb}</p>
+                <ul className="mt-6 space-y-3">
+                  {s.points.map((p) => (
+                    <li key={p} className="flex items-start gap-3 text-sm leading-6">
+                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full" style={{ background: dark ? C.lime : C.dark, color: dark ? C.darker : C.lime }}>
+                        <Check size={12} strokeWidth={3} />
+                      </span>
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          );
+        })}
+      </div>
+    </Section>
+  );
+}
+
+/* ───────── Icon cards ───────── */
+type IconItem = { icon: LucideIcon; title: string; description: string; image?: string };
+
+function IconCard({ icon: Icon, title, description, image }: IconItem) {
+  return (
+    <div className="flex h-full flex-col overflow-hidden rounded-3xl border" style={{ background: C.card, borderColor: C.line }}>
+      {image && <Img src={image} alt={title} className="h-44 w-full" />}
+      <div className="p-6">
+        <span className="grid h-12 w-12 place-items-center rounded-2xl" style={{ background: C.dark }}>
+          <Icon size={22} strokeWidth={1.6} style={{ color: C.lime }} />
+        </span>
+        <h3 style={{ ...display, color: C.ink }} className="mt-5 text-xl font-semibold leading-tight">{title}</h3>
+        <p className="mt-2 text-sm leading-7" style={{ color: C.muted }}>{description}</p>
+      </div>
     </div>
   );
+}
+
+/** Dark olive panel with white cards, like the "Sustainable Growth" block in the reference. */
+export function DuoCards({ eyebrow, lead, highlight, items }: { eyebrow: string; lead: string; highlight: string; items: IconItem[] }) {
   return (
-    <section className="bg-[#F7F7F2] py-24 md:py-32">
-      <div className={wrap}>
-        <Head eyebrow={eyebrow} lead={lead} highlight={highlight} />
-        <div className="grid border border-[#D6DED3] md:grid-cols-2"><Col c={left} /><Col c={right} dark /></div>
+    <DarkPanel>
+      <Head eyebrow={eyebrow} lead={lead} highlight={highlight} light center />
+      <div className={`grid gap-5 sm:grid-cols-2 ${items.length > 4 ? "lg:grid-cols-3" : ""}`}>
+        {items.map((it, i) => (
+          <Reveal key={it.title} delay={i * 0.04}><div className="h-full text-left"><IconCard {...it} /></div></Reveal>
+        ))}
       </div>
-    </section>
+    </DarkPanel>
   );
 }
 
-/* 10. Chips on dark band --------------------------------------------------- */
+export function ZigZag({ eyebrow, lead, highlight, items }: { eyebrow: string; lead: string; highlight: string; items: IconItem[] }) {
+  return (
+    <Section>
+      <Head eyebrow={eyebrow} lead={lead} highlight={highlight} />
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {items.map((it, i) => (
+          <Reveal key={it.title} delay={i * 0.04} className={i % 2 ? "md:mt-8" : ""}><IconCard {...it} /></Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+export function Bento({
+  eyebrow, lead, highlight, image, imageLabel, items,
+}: { eyebrow: string; lead: string; highlight: string; image: string; imageLabel?: string; items: IconItem[] }) {
+  return (
+    <Section>
+      <Head eyebrow={eyebrow} lead={lead} highlight={highlight} />
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="relative min-h-[320px] overflow-hidden rounded-[2rem] lg:col-span-5">
+          <Img src={image} alt={imageLabel} className="absolute inset-0 h-full w-full" />
+          {imageLabel && (
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-6 pt-20 text-white">
+              <span style={display} className="text-xl font-medium">{imageLabel}</span>
+            </div>
+          )}
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+          {items.map((it) => <IconCard key={it.title} {...it} />)}
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+/* ───────── Intro: big photo + small inset photo + checklist ───────── */
+export function ImmersiveIntro({
+  eyebrow, lead, highlight, paragraphs, image, image2, points,
+}: { eyebrow: string; lead: string; highlight: string; paragraphs: string[]; image: string; image2?: string; points?: string[] }) {
+  return (
+    <Section>
+      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="relative">
+          <Img src={image} alt={lead} className="h-[340px] w-full rounded-[2rem] sm:h-[480px]" />
+          {image2 && (
+            <Img src={image2} className="absolute -bottom-6 -right-2 h-32 w-40 rounded-2xl border-4 border-[#F6F5EC] sm:h-40 sm:w-52 lg:-right-6" />
+          )}
+        </div>
+        <div>
+          <Head eyebrow={eyebrow} lead={lead} highlight={highlight} />
+          <div className="space-y-4 text-sm leading-7 sm:text-base" style={{ color: C.muted }}>
+            {paragraphs.map((p) => <p key={p}>{p}</p>)}
+          </div>
+          {points && (
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {points.map((p) => (
+                <li key={p} className="flex items-center gap-3 text-sm font-medium" style={{ color: C.ink }}>
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full" style={{ background: C.dark, color: C.lime }}><Check size={13} strokeWidth={3} /></span>
+                  {p}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+/* ───────── Where it fits ───────── */
 export function ChipsBand({
   eyebrow, lead, highlight, intro, items, image,
 }: { eyebrow: string; lead: string; highlight: string; intro: string; items: string[]; image: string }) {
   return (
-    <section className="relative overflow-hidden bg-[#10251B] py-24 text-white md:py-32">
-      <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-15" />
-      <div className={`${wrap} relative`}>
-        <Head eyebrow={eyebrow} lead={lead} highlight={highlight} dark />
-        <p className="-mt-6 mb-10 max-w-xl text-sm leading-8 text-white/65">{intro}</p>
-        <div className="flex flex-wrap gap-3">
-          {items.map((t) => (
-            <span key={t} className="rounded-full border border-[#B4D5B4]/40 bg-white/5 px-5 py-3 text-sm text-white/90 transition hover:bg-[#B4D5B4] hover:text-[#11271B]">
-              {t}
-            </span>
-          ))}
+    <DarkPanel>
+      <div className="grid items-center gap-10 lg:grid-cols-12">
+        <Img src={image} alt={lead} className="h-64 w-full rounded-3xl lg:col-span-5 lg:h-96" />
+        <div className="lg:col-span-7">
+          <Head eyebrow={eyebrow} lead={lead} highlight={highlight} light />
+          <p className="-mt-6 mb-6 max-w-xl text-sm leading-7 text-white/80">{intro}</p>
+          <div className="flex flex-wrap gap-2">
+            {items.map((it) => (
+              <span key={it} className="rounded-full px-4 py-2 text-sm font-medium" style={{ background: C.lime, color: C.darker }}>{it}</span>
+            ))}
+          </div>
         </div>
       </div>
-    </section>
+    </DarkPanel>
   );
 }
 
-/* 11. Process: vertical timeline ------------------------------------------ */
-export function Timeline({
-  eyebrow, lead, highlight, steps,
-}: { eyebrow: string; lead: string; highlight: string; steps: { title: string; description: string }[] }) {
+export function StickyList({
+  eyebrow, lead, highlight, intro, items, image, image2,
+}: { eyebrow: string; lead: string; highlight: string; intro: string; items: { title: string; description: string }[]; image: string; image2?: string }) {
   return (
-    <section className="bg-[#F7F7F2] py-24 md:py-32">
-      <div className={`${wrap} grid gap-12 lg:grid-cols-12`}>
-        <div className="lg:col-span-5"><Head eyebrow={eyebrow} lead={lead} highlight={highlight} /></div>
-        <ol className="relative lg:col-span-7">
-          <div className="absolute bottom-3 left-[15px] top-3 w-px bg-[#BFD0BC]" />
-          {steps.map((s, i) => (
-            <li key={s.title} className="relative pb-10 pl-14 last:pb-0">
-              <span className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full bg-[#27653F] text-xs font-semibold text-white">{i + 1}</span>
-              <h3 className="text-2xl font-medium text-[#172B20]">{s.title}</h3>
-              <p className="mt-2 max-w-md text-sm leading-7 text-[#66736A]">{s.description}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-/* 12. Process: horizontal connected line ---------------------------------- */
-export function PathSteps({
-  eyebrow, lead, highlight, steps,
-}: { eyebrow: string; lead: string; highlight: string; steps: { title: string; description: string }[] }) {
-  return (
-    <section className="bg-white py-24 md:py-32">
-      <div className={wrap}>
-        <Head eyebrow={eyebrow} lead={lead} highlight={highlight} center />
-        <div className="relative grid gap-10 md:grid-cols-4">
-          <div className="absolute left-[12%] right-[12%] top-6 hidden h-px bg-[#BFD0BC] md:block" />
-          {steps.map((s, i) => (
-            <div key={s.title} className="relative text-center">
-              <span className="relative mx-auto flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#27653F] bg-white text-sm font-semibold text-[#27653F]">{i + 1}</span>
-              <h3 className="mt-5 text-xl font-medium text-[#172B20]">{s.title}</h3>
-              <p className="mx-auto mt-2 max-w-[16rem] text-sm leading-7 text-[#66736A]">{s.description}</p>
-            </div>
-          ))}
+    <Section tone="white">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+          <Head eyebrow={eyebrow} lead={lead} highlight={highlight} />
+          <p className="mb-6 text-sm leading-7" style={{ color: C.muted }}>{intro}</p>
+          <div className="grid grid-cols-2 gap-3">
+            <Img src={image} className={`h-56 w-full rounded-3xl ${image2 ? "" : "col-span-2"}`} />
+            {image2 && <Img src={image2} className="h-56 w-full rounded-3xl" />}
+          </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* 13. Technology table with savings bars (from portfolio) ----------------- */
-export type TechRow = { name: string; description: string; min: number; max: number; roi: string };
-export function TechTable({ rows }: { rows: TechRow[] }) {
-  return (
-    <section className="bg-white py-24 md:py-32">
-      <div className={wrap}>
-        <Head eyebrow="Technologies" lead="Proven systems," highlight="measured savings." />
-        <div className="divide-y divide-[#E3E8E0] border-y border-[#E3E8E0]">
-          {rows.map((r) => (
-            <motion.div key={r.name} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
-              className="grid gap-4 py-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-              <h3 className="text-xl font-medium text-[#172B20] lg:col-span-3">{r.name}</h3>
-              <p className="text-sm leading-7 text-[#66736A] lg:col-span-5">{r.description}</p>
-              <div className="lg:col-span-3">
-                <div className="flex justify-between text-xs text-[#66736A]"><span>Energy savings</span><span className="font-semibold text-[#172B20]">{r.min}–{r.max}%</span></div>
-                <div className="relative mt-2 h-2 bg-[#E3E8E0]">
-                  <div className="absolute inset-y-0 bg-[#39804B]" style={{ left: `${r.min}%`, width: `${r.max - r.min}%` }} />
+        <div className="lg:col-span-7">
+          {items.map((it, i) => (
+            <Reveal key={it.title}>
+              <div className="flex gap-5 border-t py-6" style={{ borderColor: C.line }}>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-sm font-semibold" style={{ ...display, background: C.lime, color: C.darker }}>{i + 1}</span>
+                <div>
+                  <h3 style={{ ...display, color: C.ink }} className="text-xl font-semibold">{it.title}</h3>
+                  <p className="mt-1 text-sm leading-7" style={{ color: C.muted }}>{it.description}</p>
                 </div>
               </div>
-              <div className="lg:col-span-1 lg:text-right">
-                <p className="text-lg font-medium text-[#27653F]">{r.roi}</p>
-                <p className="text-xs text-[#66736A]">yrs ROI</p>
-              </div>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }
 
-/* 14. Case study: photo + metric cards ------------------------------------ */
-export function CaseStudy({
-  tag, title, intro, image, metrics, points, dark = true,
-}: {
-  tag: string; title: string; intro: string; image: string;
-  metrics: { value: string; label: string }[]; points: string[]; dark?: boolean;
-}) {
+/* ───────── Photo grid (like "Our Farming Excellence") ───────── */
+export function PhotoGrid({
+  eyebrow, lead, highlight, photos,
+}: { eyebrow: string; lead: string; highlight: string; photos: { src: string; caption: string }[] }) {
   return (
-    <section className={`${dark ? "bg-[#142A20] text-white" : "bg-[#F7F7F2] text-[#172B20]"} py-24 md:py-32`}>
-      <div className={`${wrap} grid items-center gap-12 lg:grid-cols-2 lg:gap-20`}>
-        <div className="relative">
-          <img src={image} alt={title} className="h-[360px] w-full object-cover sm:h-[520px]" />
-          <span className="absolute left-0 top-6 bg-[#B4D5B4] px-4 py-2 text-xs font-semibold text-[#11271B]">{tag}</span>
-        </div>
-        <div>
-          <h2 className="text-3xl font-medium leading-tight sm:text-4xl">{title}</h2>
-          <p className={`mt-5 text-sm leading-8 ${dark ? "text-white/65" : "text-[#66736A]"}`}>{intro}</p>
-          <div className="mt-8 grid grid-cols-2 gap-px bg-[#D6DED3]/40">
-            {metrics.map((m) => (
-              <div key={m.label} className={`${dark ? "bg-[#18372A]" : "bg-white"} p-5`}>
-                <p className="text-3xl font-medium text-[#39804B] sm:text-4xl" style={dark ? { color: "#B4D5B4" } : undefined}>{m.value}</p>
-                <p className={`mt-1 text-xs ${dark ? "text-white/60" : "text-[#66736A]"}`}>{m.label}</p>
-              </div>
-            ))}
+    <Section tone="white">
+      <Head eyebrow={eyebrow} lead={lead} highlight={highlight} center />
+      <div className="grid auto-rows-[180px] grid-cols-2 gap-4 md:grid-cols-4 md:auto-rows-[220px]">
+        {photos.map((p, i) => (
+          <div key={p.src} className={`relative overflow-hidden rounded-3xl ${i === 0 ? "row-span-2 md:col-span-2" : ""}`}>
+            <Img src={p.src} alt={p.caption} className="h-full w-full transition duration-500 hover:scale-105" />
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-4 pt-10 text-sm font-medium text-white">{p.caption}</span>
           </div>
-          <ul className="mt-8 space-y-3">
-            {points.map((p) => (
-              <li key={p} className="flex items-start gap-3 text-sm leading-6">
-                <Check size={17} className="mt-0.5 shrink-0 text-[#39804B]" style={dark ? { color: "#B4D5B4" } : undefined} /> {p}
-              </li>
-            ))}
-          </ul>
-        </div>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }
 
-/* 15. Interactive industry tabs ------------------------------------------- */
-export function IndustryTabs({ industries }: { industries: { name: string; solutions: string[] }[] }) {
-  const [active, setActive] = useState(0);
+/* ───────── Other solutions ───────── */
+export function MoreSolutions({ currentSlug }: { currentSlug: string }) {
+  const others = solutions.filter((s) => s.slug !== currentSlug);
   return (
-    <section className="bg-[#F7F7F2] py-24 md:py-32">
-      <div className={wrap}>
-        <Head eyebrow="By industry" lead="Pick your sector," highlight="see what fits." />
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div role="tablist" className="flex gap-2 overflow-x-auto pb-2 lg:col-span-4 lg:flex-col lg:overflow-visible">
-            {industries.map((ind, i) => (
-              <button key={ind.name} role="tab" aria-selected={i === active} onClick={() => setActive(i)}
-                className={`shrink-0 border-l-2 px-5 py-3 text-left text-sm transition ${i === active ? "border-[#27653F] bg-white font-medium text-[#172B20]" : "border-transparent text-[#66736A] hover:bg-white/60"}`}>
-                {ind.name}
-              </button>
-            ))}
-          </div>
-          <div className="bg-white p-8 md:p-12 lg:col-span-8" key={active}>
-            <h3 className="text-2xl font-medium text-[#172B20]">{industries[active].name}</h3>
-            <div className="mt-8 flex flex-wrap gap-3">
-              {industries[active].solutions.map((s) => (
-                <span key={s} className="bg-[#EAF2E7] px-4 py-2 text-sm text-[#27653F]">{s}</span>
-              ))}
-            </div>
-          </div>
-        </div>
+    <Section tone="white">
+      <div className="mb-10 flex items-end justify-between gap-6">
+        <h2 style={{ ...display, color: C.ink }} className="text-4xl font-semibold sm:text-5xl">Explore other solutions</h2>
+        <Link to="/solutions" className="hidden text-sm font-semibold underline-offset-4 hover:underline sm:block" style={{ color: C.dark }}>
+          View all solutions
+        </Link>
       </div>
-    </section>
-  );
-}
-
-/* 16. Image gallery strip -------------------------------------------------- */
-export function Gallery({ title, images }: { title: string; images: { src: string; caption: string }[] }) {
-  return (
-    <section className="bg-white py-24 md:py-28">
-      <div className={wrap}>
-        <h2 className="mb-10 text-3xl font-medium text-[#172B20] sm:text-4xl">{title}</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {images.map((im) => (
-            <figure key={im.caption} className="group relative overflow-hidden">
-              <img src={im.src} alt={im.caption} className="h-64 w-full object-cover transition duration-500 group-hover:scale-105" />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#071910]/85 to-transparent p-4 text-sm text-white">{im.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {others.map((s) => (
+          <Link
+            key={s.slug}
+            to={`/solutions/${s.slug}`}
+            className="group flex items-center justify-between rounded-2xl border p-5 transition hover:shadow-md"
+            style={{ background: C.bg, borderColor: C.line }}
+          >
+            <span className="flex items-center gap-4">
+              <span className="grid h-11 w-11 place-items-center rounded-xl text-sm font-semibold" style={{ ...display, background: C.dark, color: C.lime }}>{s.number}</span>
+              <span style={{ ...display, color: C.ink }} className="text-lg font-semibold">{s.title}</span>
+            </span>
+            <ArrowUpRight size={20} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" style={{ color: C.dark }} />
+          </Link>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }
