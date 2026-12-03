@@ -114,6 +114,7 @@ import { AboutProcessSection } from '@/components/AboutCompo/AboutSections';
 import { AboutPurpose } from '@/components/AboutCompo/Ourpurpose';
 import { AboutValues } from '@/components/AboutCompo/Ourvalues';
 import TeamSection from '@/components/AboutCompo/TeamSection';
+import Contactsection from '@/components/AboutCompo/Contactsection';
 
 
 
@@ -123,9 +124,10 @@ export function AboutPage() {
       <AboutHero />
       <Visionmission />
       <IdentitySection />
-      <JourneySection />
+      {/* <JourneySection /> */}
       <SolarEnergyVideo />
       <AboutValues />
+      {/* <Contactsection /> */}
       {/* <AboutProcessSection /> */}
       <AboutPurpose />
       {/* <ApproachSection /> */}
@@ -138,6 +140,8 @@ export function AboutPage() {
         <Link to="/impact">Impact</Link>
         <ArrowRight size={12} />
       </div>
+     
+      
     </main>
   );
 }
