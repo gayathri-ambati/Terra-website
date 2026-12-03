@@ -19,7 +19,7 @@ export default function TermsAndConditions() {
         <Leaf size={220} strokeWidth={1} className="rotate-[135deg]" />
       </div>
 
-      <div className="shell relative z-10 mx-auto max-w-4xl px-4 py-16 sm:py-20">
+      <div className="shell relative z-10 mx-auto max-w-4xl px-4 py-16 sm:py-20 mt-12">
         <Link
           to="/"
           className="inline-flex items-center gap-2 rounded-full border border-[#8EBB62] bg-white/70 px-4 py-2 font-body text-sm font-semibold text-[#10271E] transition hover:bg-[#EFF6E2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3E8C2F]"
