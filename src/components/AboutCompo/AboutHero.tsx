@@ -2,7 +2,22 @@
 // import { useEffect, useState, type CSSProperties } from 'react';
 // import { MaskedLines } from '@/components/Reveal';
 
-// const slides = [
+// type Slide = {
+//   eyebrow: string;
+//   title: string[];
+//   description: string;
+//   label: string;
+//   image: string;
+//   imageAlt: string;
+//   imageLabel: string;
+//   features: string[];
+//   badge: string;
+//   badgeText: string;
+//   cta: string;
+//   href: string;
+// };
+
+// const slides: Slide[] = [
 //   {
 //     eyebrow: 'About Terra',
 //     title: ['A decade of', 'engineering', 'for the real world.'],
@@ -21,7 +36,8 @@
 //     ],
 //     badge: '10+ YEARS',
 //     badgeText: 'OF ENGINEERING',
-//     cta: 'EXPLORE TERRA',
+//     cta: 'EXPLORE WHAT WE DO',
+//     href: '/solutions',
 //   },
 //   {
 //     eyebrow: 'Clean Energy',
@@ -42,6 +58,7 @@
 //     badge: 'CLEAN',
 //     badgeText: 'ENERGY FUTURE',
 //     cta: 'OUR ENERGY SOLUTIONS',
+//     href: '/solutions',
 //   },
 //   {
 //     eyebrow: 'Sustainable Agriculture',
@@ -62,6 +79,7 @@
 //     badge: 'GROW',
 //     badgeText: 'SUSTAINABLY',
 //     cta: 'DISCOVER AGRICULTURE',
+//     href: '/agriculture',
 //   },
 // ];
 
@@ -114,6 +132,7 @@
 
 // export function AboutHero() {
 //   const [activeSlide, setActiveSlide] = useState(0);
+//   const [paused, setPaused] = useState(false);
 //   const currentSlide = slides[activeSlide];
 
 //   const nextSlide = () => setActiveSlide((p) => (p + 1) % slides.length);
@@ -126,14 +145,19 @@
 //   ];
 
 //   useEffect(() => {
+//     if (paused) return;
 //     const interval = setInterval(() => {
 //       setActiveSlide((p) => (p + 1) % slides.length);
 //     }, 6000);
 //     return () => clearInterval(interval);
-//   }, []);
+//   }, [paused]);
 
 //   return (
-//     <section className="w-full bg-white">
+//     <section
+//       className="w-full bg-white"
+//       onMouseEnter={() => setPaused(true)}
+//       onMouseLeave={() => setPaused(false)}
+//     >
 //       <div className="relative w-full overflow-hidden bg-white">
 //         {/* Height is content-driven: the section ends right after the CTA row */}
 //         <div className="relative grid min-h-[560px] lg:grid-cols-2">
@@ -141,7 +165,7 @@
 //           <div className="relative z-20 flex flex-col justify-between bg-white px-6 py-6 sm:px-10 lg:bg-transparent lg:pl-16 lg:pr-28 lg:py-8">
 //             {/* BRAND */}
 //             <div className="mb-3 flex items-center justify-between">
-//               <div className="flex items-center gap-3">
+//               <a href="/" className="flex items-center gap-3">
 //                 <div
 //                   className="flex h-10 w-10 items-center justify-center rounded-lg text-white"
 //                   style={{ background: TEAL }}
@@ -167,7 +191,7 @@
 //                     ENGINEERING A BETTER FUTURE
 //                   </p>
 //                 </div>
-//               </div>
+//               </a>
 
 //               <div className="hidden pr-24 sm:block">
 //                 <Waves stroke="#9CA3AF" />
@@ -221,12 +245,8 @@
 
 //             {/* CTA + SLIDE CONTROLS (last row of the section) */}
 //             <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-4">
-//               <button
-//                 onClick={() =>
-//                   document
-//                     .getElementById('about')
-//                     ?.scrollIntoView({ behavior: 'smooth' })
-//                 }
+//               <a
+//                 href={currentSlide.href}
 //                 className="group flex items-center gap-3 rounded-full px-7 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-md transition-all duration-300 hover:brightness-90"
 //                 style={{ background: CYAN }}
 //               >
@@ -234,18 +254,19 @@
 //                 <span className="transition-transform group-hover:translate-x-1">
 //                   →
 //                 </span>
-//               </button>
+//               </a>
 
 //               <div className="flex items-center gap-3">
-//                 {slides.map((_, index) => (
+//                 {slides.map((slide, index) => (
 //                   <button
-//                     key={index}
+//                     key={slide.href}
 //                     onClick={() => setActiveSlide(index)}
 //                     aria-label={`Go to slide ${index + 1}`}
 //                     className="h-[3px] transition-all duration-500"
 //                     style={{
 //                       width: activeSlide === index ? 48 : 24,
-//                       background: activeSlide === index ? CYAN : `${CYAN}55`,
+//                       background:
+//                         activeSlide === index ? CYAN : `${CYAN}55`,
 //                     }}
 //                   />
 //                 ))}
@@ -288,11 +309,23 @@
 //               aria-hidden="true"
 //             >
 //               {/* lighter diagonal block, bottom right */}
-//               <path d="M170 600 L500 290 L500 600 Z" fill="#4FA874" opacity="0.55" />
+//               <path
+//                 d="M170 600 L500 290 L500 600 Z"
+//                 fill="#4FA874"
+//                 opacity="0.55"
+//               />
 //               {/* darker diagonal band, bottom left */}
-//               <path d="M95 600 L330 600 L120 420 Z" fill="#103826" opacity="0.55" />
+//               <path
+//                 d="M95 600 L330 600 L120 420 Z"
+//                 fill="#103826"
+//                 opacity="0.55"
+//               />
 //               {/* soft diagonal highlight, top right */}
-//               <path d="M330 0 L500 0 L500 160 Z" fill="#3A8B5C" opacity="0.35" />
+//               <path
+//                 d="M330 0 L500 0 L500 160 Z"
+//                 fill="#3A8B5C"
+//                 opacity="0.35"
+//               />
 
 //               {/* white shape with S-curve edge (desktop) */}
 //               <g className="hidden lg:block">
@@ -338,8 +371,10 @@
 //               }
 //             >
 //               {/* FIRST IMAGE */}
-//               <div
-//                 className="absolute rotate-45 overflow-hidden rounded-[28px] border-[6px] border-white shadow-2xl"
+//               <a
+//                 href={currentSlide.href}
+//                 aria-label={currentSlide.imageAlt}
+//                 className="absolute block rotate-45 overflow-hidden rounded-[28px] border-[6px] border-white shadow-2xl transition-transform duration-300 hover:scale-[1.03]"
 //                 style={{
 //                   left: 'calc(var(--s) * 0.207)',
 //                   top: 'calc(var(--s) * 0.947)',
@@ -352,11 +387,13 @@
 //                   alt={currentSlide.imageAlt}
 //                   className="h-full w-full -rotate-45 scale-[1.5] object-cover transition-all duration-700"
 //                 />
-//               </div>
+//               </a>
 
 //               {/* SECOND IMAGE */}
-//               <div
-//                 className="absolute rotate-45 overflow-hidden rounded-[28px] border-[6px] border-white shadow-2xl"
+//               <a
+//                 href={currentSlide.href}
+//                 aria-label="Terra Ecopreneurs sustainable project"
+//                 className="absolute block rotate-45 overflow-hidden rounded-[28px] border-[6px] border-white shadow-2xl transition-transform duration-300 hover:scale-[1.03]"
 //                 style={{
 //                   left: 'calc(var(--s) * 0.947)',
 //                   top: 'calc(var(--s) * 1.687)',
@@ -369,11 +406,13 @@
 //                   alt="Terra Ecopreneurs sustainable project"
 //                   className="h-full w-full -rotate-45 scale-[1.5] object-cover transition-all duration-700"
 //                 />
-//               </div>
+//               </a>
 
 //               {/* THIRD IMAGE */}
-//               <div
-//                 className="absolute rotate-45 overflow-hidden rounded-[28px] border-[6px] border-white shadow-2xl"
+//               <a
+//                 href={currentSlide.href}
+//                 aria-label="Terra Ecopreneurs project highlight"
+//                 className="absolute block rotate-45 overflow-hidden rounded-[28px] border-[6px] border-white shadow-2xl transition-transform duration-300 hover:scale-[1.03]"
 //                 style={{
 //                   left: 'calc(var(--s) * 0.947)',
 //                   top: 'calc(var(--s) * 0.207)',
@@ -386,7 +425,7 @@
 //                   alt="Terra Ecopreneurs project highlight"
 //                   className="h-full w-full -rotate-45 scale-[1.5] object-cover transition-all duration-700"
 //                 />
-//               </div>
+//               </a>
 //             </div>
 
 //             {/* FLOATING BADGE (sits on the curve) */}
@@ -403,19 +442,22 @@
 //               <div className="mt-2 h-px w-10 bg-white/80" />
 //             </div>
 
-//             {/* CAPTION + COUNTER (replaces price block) */}
-//             <div className="absolute bottom-6 right-6 z-20 text-right text-white sm:bottom-8 sm:right-10">
+//             {/* CAPTION + COUNTER (also links to the related page) */}
+//             <a
+//               href={currentSlide.href}
+//               className="group absolute bottom-6 right-6 z-20 text-right text-white sm:bottom-8 sm:right-10"
+//             >
 //               <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/70">
 //                 Terra Ecopreneurs
 //               </p>
-//               <p className="text-xl font-extrabold sm:text-2xl">
+//               <p className="text-xl font-extrabold transition-colors group-hover:text-white/80 sm:text-2xl">
 //                 {currentSlide.imageLabel}
 //               </p>
 //               <p className="mt-1 text-sm tracking-widest">
 //                 0{activeSlide + 1}
 //                 <span className="text-white/60"> / 0{slides.length}</span>
 //               </p>
-//             </div>
+//             </a>
 //           </div>
 //         </div>
 //       </div>
@@ -445,67 +487,67 @@ type Slide = {
 
 const slides: Slide[] = [
   {
-    eyebrow: 'About Terra',
-    title: ['A decade of', 'engineering', 'for the real world.'],
+    eyebrow: 'Energy Solutions',
+    title: ['Large scale', 'energy solutions', 'for the future.'],
     description:
-      'Building meaningful solutions through engineering, innovation and a commitment to a more sustainable real world.',
-    label: 'Engineering a better tomorrow',
+      'Founded in 2024, Terra Ecopreneurs LLP is an established Energy Solutions company based out of Bangalore, India. We facilitate large-scale energy solutions to reduce specific energy consumption and costs.',
+    label: 'Reducing specific energy consumption',
     image:
-      'https://i.pinimg.com/736x/8b/7d/3b/8b7d3bd436132f1b139c298cb003e5c0.jpg',
-    imageAlt: 'Electrical power and engineering infrastructure',
-    imageLabel: 'Engineering & Innovation',
+      'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1400&q=90',
+    imageAlt: 'Large scale renewable energy infrastructure',
+    imageLabel: 'Renewables & Efficiency',
     features: [
-      'ENGINEERING EXCELLENCE',
-      'SMART TECHNOLOGY',
-      'SUSTAINABLE SOLUTIONS',
-      'REAL-WORLD IMPACT',
+      'RENEWABLES',
+      'HVAC SOLUTIONS',
+      'INDUSTRY ENERGY AUDIT',
+      'SUSTAINABILITY',
     ],
-    badge: '10+ YEARS',
-    badgeText: 'OF ENGINEERING',
-    cta: 'EXPLORE WHAT WE DO',
+    badge: '2024',
+    badgeText: 'FOUNDED IN',
+    cta: 'EXPLORE SOLUTIONS',
     href: '/solutions',
   },
   {
-    eyebrow: 'Clean Energy',
-    title: ['Powering progress', 'with clean energy.'],
+    eyebrow: 'Our Vision',
+    title: ['Facilitating', 'multi-MW', 'renewables.'],
     description:
-      'Creating smarter energy solutions that help businesses reduce their environmental impact and build a cleaner future.',
-    label: 'Powering a sustainable future',
+      'Promoted by Rajendra Sagar and Ashwin Kumar, partnered with Tier-1 Contractors for delivering multi-million US$ energy solutions. Our vision is to reduce costs of energy supply with Multi MW Renewables.',
+    label: 'Partnering with Tier-1 Contractors',
     image:
       'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=90',
     imageAlt: 'Solar panels generating renewable energy',
-    imageLabel: 'Renewable Energy',
+    imageLabel: 'Multi-MW Renewables',
     features: [
-      'RENEWABLE ENERGY',
-      'ENERGY OPTIMIZATION',
-      'SMART MONITORING',
-      'LOWER EMISSIONS',
+      'TIER-1 PARTNERSHIPS',
+      'DEMAND SIDE REDUCTION',
+      'COST OPTIMIZATION',
+      'LARGE SCALE PROJECTS',
     ],
-    badge: 'CLEAN',
-    badgeText: 'ENERGY FUTURE',
-    cta: 'OUR ENERGY SOLUTIONS',
-    href: '/solutions',
+    badge: 'TIER-1',
+    badgeText: 'CONTRACTORS',
+    cta: 'OUR VISION',
+    href: '/vision',
   },
   {
-    eyebrow: 'Sustainable Agriculture',
-    title: ['Growing better', 'for generations.'],
+    eyebrow: 'Target Sectors',
+    title: ['Serving diverse', 'manufacturing', 'industries.'],
     description:
-      'Combining technology, engineering and sustainable practices to create meaningful change for agriculture and communities.',
-    label: 'Building a greener tomorrow',
+      'We target Automotive, Auto ancillaries, Textile, Pharma, Rubber/Tyre, Hospitality, Healthcare, Aerospace, Dairy, IT industry (Commercial Buildings), FMCG and manufacturing industries.',
+    label: 'Energy I Air I Water I Sustainability',
     image:
-      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=90',
-    imageAlt: 'Green agricultural fields and sustainable landscape',
-    imageLabel: 'Sustainable Agriculture',
+      'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=90',
+    imageAlt: 'Modern manufacturing and industrial facility',
+    imageLabel: 'Industrial Sectors',
     features: [
-      'SMART AGRICULTURE',
-      'FARMER DEVELOPMENT',
-      'RESOURCE EFFICIENCY',
-      'RURAL COMMUNITIES',
+      'AUTOMOTIVE & ANCILLARIES',
+      'TEXTILE & PHARMA',
+      'HOSPITALITY & HEALTHCARE',
+      'FMCG & MANUFACTURING',
     ],
-    badge: 'GROW',
-    badgeText: 'SUSTAINABLY',
-    cta: 'DISCOVER AGRICULTURE',
-    href: '/agriculture',
+    badge: 'DIVERSE',
+    badgeText: 'SECTORS',
+    cta: 'TARGET SECTORS',
+    href: '/sectors',
   },
 ];
 
@@ -614,7 +656,7 @@ export function AboutHero() {
                     Terra Ecopreneurs
                   </p>
                   <p className="mt-1 text-[9px] tracking-[0.18em] text-slate-500">
-                    ENGINEERING A BETTER FUTURE
+                    ENERGY I AIR I WATER I SUSTAINABILITY
                   </p>
                 </div>
               </a>

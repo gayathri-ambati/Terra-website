@@ -62,14 +62,7 @@ export function AboutPurpose() {
         {/* RIGHT - CONTENT */}
         <div className="pt-4 lg:pt-0">
 
-          {/* Eyebrow */}
-          <div className="mb-6 flex items-center gap-3">
-            <span className="h-[2px] w-10 bg-[#829B51]" />
-
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#829B51]">
-              Who We Are
-            </p>
-          </div>
+         
 
           {/* Heading */}
           <h2 className="max-w-xl text-4xl font-semibold leading-[1.15] tracking-tight text-[#173B2B] sm:text-5xl md:text-6xl">
