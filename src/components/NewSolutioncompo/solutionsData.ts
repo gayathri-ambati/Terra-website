@@ -24,7 +24,7 @@ export const solutions = [
     description:
       "Digital transformation and industrial automation solutions built around Industry 4.0.",
     image:
-      "https://images.unsplash.com/photo-1563770660941-209a3b1b7b0e?auto=format&fit=crop&w=1400&q=85",
+      "https://i.pinimg.com/736x/75/5b/f4/755bf41ac03c7ccb44783e88bf5861af.jpg",
   },
   {
     number: "04",
@@ -246,7 +246,7 @@ export const industries = [
   {
     name: "Dairy",
     image:
-      "https://images.unsplash.com/photo-1528498033373-2c9c9b6d3d8a?auto=format&fit=crop&w=1400&q=85",
+      "https://i.pinimg.com/736x/78/82/a3/7882a351e07a92906f3eef83707c9abb.jpg",
     solutions: [
       "Efficient Hot & Chilled Water Stratification",
       "Boiler Waste Heat Recovery",
