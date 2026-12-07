@@ -3,6 +3,7 @@ import React, {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 
@@ -51,7 +52,11 @@ type TerraAgentMessage =
   | { type: "navigate"; path: string }
   | { type: "fill_field"; field: string; value: string }
   | { type: "submit_contact" }
-  | { type: "request_page_context" };
+  | { type: "request_page_context" }
+  | { type: "start_page_tour" }
+  | { type: "tour_scroll_to"; index: number }
+  | { type: "tour_cancel" }
+  | { type: "tour_complete" };
 
 type ContactResultEvent = CustomEvent<{
   success: boolean;
@@ -73,8 +78,76 @@ const SOLUTION_ROUTES: Record<string, string> = {
   "other-enquiry": "/contact",
 };
 
+
 const AGENT_TOPIC = "terra";
 const WEBSITE_TOPIC = "terra-ui";
+
+type TerraPageSection = { heading: string; content: string };
+
+function collectTerraPageSections() {
+  const main = document.querySelector<HTMLElement>("main") ||
+    document.querySelector<HTMLElement>('[role="main"]') || document.body;
+  const sections: TerraPageSection[] = [];
+  const targets: HTMLElement[] = [];
+  const seen = new Set<string>();
+
+  const headings = Array.from(
+    main.querySelectorAll<HTMLElement>("h1, h2, h3, h4")
+  );
+
+  for (const headingElement of headings) {
+    const heading = headingElement.innerText?.replace(/\s+/g, " ").trim();
+    if (!heading) continue;
+
+    // Find the smallest parent that contains useful explanatory copy.
+    let container = headingElement.parentElement;
+    while (container && container !== main) {
+      const text = container.innerText?.replace(/\s+/g, " ").trim() || "";
+      if (text.length >= 45) break;
+      container = container.parentElement;
+    }
+
+    if (!container || container === main) {
+      container = headingElement.closest("section, article") as HTMLElement ||
+        headingElement.parentElement;
+    }
+
+    const content = container?.innerText?.replace(/\s+/g, " ").trim() || "";
+    if (!container || content.length < 35) continue;
+
+    const key = `${heading.toLowerCase()}|${content.slice(0, 220).toLowerCase()}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    targets.push(container);
+    sections.push({ heading, content: content.slice(0, 2200) });
+    if (sections.length >= 45) break;
+  }
+
+  // Last-resort fallback for pages whose content has no semantic headings.
+  if (!sections.length) {
+    for (const element of Array.from(main.querySelectorAll<HTMLElement>("section, article"))) {
+      const content = element.innerText?.replace(/\s+/g, " ").trim() || "";
+      if (content.length < 80) continue;
+      const heading = element.querySelector<HTMLElement>("h1, h2, h3, h4")?.innerText?.trim() || "Page section";
+      const key = `${heading.toLowerCase()}|${content.slice(0, 220).toLowerCase()}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      targets.push(element);
+      sections.push({ heading, content: content.slice(0, 2200) });
+      if (sections.length >= 45) break;
+    }
+  }
+
+  return {
+    title: document.title,
+    pathname: window.location.pathname,
+    sections,
+    targets,
+    content: (main.innerText || "").replace(/\s+/g, " ").trim().slice(0, 12000),
+  };
+}
+
 
 const VoiceAgentPanel: React.FC<VoiceAgentPanelProps> = ({
   onEnd,
@@ -95,6 +168,8 @@ const VoiceAgentPanel: React.FC<VoiceAgentPanelProps> = ({
   );
   const [sending, setSending] = useState(false);
   const [agentError, setAgentError] = useState("");
+  const tourTargetsRef = useRef<HTMLElement[]>([]);
+  const startTourAfterNavigationRef = useRef(false);
 
   const isConnected = connectionState === ConnectionState.Connected;
   const isMicrophoneEnabled = localParticipant.isMicrophoneEnabled;
@@ -135,26 +210,45 @@ const VoiceAgentPanel: React.FC<VoiceAgentPanelProps> = ({
   // ======================================
 
   const sendPageContext = useCallback(async () => {
-    const mainContent =
-      document.querySelector("main") ||
-      document.querySelector('[role="main"]') ||
-      document.body;
-
-    const content = (mainContent as HTMLElement).innerText
-      .trim()
-      .slice(0, 10000);
-
+    const page = collectTerraPageSections();
     await sendToAgent({
       type: "page_context",
-      pathname: location.pathname,
-      title: document.title,
-      content,
+      pathname: page.pathname,
+      title: page.title,
+      content: page.content.slice(0, 9000),
     });
-  }, [sendToAgent, location.pathname]);
+  }, [sendToAgent]);
+
+  const sendPageTourSections = useCallback(async () => {
+    const page = collectTerraPageSections();
+    tourTargetsRef.current = page.targets;
+
+    await sendToAgent({
+      type: "page_tour_begin",
+      pathname: page.pathname,
+      title: page.title,
+      total: page.sections.length,
+    });
+
+    if (page.sections.length === 0) {
+      await sendToAgent({ type: "page_tour_empty" });
+      return;
+    }
+
+    // Send one section per reliable data message so large pages do not
+    // exceed LiveKit's data-packet size limits.
+    for (let index = 0; index < page.sections.length; index += 1) {
+      await sendToAgent({
+        type: "page_tour_section_data",
+        index,
+        section: page.sections[index],
+      });
+    }
+  }, [sendToAgent]);
 
   // Handle navigation and contact events sent by agent.js.
   useEffect(() => {
-    const handleAgentData = (
+    const handleAgentData = async (
       payload: Uint8Array,
       _participant?: Participant,
       _kind?: unknown,
@@ -171,12 +265,40 @@ const VoiceAgentPanel: React.FC<VoiceAgentPanelProps> = ({
 
         switch (message.type) {
           case "navigate": {
-            if (
-              typeof message.path === "string" &&
-              message.path.startsWith("/")
-            ) {
+            if (typeof message.path === "string" && message.path.startsWith("/")) {
+              startTourAfterNavigationRef.current = true;
               navigate(message.path);
             }
+            break;
+          }
+
+          case "start_page_tour": {
+            window.setTimeout(() => void sendPageTourSections(), 500);
+            break;
+          }
+
+          case "tour_scroll_to": {
+            if (typeof message.index !== "number") break;
+            const target = tourTargetsRef.current[message.index];
+            if (!target) {
+              await sendToAgent({ type: "tour_section_visible", index: message.index, missing: true });
+              break;
+            }
+            target.style.scrollMarginTop = "110px";
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+            window.setTimeout(() => {
+              void sendToAgent({ type: "tour_section_visible", index: message.index, missing: false });
+            }, 900);
+            break;
+          }
+
+          case "tour_cancel": {
+            startTourAfterNavigationRef.current = false;
+            break;
+          }
+
+          case "tour_complete": {
+            console.log("[TERRA] Guided page tour completed.");
             break;
           }
 
@@ -223,7 +345,7 @@ const VoiceAgentPanel: React.FC<VoiceAgentPanelProps> = ({
     return () => {
       room.off(RoomEvent.DataReceived, handleAgentData);
     };
-  }, [room, navigate, sendPageContext]);
+  }, [room, navigate, sendPageContext, sendPageTourSections, sendToAgent]);
 
   // ======================================
   // SEND PAGE CONTEXT WHEN ROUTE CHANGES
@@ -232,14 +354,21 @@ const VoiceAgentPanel: React.FC<VoiceAgentPanelProps> = ({
   useEffect(() => {
     if (!isConnected) return;
 
+    let tourTimer: number | undefined;
     const frame = requestAnimationFrame(() => {
       void sendPageContext();
+
+      if (startTourAfterNavigationRef.current) {
+        startTourAfterNavigationRef.current = false;
+        tourTimer = window.setTimeout(() => void sendPageTourSections(), 900);
+      }
     });
 
     return () => {
       cancelAnimationFrame(frame);
+      if (tourTimer) window.clearTimeout(tourTimer);
     };
-  }, [location.pathname, isConnected, sendPageContext]);
+  }, [location.pathname, isConnected, sendPageContext, sendPageTourSections]);
 
   // Forward the actual contact form result to the agent.
   useEffect(() => {
