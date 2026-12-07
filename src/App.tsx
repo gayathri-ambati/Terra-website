@@ -27,6 +27,7 @@ import EnergyAuditsPage from './pages/solutions/EnergyAuditsPage';
 import SustainabilityPage from './pages/solutions/SustainabilityPage';
 import VoiceAgent from "@/components/VoiceAgent/VoiceAgent";
 
+
 function Shell() {
   const { pathname } = useLocation();
   usePageMeta(pathname);
@@ -61,6 +62,7 @@ function Shell() {
           <Route path="/portfolio" element={<TerraEcoPortfolio />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsAndConditions />} />
+        
           <Route path="*" element={<HomePage />} />
         </Routes>
       </div>
