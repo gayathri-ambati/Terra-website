@@ -1,598 +1,357 @@
 
 /* =========================================
-   TERRA AI - FLOATING BUTTON
+   TERRA AI - FLOATING MICROPHONE LAUNCHER
 ========================================= */
 
-.terra-voice-float {
-  position: fixed;
-  right: 24px;
-  bottom: 100px;
-  z-index: 9998;
-  width: 60px;
-  height: 60px;
+.terra-ai-launcher {
+  position: fixed !important;
+  right: 28px !important;
+  bottom: 108px !important;
+  z-index: 9998 !important;
+
   display: flex;
   align-items: center;
-  justify-content: center;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #087f8c, #064b65);
+  gap: 12px;
+
+  padding: 9px 19px 9px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+
   color: #ffffff;
+  background: #071a2b;
+
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+
   cursor: pointer;
-  box-shadow: 0 8px 25px rgba(0, 70, 85, 0.28);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.3s ease, background 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.terra-voice-float:hover {
-  transform: translateY(-3px) scale(1.04);
-  box-shadow: 0 12px 30px rgba(0, 70, 85, 0.35);
+.terra-ai-launcher:hover {
+  transform: translateY(-4px);
+  background: #0b2942;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
+}
+
+.terra-ai-launcher-orb {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 49px;
+  height: 49px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  color: #071a2b;
+  background: #8be65c;
+
+  box-shadow: 0 0 0 5px rgba(139, 230, 92, 0.12);
+  transition: transform 0.3s ease;
+}
+
+.terra-ai-launcher:hover .terra-ai-launcher-orb {
+  transform: scale(1.08);
+}
+
+.terra-ai-launcher-label {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 /* =========================================
-   MAIN VOICE PANEL
+   TERRA AI - ASSISTANT WINDOW
 ========================================= */
 
-.terra-voice-panel {
-  position: fixed;
-  right: 24px;
-  bottom: 174px;
-  z-index: 9999;
-
-  width: 440px;
-  max-width: calc(100vw - 32px);
-  max-height: calc(100dvh - 195px);
+.terra-ai-window {
+  position: fixed !important;
+  right: 28px !important;
+  bottom: 24px !important;
+  z-index: 9999 !important;
 
   display: flex;
   flex-direction: column;
 
-  overflow: hidden;
-  background: #ffffff;
-  color: #173650;
-  border: 1px solid #e8eeeb;
-  border-radius: 25px;
+  width: 400px;
+  max-width: calc(100vw - 28px);
+  height: min(690px, calc(100dvh - 40px));
 
-  box-shadow: 0 18px 60px rgba(0, 35, 48, 0.22);
-  font-family: inherit;
+  overflow: hidden;
+
+  border: 1px solid rgba(13, 80, 78, 0.12);
+  border-radius: 22px;
+
+  background: #ffffff;
+  box-shadow: 0 20px 70px rgba(0, 25, 35, 0.25);
 }
 
 /* =========================================
-   HEADER
+   WELCOME SCREEN
 ========================================= */
 
-.terra-voice-header {
-  flex: 0 0 auto;
+.terra-ai-welcome {
+  position: relative;
+
   display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 16px 20px;
-  background: linear-gradient(120deg, #073b50, #075c68);
-  color: #ffffff;
+  justify-content: center;
+
+  padding: 38px 28px;
+  overflow-y: auto;
+
+  text-align: center;
+
+  background:
+    radial-gradient(
+      circle at 50% 24%,
+      rgba(139, 230, 92, 0.15),
+      transparent 43%
+    ),
+    #f8fbfa;
 }
 
-.terra-voice-avatar {
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
+.terra-ai-close {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+
   display: grid;
+  width: 36px;
+  height: 36px;
   place-items: center;
+
+  border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
-}
 
-.terra-voice-heading {
-  flex: 1;
-  min-width: 0;
-}
+  color: #24464a;
+  background: #eaf1ee;
 
-.terra-voice-heading h3 {
-  margin: 0;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.terra-voice-heading span {
-  display: block;
-  margin-top: 3px;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 11px;
-}
-
-.terra-voice-close {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
   cursor: pointer;
   transition: background 0.2s ease;
 }
 
-.terra-voice-close:hover {
-  background: rgba(255, 255, 255, 0.23);
+.terra-ai-close:hover {
+  background: #dce9e3;
 }
 
-/* =========================================
-   SCROLLABLE CONTENT
-========================================= */
+/* Microphone avatar */
 
-.terra-voice-content {
-  width: 100%;
-  min-height: 0;
-  padding: 22px 24px 24px;
+.terra-ai-avatar {
+  position: relative;
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  text-align: center;
-  background: #ffffff;
-}
-
-.terra-voice-content::-webkit-scrollbar {
-  width: 5px;
-}
-
-.terra-voice-content::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.terra-voice-content::-webkit-scrollbar-thumb {
-  background: #dce8e2;
-  border-radius: 10px;
-}
-
-.terra-livekit-session {
-  display: block;
-  width: 100%;
-}
-
-.terra-voice-active {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* =========================================
-   VOICE ORB AND STATUS
-========================================= */
-
-.terra-voice-orb {
-  width: 82px;
-  height: 82px;
-  flex: 0 0 auto;
   display: grid;
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
   place-items: center;
-  margin-bottom: 16px;
+
+  margin-bottom: 27px;
+
   border-radius: 50%;
-  background: #e0f5f5;
-  color: #087f8c;
-  transition: background 0.3s ease, transform 0.3s ease;
+
+  color: #071a2b;
+  background: linear-gradient(135deg, #b6f58a, #65cb49);
+
+  box-shadow:
+    0 0 0 10px rgba(139, 230, 92, 0.10),
+    0 15px 35px rgba(18, 126, 111, 0.2);
+
+  animation: terra-ai-float 3s ease-in-out infinite;
 }
 
-.terra-state-listening {
-  animation: terra-pulse 1.8s infinite;
+.terra-ai-avatar-pulse {
+  position: absolute;
+  inset: -8px;
+
+  border: 1px solid rgba(101, 203, 73, 0.4);
+  border-radius: 50%;
+
+  animation: terra-ai-pulse 2s ease-out infinite;
+  pointer-events: none;
 }
 
-.terra-state-thinking {
-  background: #fff4d6;
-  color: #b7791f;
-  animation: terra-think 1s ease-in-out infinite;
+.terra-ai-eyebrow {
+  color: #159b81;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.4px;
 }
 
-.terra-state-speaking {
-  background: #d9f7e5;
-  color: #16a34a;
-  animation: terra-speak 0.7s ease-in-out infinite;
+.terra-ai-welcome h2 {
+  margin: 15px 0 10px;
+
+  color: #103b40;
+  font-size: 25px;
+  font-weight: 750;
+  line-height: 1.3;
 }
 
-.terra-state-initializing,
-.terra-state-connecting {
-  opacity: 0.7;
-}
+.terra-ai-welcome > p {
+  max-width: 300px;
+  margin: 0;
 
-@keyframes terra-pulse {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(8, 127, 140, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 0 18px rgba(8, 127, 140, 0);
-  }
-}
-
-@keyframes terra-think {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(0.93);
-  }
-}
-
-@keyframes terra-speak {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.1);
-  }
-}
-
-.terra-voice-content > h3,
-.terra-voice-active > h3 {
-  margin: 0 0 8px;
-  color: #173650;
-  font-size: 19px;
-  font-weight: 700;
-}
-
-.terra-voice-content > p,
-.terra-voice-active > p {
-  margin: 0 0 18px;
-  color: #687d8b;
+  color: #718285;
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.8;
 }
 
-/* =========================================
-   START CONVERSATION
-========================================= */
+/* Start conversation button */
 
-.terra-voice-start {
-  width: 100%;
-  min-height: 54px;
+.terra-ai-start {
   display: flex;
+  width: 100%;
+  min-height: 53px;
   align-items: center;
   justify-content: center;
   gap: 10px;
 
-  padding: 12px 18px;
-  border: none;
+  margin-top: 27px;
+  padding: 14px 17px;
+
+  border: 0;
   border-radius: 13px;
 
-  background: #087f8c;
-  color: #ffffff;
+  color: #071a2b;
+  background: #8be65c;
 
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.terra-voice-start:hover:not(:disabled) {
-  background: #066b78;
-  transform: translateY(-1px);
-}
-
-.terra-voice-start:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-/* =========================================
-   SOLUTIONS SECTION
-========================================= */
-
-.terra-voice-quick-actions {
-  width: 100%;
-  margin-top: 22px;
-  padding-top: 21px;
-  border-top: 1px solid #edf1ee;
-}
-
-.terra-voice-solutions-heading {
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-.terra-voice-solutions-heading h4 {
-  margin: 0 0 7px;
-  color: #173650;
-  font-size: 18px;
-  line-height: 1.35;
-  font-weight: 700;
-}
-
-.terra-voice-solutions-heading p {
-  margin: 0;
-  color: #718493;
   font-size: 13px;
-  line-height: 1.5;
-}
-
-/* Two equal columns */
-
-.terra-voice-solution-grid {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0 0 20px;
-}
-
-/* Individual solution card */
-
-.terra-voice-solution-btn {
-  width: 100%;
-  min-width: 0;
-  min-height: 84px;
-
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: 11px;
-
-  padding: 17px 14px;
-
-  border: 1px solid #dce8e1;
-  border-radius: 17px;
-
-  background: #f7f9f8;
-  color: #173650;
-
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 650;
-  line-height: 1.5;
-  text-align: left;
-
-  cursor: pointer;
-
-  transition:
-    background 0.22s ease,
-    border-color 0.22s ease,
-    box-shadow 0.22s ease,
-    transform 0.22s ease;
-}
-
-.terra-voice-solution-btn:hover:not(:disabled) {
-  background: #eff7ed;
-  border-color: #a8c994;
-  box-shadow: 0 5px 16px rgba(45, 90, 55, 0.08);
-  transform: translateY(-2px);
-}
-
-.terra-voice-solution-btn:active:not(:disabled) {
-  transform: scale(0.98);
-}
-
-.terra-voice-solution-btn:focus-visible,
-.terra-voice-book-now:focus-visible {
-  outline: 3px solid rgba(8, 127, 140, 0.25);
-  outline-offset: 3px;
-}
-
-.terra-voice-solution-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-/* Solution number */
-
-.terra-voice-solution-number {
-  flex: 0 0 18px;
-  color: #a2c88c;
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1.6;
-}
-
-/* Solution name */
-
-.terra-voice-solution-name {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: break-word;
-  word-break: normal;
-}
-
-/* =========================================
-   BOOK NOW BUTTON
-========================================= */
-
-.terra-voice-book-now {
-  width: 100%;
-  min-height: 58px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  margin-top: 0;
-  padding: 14px 18px;
-
-  border: none;
-  border-radius: 15px;
-
-  background: #a8c994;
-  color: #173e32;
-
-  font-family: inherit;
-  font-size: 17px;
   font-weight: 750;
 
   cursor: pointer;
-
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: all 0.25s ease;
 }
 
-.terra-voice-book-now:hover:not(:disabled) {
-  background: #98bf81;
-  box-shadow: 0 5px 15px rgba(90, 130, 65, 0.15);
+.terra-ai-start:hover:not(:disabled) {
   transform: translateY(-2px);
+  background: #a0f078;
+  box-shadow: 0 8px 22px rgba(101, 203, 73, 0.25);
 }
 
-.terra-voice-book-now:active:not(:disabled) {
-  transform: scale(0.99);
+.terra-ai-start:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 
-.terra-voice-book-now:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
+.terra-ai-spinner {
+  animation: terra-ai-spin 1s linear infinite;
 }
 
-/* =========================================
-   ACTIVE SESSION CONTROLS
-========================================= */
-
-.terra-voice-actions {
-  width: 100%;
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.terra-voice-mute,
-.terra-voice-end {
-  flex: 1;
-  min-height: 44px;
-
+.terra-ai-privacy {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
 
-  padding: 0 16px;
-  border: none;
+  margin-top: 18px;
+
+  color: #91a2a1;
+  font-size: 10px;
+}
+
+/* Error */
+
+.terra-ai-error {
+  width: 100%;
+  margin-top: 18px;
+  padding: 11px 13px;
+
+  border: 1px solid #fecaca;
   border-radius: 10px;
 
-  font-family: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
+  color: #b42332;
+  background: #fff0f0;
 
-.terra-voice-mute {
-  background: #e6eef2;
-  color: #123047;
-}
-
-.terra-voice-end {
-  background: #d83d46;
-  color: #ffffff;
-}
-
-.terra-start-audio {
-  margin: 4px 0 10px;
-  padding: 8px 14px;
-  border: 1px solid #087f8c;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #087f8c;
-  cursor: pointer;
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 /* =========================================
-   ERROR AND FOOTER
+   ANIMATIONS
 ========================================= */
 
-.terra-voice-error {
-  width: 100%;
-  margin: 0 0 12px;
-  padding: 10px 12px;
-  border: 1px solid #f2cccc;
-  border-radius: 9px;
-  background: #fff5f5;
-  color: #c62828;
-  font-size: 12px;
-  line-height: 1.5;
-  text-align: left;
+@keyframes terra-ai-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
 }
 
-.terra-voice-footer {
-  flex: 0 0 auto;
-  padding: 14px 12px;
-  border-top: 1px solid #edf0ee;
-  background: #ffffff;
-  color: #84929c;
-  font-size: 12px;
-  text-align: center;
+@keyframes terra-ai-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
 }
 
-.terra-spin {
-  animation: terra-spin 1s linear infinite;
-}
-
-@keyframes terra-spin {
+@keyframes terra-ai-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
 /* =========================================
-   TABLET AND MOBILE
+   MOBILE RESPONSIVENESS
 ========================================= */
 
 @media (max-width: 600px) {
-  .terra-voice-panel {
-    right: 16px;
-    bottom: 160px;
-    width: 440px;
-    max-width: calc(100vw - 32px);
-    max-height: calc(100dvh - 180px);
-    border-radius: 22px;
-  }
-
-  .terra-voice-content {
-    padding: 20px 20px 22px;
-  }
-
-  .terra-voice-solution-grid {
-    gap: 10px;
-  }
-
-  .terra-voice-solution-btn {
-    min-height: 78px;
-    padding: 14px 12px;
+  .terra-ai-launcher {
+    right: 15px !important;
+    bottom: 92px !important;
     gap: 9px;
-    font-size: 14px;
+    padding: 7px 14px 7px 7px;
   }
 
-  .terra-voice-solutions-heading h4 {
-    font-size: 17px;
+  .terra-ai-launcher-orb {
+    width: 44px;
+    height: 44px;
   }
 
-  .terra-voice-book-now {
-    min-height: 55px;
-    font-size: 16px;
-  }
-
-  .terra-voice-float {
-    right: 18px;
-    bottom: 85px;
-  }
-}
-
-@media (max-width: 360px) {
-  .terra-voice-content {
-    padding-right: 14px;
-    padding-left: 14px;
-  }
-
-  .terra-voice-solution-grid {
-    gap: 8px;
-  }
-
-  .terra-voice-solution-btn {
-    min-height: 76px;
-    padding: 12px 9px;
-    gap: 6px;
+  .terra-ai-launcher-label {
     font-size: 12px;
   }
 
-  .terra-voice-solution-number {
-    flex-basis: 16px;
-    font-size: 11px;
+  .terra-ai-window {
+    right: 10px !important;
+    bottom: 10px !important;
+
+    width: calc(100vw - 20px);
+    max-width: none;
+    height: min(690px, calc(100dvh - 20px));
+
+    border-radius: 19px;
+  }
+
+  .terra-ai-welcome {
+    padding: 35px 22px;
+  }
+
+  .terra-ai-welcome h2 {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terra-ai-launcher,
+  .terra-ai-avatar,
+  .terra-ai-avatar-pulse {
+    animation: none;
+    transition: none;
   }
 }

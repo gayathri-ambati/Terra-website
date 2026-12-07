@@ -135,6 +135,14 @@ import {
   Menu,
   X,
   Briefcase,
+  Zap,
+  Building2,
+  Cpu,
+  Factory,
+  Cog,
+  Sun,
+  ClipboardCheck,
+  Globe2,
 } from "lucide-react";
 
 import logo from "../assets/logo.avif";
@@ -149,6 +157,18 @@ const NAV = [
   { to: "/projects", label: "Projects", icon: FolderKanban },
   { to: "/agriculture", label: "Transform", icon: Sprout },
 ];
+
+// Map solution numbers to suitable Lucide icons
+const SOLUTION_ICONS: Record<string, React.ElementType> = {
+  "01": Zap,            // Energy Efficiency
+  "02": Building2,      // Integrated Building Management
+  "03": Cpu,            // Digital Solutions & Automation
+  "04": Factory,        // Pre-fabricated Structures
+  "05": Cog,            // Press Components
+  "06": Sun,            // Solar & Wind Power
+  "07": ClipboardCheck, // Energy Audits
+  "08": Globe2,         // Sustainability Management
+};
 
 const GREEN_GRADIENT = "linear-gradient(135deg, #7ED957 0%, #B5F27E 100%)";
 const CONTACT_FORM_LINK = "/contact#enquiry";
@@ -203,23 +223,26 @@ function SolutionsDropdown({ icon: Icon, label }: { icon: typeof Lightbulb; labe
               className="w-[640px] overflow-hidden rounded-3xl bg-white p-3 shadow-[0_24px_60px_rgba(0,0,0,0.25)]"
             >
               <div className="grid grid-cols-2 gap-1">
-                {solutions.map((s) => (
-                  <Link
-                    key={s.slug}
-                    to={`/solutions/${s.slug}`}
-                    className="group/item flex items-start gap-3 rounded-2xl p-3 transition hover:bg-[#F1F6EC]"
-                  >
-                    <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E4F0CB] text-xs font-semibold text-[#1E552C]">
-                      {s.number}
-                    </span>
-                    <span>
-                      <span className="block text-sm font-semibold text-[#0B1A14] group-hover/item:text-green-700">
-                        {s.title}
+                {solutions.map((s) => {
+                  const SolutionIcon = SOLUTION_ICONS[s.number] ?? Lightbulb;
+                  return (
+                    <Link
+                      key={s.slug}
+                      to={`/solutions/${s.slug}`}
+                      className="group/item flex items-start gap-3 rounded-2xl p-3 transition hover:bg-[#F1F6EC]"
+                    >
+                      <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E4F0CB] text-[#1E552C] transition-colors group-hover/item:bg-[#d4e8b0]">
+                        <SolutionIcon size={16} strokeWidth={2} />
                       </span>
-                      <span className="mt-1 line-clamp-2 block text-xs leading-5 text-black/55">{s.description}</span>
-                    </span>
-                  </Link>
-                ))}
+                      <span>
+                        <span className="block text-sm font-semibold text-[#0B1A14] group-hover/item:text-green-700">
+                          {s.title}
+                        </span>
+                        <span className="mt-1 line-clamp-2 block text-xs leading-5 text-black/55">{s.description}</span>
+                      </span>
+                    </Link>
+                  );
+                })}
               </div>
               <Link
                 to="/solutions"
@@ -384,17 +407,22 @@ export function Nav() {
                   >
                     <div className="overflow-hidden">
                       <div className="mb-4 flex flex-col border-l-2 border-[#7ED957] pl-5">
-                        {solutions.map((s) => (
-                          <Link
-                            key={s.slug}
-                            to={`/solutions/${s.slug}`}
-                            tabIndex={mobileSolutions ? 0 : -1}
-                            className="flex items-center gap-3 py-2.5 text-base text-black/80 hover:text-green-700"
-                          >
-                            <span className="text-xs text-black/40">{s.number}</span>
-                            {s.title}
-                          </Link>
-                        ))}
+                        {solutions.map((s) => {
+                          const SolutionIcon = SOLUTION_ICONS[s.number] ?? Lightbulb;
+                          return (
+                            <Link
+                              key={s.slug}
+                              to={`/solutions/${s.slug}`}
+                              tabIndex={mobileSolutions ? 0 : -1}
+                              className="flex items-center gap-3 py-2.5 text-base text-black/80 hover:text-green-700"
+                            >
+                              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#E4F0CB] text-[#1E552C]">
+                                <SolutionIcon size={13} strokeWidth={2} />
+                              </span>
+                              {s.title}
+                            </Link>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>

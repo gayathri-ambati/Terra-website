@@ -1,0 +1,609 @@
+.terra-voice-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 82vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: 22px;
+  background: #fff;
+  color: #102b3e;
+  font-family: inherit;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.terra-voice-panel *,
+.terra-voice-panel *::before,
+.terra-voice-panel *::after {
+  box-sizing: border-box;
+}
+
+.terra-voice-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 19px;
+  border-bottom: 1px solid #eaf0f2;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+.terra-voice-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.terra-voice-logo,
+.terra-ai-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(135deg, #087e8b, #075985);
+}
+
+.terra-voice-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  box-shadow: 0 5px 14px rgba(7, 89, 133, 0.15);
+}
+
+.terra-voice-brand h3 {
+  margin: 0;
+  color: #102b3e;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.terra-voice-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.terra-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+.terra-status-dot.is-connected {
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+
+.terra-icon-button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #64748b;
+  background: #f1f5f9;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.terra-icon-button:hover {
+  color: #102b3e;
+  background: #e2e8f0;
+}
+
+/* Intro */
+.terra-voice-intro {
+  padding: 25px 20px 23px;
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(14, 165, 166, 0.13),
+      transparent 68%
+    ),
+    linear-gradient(180deg, #f5fbfa 0%, #fff 100%);
+}
+
+.terra-ai-avatar {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 13px;
+  border-radius: 19px;
+  box-shadow: 0 8px 22px rgba(7, 89, 133, 0.18);
+}
+
+.terra-intro-eyebrow {
+  color: #07858b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.terra-voice-intro h2 {
+  margin: 9px 0 7px;
+  color: #102b3e;
+  font-size: 21px;
+  font-weight: 780;
+  letter-spacing: -0.5px;
+}
+
+.terra-voice-intro > p {
+  max-width: 320px;
+  margin: 0 auto 14px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.terra-voice-speaking {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid #dcebed;
+  border-radius: 30px;
+  color: #087e8b;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Errors */
+.terra-voice-error {
+  margin: 12px 16px 0;
+  padding: 11px 13px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  color: #b91c1c;
+  background: #fef2f2;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Section headings */
+.terra-solutions-section,
+.terra-transcript-section {
+  padding: 20px 17px;
+}
+
+.terra-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.terra-section-eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: #0891a2;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.terra-section-heading h3 {
+  margin: 0;
+  color: #102b3e;
+  font-size: 17px;
+  font-weight: 780;
+  letter-spacing: -0.3px;
+}
+
+.terra-section-heading p {
+  margin: 5px 0 0;
+  color: #84919b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.terra-solution-count {
+  flex-shrink: 0;
+  padding: 7px 10px;
+  border: 1px solid #d9eeee;
+  border-radius: 20px;
+  color: #087e8b;
+  background: #effafa;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+/* Search */
+.terra-solution-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 13px;
+  border: 1px solid #e1e9ed;
+  border-radius: 12px;
+  color: #94a3b8;
+  background: #f9fbfc;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.terra-solution-search:focus-within {
+  border-color: #72bec2;
+  box-shadow: 0 0 0 3px rgba(8, 145, 162, 0.08);
+}
+
+.terra-solution-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #102b3e;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+}
+
+.terra-solution-search input::placeholder {
+  color: #94a3b8;
+}
+
+.terra-search-clear {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #64748b;
+  background: #eaf0f2;
+  cursor: pointer;
+}
+
+/* Solution list */
+.terra-solutions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 13px;
+}
+
+.terra-solution-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 67px;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #e7edef;
+  border-radius: 14px;
+  color: inherit;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.terra-solution-item:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #91cdd0;
+  background: #f7fcfb;
+  box-shadow: 0 7px 18px rgba(16, 75, 80, 0.07);
+}
+
+.terra-solution-item.is-selected {
+  border-color: #0891a2;
+  background: #effafa;
+  box-shadow: 0 0 0 2px rgba(8, 145, 162, 0.07);
+}
+
+.terra-solution-item:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.terra-solution-number {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #dff0ed;
+  border-radius: 12px;
+  color: #087e8b;
+  background: linear-gradient(145deg, #eaf8f5, #f0f8fc);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.terra-solution-content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.terra-solution-content strong {
+  overflow: hidden;
+  color: #18384b;
+  font-size: 12px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.terra-solution-content small {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #718096;
+  font-size: 10px;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+-webkit-line-clamp: 2;
+}
+
+.terra-solution-arrow {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 9px;
+  color: #078b91;
+  background: #effafa;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.terra-solution-item:hover .terra-solution-arrow {
+  transform: translate(2px, -2px);
+  background: #dff4f1;
+}
+
+.terra-no-solutions {
+  padding: 22px 10px;
+  color: #64748b;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* Transcript */
+.terra-transcript-section {
+  border-top: 1px solid #edf1f4;
+  background: #fbfcfd;
+}
+
+.terra-transcript-list {
+  display: flex;
+  max-height: 190px;
+  min-height: 100px;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.terra-transcript-empty {
+  display: flex;
+  min-height: 100px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.terra-transcript-empty p {
+  margin: 8px 0 3px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.terra-transcript-empty span {
+  font-size: 10px;
+}
+
+.terra-transcript-message {
+  max-width: 88%;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.terra-transcript-message.agent-message {
+  align-self: flex-start;
+  border: 1px solid #e2edf0;
+  background: #fff;
+}
+
+.terra-transcript-message.visitor-message {
+  align-self: flex-end;
+  color: #fff;
+  background: #075985;
+}
+
+.terra-transcript-speaker {
+  display: block;
+  margin-bottom: 4px;
+  color: #0891a2;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.visitor-message .terra-transcript-speaker {
+  color: #c9f2f3;
+}
+
+.terra-transcript-message p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* Booking */
+.terra-booking-button {
+  display: flex;
+  align-items: center;
+  width: calc(100% - 34px);
+  min-height: 49px;
+  gap: 10px;
+  margin: 0 17px 14px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(110deg, #087e8b, #075985);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.terra-booking-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  opacity: 0.93;
+}
+
+.terra-booking-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.terra-booking-arrow {
+  margin-left: auto;
+  font-size: 19px;
+}
+
+/* Voice controls */
+.terra-voice-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 17px 17px;
+  border-top: 1px solid #edf1f4;
+}
+
+.terra-mic-button,
+.terra-end-button {
+  display: flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 11px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.terra-mic-button {
+  flex: 1;
+}
+
+.terra-mic-button.mic-active {
+  color: #087e8b;
+  background: #eaf7f7;
+}
+
+.terra-mic-button.mic-muted {
+  color: #b45309;
+  background: #fff7ed;
+}
+
+.terra-end-button {
+  flex: 1;
+  color: #fff;
+  background: #dc4545;
+}
+
+.terra-end-button:hover {
+  background: #c83232;
+}
+
+.terra-mic-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.terra-voice-connecting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 15px 15px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.terra-voice-connecting svg {
+  animation: terra-spin 1s linear infinite;
+}
+
+@keyframes terra-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .terra-voice-panel {
+    max-height: 85vh;
+    border-radius: 18px;
+  }
+
+  .terra-voice-header {
+    padding: 14px 15px;
+  }
+
+  .terra-voice-intro {
+    padding: 20px 15px;
+  }
+
+  .terra-voice-intro h2 {
+    font-size: 19px;
+  }
+
+  .terra-solutions-section,
+  .terra-transcript-section {
+    padding: 18px 14px;
+  }
+
+  .terra-solution-item {
+    min-height: 64px;
+    padding: 10px;
+  }
+
+  .terra-solution-content strong {
+    font-size: 11px;
+  }
+
+  .terra-solution-content small {
+    font-size: 9px;
+  }
+
+  .terra-voice-controls {
+    padding: 13px 14px 15px;
+  }
+
+  .terra-booking-button {
+    width: calc(100% - 28px);
+    margin-right: 14px;
+    margin-left: 14px;
+  }
+}
