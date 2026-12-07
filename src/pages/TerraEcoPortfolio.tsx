@@ -1804,7 +1804,6 @@
 
 
 
-
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
 /* ---------- THEME ---------- */
@@ -1840,11 +1839,11 @@ const onErr = (e: React.SyntheticEvent<HTMLImageElement>) => {
 
 /* ---------- VIDEOS (placeholders: swap for your Bosch / AHU footage, e.g. /videos/ahu-roof.mp4) ---------- */
 const videoCollection: Record<string, string> = {
-  "hero-loop": "https://media.istockphoto.com/id/1148528660/video/scene-of-solar-panels-farm-field-of-green-renewable-energy-from-aerial-drone.mp4?s=mp4-640x640-is&k=20&c=O4yj7ao_k2YwfsEBrfqu2ILuDeuY-Hqv1cCR9_7jzPM=",
-  "plant-heat": "https://media.istockphoto.com/id/1331924478/video/electrical-engineer-works-by-inspecting-power-lines.mp4?s=mp4-640x640-is&k=20&c=yX0lZyjKXE6_vPhqTcfgTcRo2Yu3paYtcOIZhhslr1g=",
-  "evaporation": "https://media.istockphoto.com/id/2178816995/video/skilled-technicians-install-solar-panels-in-outdoor-setting.mp4?s=mp4-640x640-is&k=20&c=OQYWPcKsLyJCwBVo-78f6wDD_pKJ_w6Kbg9E31FcOnM=",
-  "field-trial": "https://media.istockphoto.com/id/1370511149/video/technician-woman-working-on-maintenance-of-solar-photovoltaic-panel-installed-on-domestic.mp4?s=mp4-640x640-is&k=20&c=fmmteSLupykr8DDN-AgYoFZ3B04JoVD6Qmw9ysCeFmI=",
-  "walkthrough": "https://media.istockphoto.com/id/2184561520/video/solar-roof-concept.mp4?s=mp4-640x640-is&k=20&c=N1QccuOyfVnKsnAQJBmBV31c4PBB2WmHDA95IhylSKk=",
+  "hero-loop": "https://video-public.canva.com/VAHbSZeAPn8/v/kx6nx0v2y4.mp4",
+  "plant-heat": "https://video-public.canva.com/VAHJe27A7_k/v/pnhkp9rhhy.mp4",
+  "evaporation": "https://video-public.canva.com/VAG8ZfDQnEw/v/ls1vc09oy8.mp4",
+  "field-trial": "https://video-public.canva.com/VAHAM9e6BHE/v/aju7c0pdby.mp4",
+  "walkthrough": "https://video-public.canva.com/VAEk4GwAgzQ/v/3ea675c686.mp4",
 };
 
 type MediaItem = { kind: "image" | "video"; n: string; c: string; p?: string };
@@ -2362,6 +2361,10 @@ function HeroSlider({ ready }: { ready: boolean }) {
   const heroRef = useRef<HTMLElement>(null);
   const scrollers = useRef<(HTMLDivElement | null)[]>([]);
 
+  /* autoplay state */
+  const [auto, setAuto] = useState(true);
+  const pausedUntil = useRef(0);
+
   const go = useCallback((n: number) => {
     if (lock.current || n === idx.current || n < 0 || n >= N) return;
     lock.current = true;
@@ -2430,6 +2433,51 @@ function HeroSlider({ ready }: { ready: boolean }) {
     };
   }, [go, N, ready]);
 
+  /* AUTOPLAY: hold on each slide, slowly scroll tall chapters, then advance.
+     Pauses for 6s after any user interaction; disabled for prefers-reduced-motion. */
+  useEffect(() => {
+    if (!ready || !auto || reduced()) return;
+    const el = heroRef.current;
+    const pause = () => { pausedUntil.current = performance.now() + 6000; };
+    const evts = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    evts.forEach((ev) => (ev === "keydown" ? window : el)?.addEventListener(ev, pause, { passive: true }));
+
+    let raf = 0, last = performance.now();
+    let lastIdx = -1, pos = 0, holdUntil = 0, endSet = false;
+
+    const tick = (t: number) => {
+      const dt = Math.min(64, t - last); last = t;
+      if (!lock.current && t > pausedUntil.current) {
+        const n = idx.current;
+        const s = scrollers.current[n] ?? null;
+        if (n !== lastIdx) {            // new slide: hold first, then start moving
+          lastIdx = n; endSet = false;
+          pos = s ? s.scrollTop : 0;
+          holdUntil = t + (s ? 2500 : 6000);
+        }
+        if (t >= holdUntil) {
+          const atEnd = !s || s.scrollTop + s.clientHeight >= s.scrollHeight - 3;
+          if (!atEnd && s) {            // gentle reading-speed scroll (~45 px/s)
+            if (Math.abs(s.scrollTop - pos) > 2) pos = s.scrollTop; // resync after manual scroll
+            pos += dt * 0.045;
+            s.scrollTop = pos;
+          } else if (!endSet) {         // reached the bottom: pause briefly
+            endSet = true; holdUntil = t + 2500;
+          } else if (n < N - 1) {
+            go(n + 1);
+          }
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      evts.forEach((ev) => (ev === "keydown" ? window : el)?.removeEventListener(ev, pause));
+    };
+  }, [ready, auto, N, go]);
+
   const labels = ["A Terra Ecopreneurs story", ...PANELS.map((p) => p.label)];
   const slideState = (k: number) => (k === i && ready ? "s-on" : k < i ? "s-before" : "s-after");
 
@@ -2480,13 +2528,16 @@ function HeroSlider({ ready }: { ready: boolean }) {
         );
       })}
 
-      {/* chrome: counter, chapter name, contact, dots */}
+      {/* chrome: counter, chapter name, autoplay toggle, contact, dots */}
       <div className="pointer-events-none absolute bottom-6 left-7 right-7 z-20 flex items-center justify-between text-[11px] font-extrabold tracking-wider mix-blend-difference">
         <div className="flex items-center gap-6">
           <span className="font-medium tabular-nums">{pad(i + 1)} / {pad(N)}</span>
           <span className="hidden font-medium opacity-80 sm:inline">{labels[i]}</span>
         </div>
-        <button onClick={() => goTo("epilogue")} className="pointer-events-auto">CONTACT</button>
+        <div className="pointer-events-auto flex items-center gap-6">
+          <button onClick={() => setAuto((a) => !a)}>{auto ? "PAUSE" : "AUTOPLAY"}</button>
+          <button onClick={() => goTo("epilogue")}>CONTACT</button>
+        </div>
       </div>
       <div className="absolute right-7 top-1/2 z-20 hidden -translate-y-1/2 flex-col gap-2.5 mix-blend-difference md:flex">
         {labels.map((l, k) => (
