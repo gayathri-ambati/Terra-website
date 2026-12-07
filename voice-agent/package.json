@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-     "dev": "lk agent dev --deployment dev-75f801ac src/agent.js",
+    "dev": "lk agent dev --deployment dev-75f801ac src/agent.js",
     "start": "lk agent start src/agent.js"
   },
   "dependencies": {

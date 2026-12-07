@@ -3259,7 +3259,1219 @@
 
 
 
-import { useEffect, useState } from "react";
+// import { useEffect, useState } from "react";
+// import { Link } from "react-router-dom";
+// import {
+//   ArrowUpRight,
+//   ArrowRight,
+//   ChevronLeft,
+//   ChevronRight,
+//   Play,
+//   Pause,
+// } from "lucide-react";
+
+// type Solution = {
+//   title: string;
+//   category: string;
+//   headline: string;
+//   accent: string;
+//   description: string;
+//   video: string;
+//   image: string;
+//   link: string;
+// };
+
+// // =====================================================
+// // 8 TERRA ECOPRENEURS SOLUTIONS
+// // =====================================================
+
+// const solutions: Solution[] = [
+//   {
+//     title: "Energy Efficiency & Audit",
+//     category: "ENERGY OPTIMIZATION",
+//     headline: "Smarter Energy.",
+//     accent: "Greater Efficiency.",
+//     description:
+//       "Cut energy waste, lower operational costs and boost performance through data-driven energy audits, intelligent monitoring and efficiency upgrades.",
+//     video: "https://www.pexels.com/download/video/28652435/",
+//     image:
+//       "https://static.wixstatic.com/media/3bf735_eb19d0863fd8473dbf26a9df4a0496d3~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Energy%20efficiency%20dashboard%20display.png",
+//     link: "/solutions/energy-efficiency",
+//   },
+//   {
+//     title: "Clean Energy",
+//     category: "RENEWABLE ENERGY",
+//     headline: "Powering a",
+//     accent: "Cleaner Tomorrow.",
+//     description:
+//       "Transition to a greener, more resilient future with scalable renewable energy installations and sustainable power solutions.",
+//     video: "https://www.pexels.com/download/video/10312637/",
+//     image:
+//       "https://static.wixstatic.com/media/3bf735_51e5ed1de97a47e88ae82e06098e96a3~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Abstract%20Geometric%20Sculpture.png",
+//     link: "/solutions/clean-energy",
+//   },
+//   {
+//     title: "IBMS",
+//     category: "INTELLIGENT BUILDING MANAGEMENT",
+//     headline: "Buildings That",
+//     accent: "Think Smarter.",
+//     description:
+//       "Unify and automate your facility's core operations for smarter, safer and highly efficient building management through integrated intelligent systems.",
+//     video: "https://www.pexels.com/download/video/8566709/",
+//     image:
+//       "https://static.wixstatic.com/media/3bf735_40bed995103643eea3cb38325b444283~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Digital%20energy%20monitoring%20display.png",
+//     link: "/solutions/ibms",
+//   },
+//   {
+//     title: "Digital Solutions",
+//     category: "DIGITAL TRANSFORMATION",
+//     headline: "Transforming Ideas.",
+//     accent: "Into Intelligence.",
+//     description:
+//       "Empower your business transformation with cutting-edge digital tools, connected technologies and data-driven architectures.",
+//     video: "https://www.pexels.com/download/video/35977437/",
+//     image:
+//       "https://static.wixstatic.com/media/3bf735_51e5ed1de97a47e88ae82e06098e96a3~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Abstract%20Geometric%20Sculpture.png",
+//     link: "/solutions/digital",
+//   },
+//   {
+//     title: "Industrial Automation",
+//     category: "INDUSTRIAL INNOVATION",
+//     headline: "Automate Today.",
+//     accent: "Advance Tomorrow.",
+//     description:
+//       "Streamline production lines and accelerate output with state-of-the-art robotic systems, intelligent automation and advanced industrial technologies.",
+//     video: "https://www.pexels.com/download/video/32386532/",
+//     image:
+//       "https://static.wixstatic.com/media/3bf735_d04cfe8d7c504e5da2ba5a8ef2058fbb~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Gradient%20Bar%20Graph.png",
+//     link: "/solutions/industrial-automation",
+//   },
+//   {
+//     title: "Pre-fab Structures",
+//     category: "SUSTAINABLE CONSTRUCTION",
+//     headline: "Build Faster.",
+//     accent: "Build Smarter.",
+//     description:
+//       "Accelerate your construction timeline with durable, high-quality and rapidly deployable prefabricated structures designed for modern infrastructure.",
+//     video: "https://www.pexels.com/download/video/29923183/",
+//     image:
+//       "https://static.wixstatic.com/media/3bf735_fe73ada7ef754d74b53daccaffb49d9e~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Abstract%20Geometric%20Display.png",
+//     link: "/solutions/prefab",
+//   },
+//   {
+//     title: "Press Components",
+//     category: "PRECISION ENGINEERING",
+//     headline: "Precision in",
+//     accent: "Every Detail.",
+//     description:
+//       "Deliver precision and heavy-duty reliability for your manufacturing requirements with custom-engineered press components and quality-driven engineering.",
+//     video: "https://www.pexels.com/download/video/31802320/",
+//     image:
+//       "https://static.wixstatic.com/media/3bf735_b7cdbef3c4b54395ae299e570da1613f3~mv2.png/v1/fill/w_362,h_367,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Abstract%20Geometric%20Sculpture.png",
+//     link: "/solutions/press-components",
+//   },
+//   {
+//     title: "Sustainable Management",
+//     category: "SUSTAINABLE DEVELOPMENT",
+//     headline: "Growing Responsibly.",
+//     accent: "Creating Impact.",
+//     description:
+//       "Drive long-term growth and environmental responsibility through strategic sustainability frameworks built for the modern enterprise.",
+//     video: "https://www.pexels.com/download/video/4380227/",
+//     image:
+//       "https://static.wixstatic.com/media/3bf735_9c1af6eed6b04b9f9740e69eb72e530b~mv2.png/v1/fill/w_362,h_364,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Gradient%20Bar%20Graph.png",
+//     link: "/solutions/sustainable-management",
+//   },
+// ];
+
+// const AUTOPLAY = 7500;
+
+// // =====================================================
+// // HERO COMPONENT
+// // =====================================================
+
+// export function TerraOrbitalHero() {
+//   const [active, setActive] = useState(0);
+//   const [playing, setPlaying] = useState(true);
+//   const [videoReady, setVideoReady] = useState(false);
+//   const [videoFailed, setVideoFailed] = useState(false);
+
+//   const current = solutions[active];
+
+//   // Navigation
+//   const next = () => {
+//     setActive((prev) => (prev + 1) % solutions.length);
+//   };
+
+//   const previous = () => {
+//     setActive(
+//       (prev) => (prev - 1 + solutions.length) % solutions.length
+//     );
+//   };
+
+//   const selectSlide = (index: number) => {
+//     setActive(index);
+//     setPlaying(true);
+//   };
+
+//   // Autoplay
+//   useEffect(() => {
+//     if (!playing) return;
+
+//     const timer = window.setInterval(() => {
+//       setActive((prev) => (prev + 1) % solutions.length);
+//     }, AUTOPLAY);
+
+//     return () => window.clearInterval(timer);
+//   }, [playing]);
+
+//   // Reset video loading state
+//   useEffect(() => {
+//     setVideoReady(false);
+//     setVideoFailed(false);
+//   }, [active]);
+
+//   // Eight positions along a left-facing 180-degree arc.
+//   const arcAngles = [75, 105, 135, 165, 195, 225, 255, 285];
+
+//   return (
+//     <section className="relative isolate min-h-[650px] overflow-hidden bg-[#03150F] text-white lg:min-h-[740px]">
+
+//       {/* ============================================= */}
+//       {/* BACKGROUND IMAGE */}
+//       {/* ============================================= */}
+
+//       <div className="absolute inset-0 -z-30">
+//         <img
+//           key={current.image}
+//           src={current.image}
+//           alt=""
+//           className="h-full w-full object-cover"
+//         />
+//       </div>
+
+//       {/* ============================================= */}
+//       {/* BACKGROUND VIDEO */}
+//       {/* ============================================= */}
+
+//       <div className="absolute inset-0 -z-20 overflow-hidden">
+//         <video
+//           key={current.video}
+//           src={current.video}
+//           autoPlay
+//           muted
+//           loop
+//           playsInline
+//           preload="auto"
+//           onCanPlay={() => setVideoReady(true)}
+//           onError={() => setVideoFailed(true)}
+//           className={`h-full w-full object-cover transition-opacity duration-1000 ${
+//             videoReady && !videoFailed
+//               ? "opacity-100"
+//               : "opacity-0"
+//           }`}
+//         />
+//       </div>
+
+//       {/* ============================================= */}
+//       {/* SUBTLE VIDEO OVERLAY */}
+//       {/* ============================================= */}
+
+//       <div className="pointer-events-none absolute inset-0 z-0 bg-black/20" />
+
+//       <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-[#03150F]/55 via-transparent to-transparent" />
+
+//       {/* ============================================= */}
+//       {/* MAIN CONTENT */}
+//       {/* ============================================= */}
+
+//       <div className="relative mx-auto flex min-h-[650px] max-w-[1800px] flex-col justify-center px-6 pb-28 pt-24 sm:px-10 lg:min-h-[740px] lg:px-16 xl:px-20">
+
+//         {/* LEFT CONTENT */}
+
+//         <div className="relative z-20 w-full max-w-[900px] lg:max-w-[65%]">
+
+//           {/* CATEGORY */}
+
+//           <div
+//             key={`category-${active}`}
+//             className="mb-7 flex animate-[heroReveal_700ms_ease_both] items-center gap-3"
+//           >
+//             <span className="h-2.5 w-2.5 rounded-full bg-[#85DF63] shadow-[0_0_18px_#85DF63]" />
+
+//             <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/70 sm:text-xs">
+//               {current.category}
+//             </span>
+//           </div>
+
+//           {/* SLIDE NUMBER */}
+
+//           <div
+//             key={`number-${active}`}
+//             className="mb-5 flex animate-[heroReveal_700ms_ease_both] items-center gap-3"
+//           >
+//             <span className="text-xl font-semibold tracking-wider text-[#88DD64]">
+//               {String(active + 1).padStart(2, "0")}
+//             </span>
+
+//             <span className="text-xs tracking-[0.2em] text-white/40">
+//               / 08
+//             </span>
+//           </div>
+
+//           {/* HEADLINE */}
+
+//           <div
+//             key={`heading-${active}`}
+//             className="animate-[heroReveal_850ms_ease_both]"
+//           >
+//             <h1 className="font-display text-[clamp(3rem,6.8vw,6.8rem)] font-normal leading-[0.96] tracking-[-0.075em]">
+//               <span className="block">
+//                 {current.headline}
+//               </span>
+
+//               <span className="mt-2 block font-medium italic tracking-[-0.065em] text-[#85D960]">
+//                 {current.accent}
+//               </span>
+//             </h1>
+//           </div>
+
+//           {/* DESCRIPTION */}
+
+//           <div
+//             key={`description-${active}`}
+//             className="mt-7 flex max-w-[550px] animate-[heroReveal_800ms_200ms_ease_both] gap-5 border-l-2 border-[#85D960] py-1 pl-5"
+//           >
+//             <p className="text-sm leading-7 text-white/75 sm:text-base sm:leading-8">
+//               {current.description}
+//             </p>
+//           </div>
+
+//           {/* CTA BUTTONS */}
+
+//           <div className="mt-8 flex flex-wrap items-center gap-7">
+
+//             <Link
+//               to={current.link}
+//               className="group inline-flex items-center gap-5 rounded-full bg-[#85D960] py-2 pl-7 pr-2 text-sm font-semibold text-[#07170D] transition-all duration-300 hover:-translate-y-1 hover:bg-[#A5EF83] hover:shadow-[0_15px_40px_rgba(133,217,96,0.25)]"
+//             >
+//               Explore solution
+
+//               <span className="grid h-11 w-11 place-items-center rounded-full bg-[#07170D] text-white transition-transform duration-300 group-hover:rotate-45">
+//                 <ArrowUpRight size={21} />
+//               </span>
+//             </Link>
+
+//             <Link
+//               to="/contact"
+//               className="group flex items-center gap-3 text-sm font-medium text-white transition-colors hover:text-[#85D960]"
+//             >
+//               Let's talk
+
+//               <ArrowRight
+//                 size={17}
+//                 className="transition-transform group-hover:translate-x-1"
+//               />
+//             </Link>
+
+//           </div>
+
+//         </div>
+
+//         {/* ========================================= */}
+//         {/* MOBILE SOLUTION SELECTOR */}
+//         {/* ========================================= */}
+
+//         <div className="mt-10 flex gap-3 overflow-x-auto pb-3 lg:hidden">
+
+//           {solutions.map((item, index) => (
+//             <button
+//               key={item.title}
+//               onClick={() => selectSlide(index)}
+//               className={`flex shrink-0 items-center gap-3 rounded-full border px-3 py-2 transition-all ${
+//                 active === index
+//                   ? "border-[#85D960] bg-[#85D960]/15"
+//                   : "border-white/15 bg-white/5"
+//               }`}
+//             >
+//               <img
+//                 src={item.image}
+//                 alt=""
+//                 className="h-9 w-9 rounded-full object-cover"
+//               />
+
+//               <span className="text-xs text-white">
+//                 {item.title}
+//               </span>
+//             </button>
+//           ))}
+
+//         </div>
+
+//       </div>
+
+//       {/* ============================================= */}
+//       {/* DYNAMIC HALF-CIRCLE ORBIT */}
+//       {/* ============================================= */}
+
+//       <div className="pointer-events-none absolute right-[-340px] top-1/2 z-10 hidden h-[680px] w-[680px] -translate-y-1/2 overflow-visible lg:block">
+
+//         {/* OUTER HALF-CIRCLE */}
+
+//         <svg
+//           viewBox="0 0 680 680"
+//           className="absolute inset-0 h-full w-full overflow-visible"
+//           fill="none"
+//         >
+//           <path
+//             d="M340 0 A340 340 0 0 0 340 680"
+//             stroke="#85D960"
+//             strokeOpacity="0.25"
+//             strokeWidth="1.5"
+//           />
+
+//           <path
+//             d="M340 55 A285 285 0 0 0 340 625"
+//             stroke="#85D960"
+//             strokeOpacity="0.15"
+//             strokeWidth="1"
+//           />
+
+//           <path
+//             d="M340 120 A220 220 0 0 0 340 560"
+//             stroke="#85D960"
+//             strokeOpacity="0.12"
+//             strokeWidth="1"
+//           />
+
+//           <path
+//             d="M340 0 A340 340 0 0 0 340 680"
+//             stroke="#85D960"
+//             strokeOpacity="0.12"
+//             strokeWidth="8"
+//             strokeDasharray="2 18"
+//           />
+//         </svg>
+
+//         {/* ORBIT GLOW */}
+
+//         <div className="absolute left-[5%] top-1/2 h-[380px] w-[380px] -translate-y-1/2 rounded-full bg-[#85D960]/[0.06] blur-[75px]" />
+
+//         {/* 8 MOVING SOLUTION THUMBNAILS */}
+
+//         {solutions.map((item, index) => {
+//           const slot =
+//             (index - active + 4 + solutions.length) %
+//             solutions.length;
+
+//           const angle = arcAngles[slot];
+//           const radians = (angle * Math.PI) / 180;
+//           const radius = 46;
+
+//           const x = 50 + Math.cos(radians) * radius;
+//           const y = 50 + Math.sin(radians) * radius;
+
+//           const isActive = active === index;
+
+//           return (
+//             <button
+//               key={item.title}
+//               onClick={() => selectSlide(index)}
+//               aria-label={`Explore ${item.title}`}
+//               className={`pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#09251A] transition-all duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+//                 isActive
+//                   ? "h-[108px] w-[108px] border-[4px] border-white p-1 shadow-[0_0_0_12px_rgba(133,217,96,0.13),0_0_55px_rgba(133,217,96,0.45)]"
+//                   : "h-[68px] w-[68px] border-2 border-white/50 p-1 opacity-80 hover:scale-110 hover:border-[#85D960] hover:opacity-100"
+//               }`}
+//               style={{
+//                 left: `${x}%`,
+//                 top: `${y}%`,
+//                 zIndex: isActive ? 40 : 20,
+//               }}
+//             >
+//               <img
+//                 src={item.image}
+//                 alt={item.title}
+//                 className="h-full w-full rounded-full object-cover"
+//               />
+
+//               {isActive && (
+//                 <>
+//                   <span className="absolute inset-[-10px] rounded-full border border-[#85D960]/80 animate-pulse" />
+//                   <span className="absolute inset-[-18px] rounded-full border border-[#85D960]/20" />
+//                 </>
+//               )}
+//             </button>
+//           );
+//         })}
+
+//         {/* ACTIVE SOLUTION LABEL */}
+
+//         <div
+//           key={`orbit-label-${active}`}
+//           className="absolute left-[5%] top-1/2 z-40 w-[190px] -translate-x-full -translate-y-1/2 text-right animate-[heroReveal_600ms_ease_both]"
+//         >
+//           <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-white/45">
+//             NOW EXPLORING
+//           </span>
+
+//           <p className="mt-2 text-sm font-semibold text-[#A1E981]">
+//             {current.title}
+//           </p>
+
+//           <span className="mt-2 block text-[9px] text-white/40">
+//             {String(active + 1).padStart(2, "0")} / 08
+//           </span>
+//         </div>
+
+//         {/* ORBIT CENTER DECORATION */}
+
+//         <div className="absolute left-0 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-[#85D960] shadow-[0_0_20px_#85D960]" />
+
+//       </div>
+
+//       {/* ============================================= */}
+//       {/* BOTTOM NAVIGATION */}
+//       {/* ============================================= */}
+
+//       <div className="absolute inset-x-0 bottom-0 z-40 px-6 pb-5 sm:px-10 lg:px-16 xl:px-20">
+
+//         <div className="mx-auto max-w-[1800px] border-t border-white/20 pt-4">
+
+//           <div className="flex items-center justify-between gap-5">
+
+//             {/* BRAND MESSAGE */}
+
+//             <div className="hidden items-center gap-4 text-[9px] font-semibold uppercase tracking-[0.17em] text-white/40 md:flex">
+//               <span>
+//                 Engineering a sustainable future
+//               </span>
+
+//               <span className="h-px w-9 bg-[#85D960]" />
+
+//               <span>
+//                 Innovation through purpose
+//               </span>
+//             </div>
+
+//             {/* PROGRESS INDICATORS */}
+
+//             <div className="flex flex-1 items-center gap-2 sm:max-w-[390px]">
+
+//               {solutions.map((item, index) => (
+//                 <button
+//                   key={item.title}
+//                   onClick={() => selectSlide(index)}
+//                   aria-label={`Go to slide ${index + 1}`}
+//                   className="group h-6 flex-1 py-2"
+//                 >
+//                   <span className="block h-[3px] overflow-hidden rounded-full bg-white/25">
+//                     <span
+//                       className={`block h-full rounded-full bg-[#85D960] transition-all duration-500 ${
+//                         active === index
+//                           ? "w-full shadow-[0_0_12px_#85D960]"
+//                           : "w-0"
+//                       }`}
+//                     />
+//                   </span>
+//                 </button>
+//               ))}
+
+//             </div>
+
+//             {/* PLAY / PAUSE / NAVIGATION */}
+
+//             <div className="flex shrink-0 items-center gap-2">
+
+//               <button
+//                 onClick={previous}
+//                 aria-label="Previous solution"
+//                 className="grid h-10 w-10 place-items-center rounded-full border border-white/30 transition-all hover:border-[#85D960] hover:bg-[#85D960] hover:text-[#07170D]"
+//               >
+//                 <ChevronLeft size={19} />
+//               </button>
+
+//               <button
+//                 onClick={() => setPlaying(!playing)}
+//                 aria-label={playing ? "Pause autoplay" : "Play autoplay"}
+//                 className="flex h-10 items-center gap-2 rounded-full bg-[#85D960] px-5 text-[10px] font-bold uppercase tracking-wider text-[#07170D] transition-all hover:bg-[#A5EF83]"
+//               >
+//                 {playing ? (
+//                   <Pause size={13} />
+//                 ) : (
+//                   <Play size={13} />
+//                 )}
+
+//                 {playing ? "Pause" : "Play"}
+//               </button>
+
+//               <button
+//                 onClick={next}
+//                 aria-label="Next solution"
+//                 className="grid h-10 w-10 place-items-center rounded-full border border-white/30 transition-all hover:border-[#85D960] hover:bg-[#85D960] hover:text-[#07170D]"
+//               >
+//                 <ChevronRight size={19} />
+//               </button>
+
+//             </div>
+
+//           </div>
+
+//         </div>
+
+//       </div>
+
+//       {/* ============================================= */}
+//       {/* ANIMATIONS */}
+//       {/* ============================================= */}
+
+//       <style>{`
+//         @keyframes heroReveal {
+//           from {
+//             opacity: 0;
+//             transform: translateY(24px);
+//           }
+
+//           to {
+//             opacity: 1;
+//             transform: translateY(0);
+//           }
+//         }
+
+//         @media (prefers-reduced-motion: reduce) {
+//           *,
+//           *::before,
+//           *::after {
+//             animation-duration: 0.01ms !important;
+//             animation-iteration-count: 1 !important;
+//             scroll-behavior: auto !important;
+//             transition-duration: 0.01ms !important;
+//           }
+//         }
+//       `}</style>
+
+//     </section>
+//   );
+// }
+
+// export default TerraOrbitalHero;
+
+
+
+
+// import { useEffect, useState } from "react";
+// import { Link } from "react-router-dom";
+// import {
+//   ArrowUpRight,
+//   ArrowRight,
+//   ChevronLeft,
+//   ChevronRight,
+//   Play,
+//   Pause,
+// } from "lucide-react";
+
+// // =====================================================
+// // LOCAL VIDEO IMPORTS
+// // =====================================================
+
+// import energyEfficiencyVideo from "@/assets/Solar_array_and_wind_turbine_b3301fbf.mp4";
+// import cleanEnergyVideo from "@/assets/Solar_array_and_wind_turbine_b3301fbf.mp4";
+// import ibmsVideo from "@/assets/Solar_array_and_wind_turbine_b3301fbf.mp4";
+// import digitalSolutionsVideo from "@/assets/Solar_array_and_wind_turbine_b3301fbf.mp4";
+// import industrialAutomationVideo from "@/assets/Solar_array_and_wind_turbine_b3301fbf.mp4";
+// import prefabStructuresVideo from "@/assets/Solar_array_and_wind_turbine_b3301fbf.mp4";
+// import pressComponentsVideo from "@/assets/Solar_array_and_wind_turbine_b3301fbf.mp4";
+// import sustainableManagementVideo from "@/assets/Solar_array_and_wind_turbine_b3301fbf.mp4";
+
+// type Solution = {
+//   title: string;
+//   category: string;
+//   headline: string;
+//   accent: string;
+//   description: string;
+//   video: string;
+//   image: string;
+//   link: string;
+// };
+
+// // =====================================================
+// // 8 TERRA ECOPRENEURS SOLUTIONS
+// // =====================================================
+
+// const solutions: Solution[] = [
+//   {
+//     title: "Energy Efficiency & Audit",
+//     category: "ENERGY OPTIMIZATION",
+//     headline: "Smarter Energy.",
+//     accent: "Greater Efficiency.",
+//     description:
+//       "Cut energy waste, lower operational costs and boost performance through data-driven energy audits, intelligent monitoring and efficiency upgrades.",
+//     video: energyEfficiencyVideo,
+//     image:
+//       "https://static.wixstatic.com/media/3bf735_eb19d0863fd8473dbf26a9df4a0496d3~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Energy%20efficiency%20dashboard%20display.png",
+//     link: "/solutions/energy-efficiency",
+//   },
+//   {
+//     title: "Clean Energy",
+//     category: "RENEWABLE ENERGY",
+//     headline: "Powering a",
+//     accent: "Cleaner Tomorrow.",
+//     description:
+//       "Transition to a greener, more resilient future with scalable renewable energy installations and sustainable power solutions.",
+//     video: cleanEnergyVideo,
+//     image:
+//       "https://static.wixstatic.com/media/3bf735_51e5ed1de97a47e88ae82e06098e96a3~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Abstract%20Geometric%20Sculpture.png",
+//     link: "/solutions/clean-energy",
+//   },
+//   {
+//     title: "IBMS",
+//     category: "INTELLIGENT BUILDING MANAGEMENT",
+//     headline: "Buildings That",
+//     accent: "Think Smarter.",
+//     description:
+//       "Unify and automate your facility's core operations for smarter, safer and highly efficient building management through integrated intelligent systems.",
+//     video: ibmsVideo,
+//     image:
+//       "https://static.wixstatic.com/media/3bf735_40bed995103643eea3cb38325b444283~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Digital%20energy%20monitoring%20display.png",
+//     link: "/solutions/ibms",
+//   },
+//   {
+//     title: "Digital Solutions",
+//     category: "DIGITAL TRANSFORMATION",
+//     headline: "Transforming Ideas.",
+//     accent: "Into Intelligence.",
+//     description:
+//       "Empower your business transformation with cutting-edge digital tools, connected technologies and data-driven architectures.",
+//     video: digitalSolutionsVideo,
+//     image:
+//       "https://static.wixstatic.com/media/3bf735_51e5ed1de97a47e88ae82e06098e96a3~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Abstract%20Geometric%20Sculpture.png",
+//     link: "/solutions/digital",
+//   },
+//   {
+//     title: "Industrial Automation",
+//     category: "INDUSTRIAL INNOVATION",
+//     headline: "Automate Today.",
+//     accent: "Advance Tomorrow.",
+//     description:
+//       "Streamline production lines and accelerate output with state-of-the-art robotic systems, intelligent automation and advanced industrial technologies.",
+//     video: industrialAutomationVideo,
+//     image:
+//       "https://static.wixstatic.com/media/3bf735_d04cfe8d7c504e5da2ba5a8ef2058fbb~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Gradient%20Bar%20Graph.png",
+//     link: "/solutions/industrial-automation",
+//   },
+//   {
+//     title: "Pre-fab Structures",
+//     category: "SUSTAINABLE CONSTRUCTION",
+//     headline: "Build Faster.",
+//     accent: "Build Smarter.",
+//     description:
+//       "Accelerate your construction timeline with durable, high-quality and rapidly deployable prefabricated structures designed for modern infrastructure.",
+//     video: prefabStructuresVideo,
+//     image:
+//       "https://static.wixstatic.com/media/3bf735_fe73ada7ef754d74b53daccaffb49d9e~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Abstract%20Geometric%20Display.png",
+//     link: "/solutions/prefab",
+//   },
+//   {
+//     title: "Press Components",
+//     category: "PRECISION ENGINEERING",
+//     headline: "Precision in",
+//     accent: "Every Detail.",
+//     description:
+//       "Deliver precision and heavy-duty reliability for your manufacturing requirements with custom-engineered press components and quality-driven engineering.",
+//     video: pressComponentsVideo,
+//     image:
+//       "https://static.wixstatic.com/media/3bf735_b7cdbef3c4b54395ae299e570da1613f3~mv2.png/v1/fill/w_362,h_367,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Abstract%20Geometric%20Sculpture.png",
+//     link: "/solutions/press-components",
+//   },
+//   {
+//     title: "Sustainable Management",
+//     category: "SUSTAINABLE DEVELOPMENT",
+//     headline: "Growing Responsibly.",
+//     accent: "Creating Impact.",
+//     description:
+//       "Drive long-term growth and environmental responsibility through strategic sustainability frameworks built for the modern enterprise.",
+//     video: sustainableManagementVideo,
+//     image:
+//       "https://static.wixstatic.com/media/3bf735_9c1af6eed6b04b9f9740e69eb72e530b~mv2.png/v1/fill/w_362,h_364,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Gradient%20Bar%20Graph.png",
+//     link: "/solutions/sustainable-management",
+//   },
+// ];
+
+// const AUTOPLAY = 7500;
+
+// // =====================================================
+// // HERO COMPONENT
+// // =====================================================
+
+// export function TerraOrbitalHero() {
+//   const [active, setActive] = useState(0);
+//   const [playing, setPlaying] = useState(true);
+//   const [videoReady, setVideoReady] = useState(false);
+//   const [videoFailed, setVideoFailed] = useState(false);
+
+//   const current = solutions[active];
+
+//   // Navigation
+//   const next = () => {
+//     setActive((prev) => (prev + 1) % solutions.length);
+//   };
+
+//   const previous = () => {
+//     setActive(
+//       (prev) => (prev - 1 + solutions.length) % solutions.length
+//     );
+//   };
+
+//   const selectSlide = (index: number) => {
+//     setActive(index);
+//     setPlaying(true);
+//   };
+
+//   // Autoplay
+//   useEffect(() => {
+//     if (!playing) return;
+
+//     const timer = window.setInterval(() => {
+//       setActive((prev) => (prev + 1) % solutions.length);
+//     }, AUTOPLAY);
+
+//     return () => window.clearInterval(timer);
+//   }, [playing]);
+
+//   // Reset video loading state
+//   useEffect(() => {
+//     setVideoReady(false);
+//     setVideoFailed(false);
+//   }, [active]);
+
+//   // Eight positions along a left-facing 180-degree arc.
+//   const arcAngles = [75, 105, 135, 165, 195, 225, 255, 285];
+
+//   return (
+//     <section className="relative isolate min-h-[650px] overflow-hidden bg-[#03150F] text-white lg:min-h-[740px]">
+
+//       {/* ============================================= */}
+//       {/* BACKGROUND IMAGE */}
+//       {/* ============================================= */}
+
+//       <div className="absolute inset-0 -z-30">
+//         <img
+//           key={current.image}
+//           src={current.image}
+//           alt=""
+//           className="h-full w-full object-cover"
+//         />
+//       </div>
+
+//       {/* ============================================= */}
+//       {/* BACKGROUND VIDEO */}
+//       {/* ============================================= */}
+
+//       <div className="absolute inset-0 -z-20 overflow-hidden">
+//         <video
+//           key={current.video}
+//           src={current.video}
+//           autoPlay
+//           muted
+//           loop
+//           playsInline
+//           preload="auto"
+//           onCanPlay={() => setVideoReady(true)}
+//           onError={() => setVideoFailed(true)}
+//           className={`h-full w-full object-cover transition-opacity duration-1000 ${
+//             videoReady && !videoFailed
+//               ? "opacity-100"
+//               : "opacity-0"
+//           }`}
+//         />
+//       </div>
+
+//       {/* ============================================= */}
+//       {/* SUBTLE VIDEO OVERLAY */}
+//       {/* ============================================= */}
+
+//       <div className="pointer-events-none absolute inset-0 z-0 bg-black/20" />
+
+//       <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-[#03150F]/55 via-transparent to-transparent" />
+
+//       {/* ============================================= */}
+//       {/* MAIN CONTENT */}
+//       {/* ============================================= */}
+
+//       <div className="relative mx-auto flex min-h-[650px] max-w-[1800px] flex-col justify-center px-6 pb-28 pt-24 sm:px-10 lg:min-h-[740px] lg:px-16 xl:px-20">
+
+//         {/* LEFT CONTENT */}
+
+//         <div className="relative z-20 w-full max-w-[900px] lg:max-w-[65%]">
+
+//           {/* CATEGORY */}
+
+//           <div
+//             key={`category-${active}`}
+//             className="mb-7 flex animate-[heroReveal_700ms_ease_both] items-center gap-3"
+//           >
+//             <span className="h-2.5 w-2.5 rounded-full bg-[#85DF63] shadow-[0_0_18px_#85DF63]" />
+
+//             <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/70 sm:text-xs">
+//               {current.category}
+//             </span>
+//           </div>
+
+//           {/* SLIDE NUMBER */}
+
+//           <div
+//             key={`number-${active}`}
+//             className="mb-5 flex animate-[heroReveal_700ms_ease_both] items-center gap-3"
+//           >
+//             <span className="text-xl font-semibold tracking-wider text-[#88DD64]">
+//               {String(active + 1).padStart(2, "0")}
+//             </span>
+
+//             <span className="text-xs tracking-[0.2em] text-white/40">
+//               / 08
+//             </span>
+//           </div>
+
+//           {/* HEADLINE */}
+
+//           <div
+//             key={`heading-${active}`}
+//             className="animate-[heroReveal_850ms_ease_both]"
+//           >
+//             <h1 className="font-display text-[clamp(3rem,6.8vw,6.8rem)] font-normal leading-[0.96] tracking-[-0.075em]">
+//               <span className="block">
+//                 {current.headline}
+//               </span>
+
+//               <span className="mt-2 block font-medium italic tracking-[-0.065em] text-[#85D960]">
+//                 {current.accent}
+//               </span>
+//             </h1>
+//           </div>
+
+//           {/* DESCRIPTION */}
+
+//           <div
+//             key={`description-${active}`}
+//             className="mt-7 flex max-w-[550px] animate-[heroReveal_800ms_200ms_ease_both] gap-5 border-l-2 border-[#85D960] py-1 pl-5"
+//           >
+//             <p className="text-sm leading-7 text-white/75 sm:text-base sm:leading-8">
+//               {current.description}
+//             </p>
+//           </div>
+
+//           {/* CTA BUTTONS */}
+
+//           <div className="mt-8 flex flex-wrap items-center gap-7">
+
+//             <Link
+//               to={current.link}
+//               className="group inline-flex items-center gap-5 rounded-full bg-[#85D960] py-2 pl-7 pr-2 text-sm font-semibold text-[#07170D] transition-all duration-300 hover:-translate-y-1 hover:bg-[#A5EF83] hover:shadow-[0_15px_40px_rgba(133,217,96,0.25)]"
+//             >
+//               Explore solution
+
+//               <span className="grid h-11 w-11 place-items-center rounded-full bg-[#07170D] text-white transition-transform duration-300 group-hover:rotate-45">
+//                 <ArrowUpRight size={21} />
+//               </span>
+//             </Link>
+
+//             <Link
+//               to="/contact"
+//               className="group flex items-center gap-3 text-sm font-medium text-white transition-colors hover:text-[#85D960]"
+//             >
+//               Let's talk
+
+//               <ArrowRight
+//                 size={17}
+//                 className="transition-transform group-hover:translate-x-1"
+//               />
+//             </Link>
+
+//           </div>
+
+//         </div>
+
+//         {/* ========================================= */}
+//         {/* MOBILE SOLUTION SELECTOR */}
+//         {/* ========================================= */}
+
+//         <div className="mt-10 flex gap-3 overflow-x-auto pb-3 lg:hidden">
+
+//           {solutions.map((item, index) => (
+//             <button
+//               key={item.title}
+//               onClick={() => selectSlide(index)}
+//               className={`flex shrink-0 items-center gap-3 rounded-full border px-3 py-2 transition-all ${
+//                 active === index
+//                   ? "border-[#85D960] bg-[#85D960]/15"
+//                   : "border-white/15 bg-white/5"
+//               }`}
+//             >
+//               <img
+//                 src={item.image}
+//                 alt=""
+//                 className="h-9 w-9 rounded-full object-cover"
+//               />
+
+//               <span className="text-xs text-white">
+//                 {item.title}
+//               </span>
+//             </button>
+//           ))}
+
+//         </div>
+
+//       </div>
+
+//       {/* ============================================= */}
+//       {/* DYNAMIC HALF-CIRCLE ORBIT */}
+//       {/* ============================================= */}
+
+//       <div className="pointer-events-none absolute right-[-340px] top-1/2 z-10 hidden h-[680px] w-[680px] -translate-y-1/2 overflow-visible lg:block">
+
+//         {/* OUTER HALF-CIRCLE */}
+
+//         <svg
+//           viewBox="0 0 680 680"
+//           className="absolute inset-0 h-full w-full overflow-visible"
+//           fill="none"
+//         >
+//           <path
+//             d="M340 0 A340 340 0 0 0 340 680"
+//             stroke="#85D960"
+//             strokeOpacity="0.25"
+//             strokeWidth="1.5"
+//           />
+
+//           <path
+//             d="M340 55 A285 285 0 0 0 340 625"
+//             stroke="#85D960"
+//             strokeOpacity="0.15"
+//             strokeWidth="1"
+//           />
+
+//           <path
+//             d="M340 120 A220 220 0 0 0 340 560"
+//             stroke="#85D960"
+//             strokeOpacity="0.12"
+//             strokeWidth="1"
+//           />
+
+//           <path
+//             d="M340 0 A340 340 0 0 0 340 680"
+//             stroke="#85D960"
+//             strokeOpacity="0.12"
+//             strokeWidth="8"
+//             strokeDasharray="2 18"
+//           />
+//         </svg>
+
+//         {/* ORBIT GLOW */}
+
+//         <div className="absolute left-[5%] top-1/2 h-[380px] w-[380px] -translate-y-1/2 rounded-full bg-[#85D960]/[0.06] blur-[75px]" />
+
+//         {/* 8 MOVING SOLUTION THUMBNAILS */}
+
+//         {solutions.map((item, index) => {
+//           const slot =
+//             (index - active + 4 + solutions.length) %
+//             solutions.length;
+
+//           const angle = arcAngles[slot];
+//           const radians = (angle * Math.PI) / 180;
+//           const radius = 46;
+
+//           const x = 50 + Math.cos(radians) * radius;
+//           const y = 50 + Math.sin(radians) * radius;
+
+//           const isActive = active === index;
+
+//           return (
+//             <button
+//               key={item.title}
+//               onClick={() => selectSlide(index)}
+//               aria-label={`Explore ${item.title}`}
+//               className={`pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#09251A] transition-all duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+//                 isActive
+//                   ? "h-[108px] w-[108px] border-[4px] border-white p-1 shadow-[0_0_0_12px_rgba(133,217,96,0.13),0_0_55px_rgba(133,217,96,0.45)]"
+//                   : "h-[68px] w-[68px] border-2 border-white/50 p-1 opacity-80 hover:scale-110 hover:border-[#85D960] hover:opacity-100"
+//               }`}
+//               style={{
+//                 left: `${x}%`,
+//                 top: `${y}%`,
+//                 zIndex: isActive ? 40 : 20,
+//               }}
+//             >
+//               <img
+//                 src={item.image}
+//                 alt={item.title}
+//                 className="h-full w-full rounded-full object-cover"
+//               />
+
+//               {isActive && (
+//                 <>
+//                   <span className="absolute inset-[-10px] rounded-full border border-[#85D960]/80 animate-pulse" />
+//                   <span className="absolute inset-[-18px] rounded-full border border-[#85D960]/20" />
+//                 </>
+//               )}
+//             </button>
+//           );
+//         })}
+
+//         {/* ACTIVE SOLUTION LABEL */}
+
+//         <div
+//           key={`orbit-label-${active}`}
+//           className="absolute left-[5%] top-1/2 z-40 w-[190px] -translate-x-full -translate-y-1/2 text-right animate-[heroReveal_600ms_ease_both]"
+//         >
+//           <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-white/45">
+//             NOW EXPLORING
+//           </span>
+
+//           <p className="mt-2 text-sm font-semibold text-[#A1E981]">
+//             {current.title}
+//           </p>
+
+//           <span className="mt-2 block text-[9px] text-white/40">
+//             {String(active + 1).padStart(2, "0")} / 08
+//           </span>
+//         </div>
+
+//         {/* ORBIT CENTER DECORATION */}
+
+//         <div className="absolute left-0 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-[#85D960] shadow-[0_0_20px_#85D960]" />
+
+//       </div>
+
+//       {/* ============================================= */}
+//       {/* BOTTOM NAVIGATION */}
+//       {/* ============================================= */}
+
+//       <div className="absolute inset-x-0 bottom-0 z-40 px-6 pb-5 sm:px-10 lg:px-16 xl:px-20">
+
+//         <div className="mx-auto max-w-[1800px] border-t border-white/20 pt-4">
+
+//           <div className="flex items-center justify-between gap-5">
+
+//             {/* BRAND MESSAGE */}
+
+//             <div className="hidden items-center gap-4 text-[9px] font-semibold uppercase tracking-[0.17em] text-white/40 md:flex">
+//               <span>
+//                 Engineering a sustainable future
+//               </span>
+
+//               <span className="h-px w-9 bg-[#85D960]" />
+
+//               <span>
+//                 Innovation through purpose
+//               </span>
+//             </div>
+
+//             {/* PROGRESS INDICATORS */}
+
+//             <div className="flex flex-1 items-center gap-2 sm:max-w-[390px]">
+
+//               {solutions.map((item, index) => (
+//                 <button
+//                   key={item.title}
+//                   onClick={() => selectSlide(index)}
+//                   aria-label={`Go to slide ${index + 1}`}
+//                   className="group h-6 flex-1 py-2"
+//                 >
+//                   <span className="block h-[3px] overflow-hidden rounded-full bg-white/25">
+//                     <span
+//                       className={`block h-full rounded-full bg-[#85D960] transition-all duration-500 ${
+//                         active === index
+//                           ? "w-full shadow-[0_0_12px_#85D960]"
+//                           : "w-0"
+//                       }`}
+//                     />
+//                   </span>
+//                 </button>
+//               ))}
+
+//             </div>
+
+//             {/* PLAY / PAUSE / NAVIGATION */}
+
+//             <div className="flex shrink-0 items-center gap-2">
+
+//               <button
+//                 onClick={previous}
+//                 aria-label="Previous solution"
+//                 className="grid h-10 w-10 place-items-center rounded-full border border-white/30 transition-all hover:border-[#85D960] hover:bg-[#85D960] hover:text-[#07170D]"
+//               >
+//                 <ChevronLeft size={19} />
+//               </button>
+
+//               <button
+//                 onClick={() => setPlaying(!playing)}
+//                 aria-label={playing ? "Pause autoplay" : "Play autoplay"}
+//                 className="flex h-10 items-center gap-2 rounded-full bg-[#85D960] px-5 text-[10px] font-bold uppercase tracking-wider text-[#07170D] transition-all hover:bg-[#A5EF83]"
+//               >
+//                 {playing ? (
+//                   <Pause size={13} />
+//                 ) : (
+//                   <Play size={13} />
+//                 )}
+
+//                 {playing ? "Pause" : "Play"}
+//               </button>
+
+//               <button
+//                 onClick={next}
+//                 aria-label="Next solution"
+//                 className="grid h-10 w-10 place-items-center rounded-full border border-white/30 transition-all hover:border-[#85D960] hover:bg-[#85D960] hover:text-[#07170D]"
+//               >
+//                 <ChevronRight size={19} />
+//               </button>
+
+//             </div>
+
+//           </div>
+
+//         </div>
+
+//       </div>
+
+//       {/* ============================================= */}
+//       {/* ANIMATIONS */}
+//       {/* ============================================= */}
+
+//       <style>{`
+//         @keyframes heroReveal {
+//           from {
+//             opacity: 0;
+//             transform: translateY(24px);
+//           }
+
+//           to {
+//             opacity: 1;
+//             transform: translateY(0);
+//           }
+//         }
+
+//         @media (prefers-reduced-motion: reduce) {
+//           *,
+//           *::before,
+//           *::after {
+//             animation-duration: 0.01ms !important;
+//             animation-iteration-count: 1 !important;
+//             scroll-behavior: auto !important;
+//             transition-duration: 0.01ms !important;
+//           }
+//         }
+//       `}</style>
+
+//     </section>
+//   );
+// }
+
+// export default TerraOrbitalHero;
+
+
+
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
@@ -3269,6 +4481,19 @@ import {
   Play,
   Pause,
 } from "lucide-react";
+
+// =====================================================
+// LOCAL VIDEO IMPORTS
+// =====================================================
+
+import energyEfficiencyVideo from "@/assets/Solar_array_and_wind_turbine_b3301fbf.mp4";
+import cleanEnergyVideo from "@/assets/Solar_array_and_wind_turbine_b3301fbf.mp4";
+import ibmsVideo from "@/assets/Solar_array_and_wind_turbine_b3301fbf.mp4";
+import digitalSolutionsVideo from "@/assets/Solar_array_and_wind_turbine_b3301fbf.mp4";
+import industrialAutomationVideo from "@/assets/Solar_array_and_wind_turbine_b3301fbf.mp4";
+import prefabStructuresVideo from "@/assets/Solar_array_and_wind_turbine_b3301fbf.mp4";
+import pressComponentsVideo from "@/assets/Solar_array_and_wind_turbine_b3301fbf.mp4";
+import sustainableManagementVideo from "@/assets/Solar_array_and_wind_turbine_b3301fbf.mp4";
 
 type Solution = {
   title: string;
@@ -3293,7 +4518,7 @@ const solutions: Solution[] = [
     accent: "Greater Efficiency.",
     description:
       "Cut energy waste, lower operational costs and boost performance through data-driven energy audits, intelligent monitoring and efficiency upgrades.",
-    video: "https://www.pexels.com/download/video/28652435/",
+    video: energyEfficiencyVideo,
     image:
       "https://static.wixstatic.com/media/3bf735_eb19d0863fd8473dbf26a9df4a0496d3~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Energy%20efficiency%20dashboard%20display.png",
     link: "/solutions/energy-efficiency",
@@ -3305,7 +4530,7 @@ const solutions: Solution[] = [
     accent: "Cleaner Tomorrow.",
     description:
       "Transition to a greener, more resilient future with scalable renewable energy installations and sustainable power solutions.",
-    video: "https://www.pexels.com/download/video/10312637/",
+    video: cleanEnergyVideo,
     image:
       "https://static.wixstatic.com/media/3bf735_51e5ed1de97a47e88ae82e06098e96a3~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Abstract%20Geometric%20Sculpture.png",
     link: "/solutions/clean-energy",
@@ -3317,7 +4542,7 @@ const solutions: Solution[] = [
     accent: "Think Smarter.",
     description:
       "Unify and automate your facility's core operations for smarter, safer and highly efficient building management through integrated intelligent systems.",
-    video: "https://www.pexels.com/download/video/8566709/",
+    video: ibmsVideo,
     image:
       "https://static.wixstatic.com/media/3bf735_40bed995103643eea3cb38325b444283~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Digital%20energy%20monitoring%20display.png",
     link: "/solutions/ibms",
@@ -3329,7 +4554,7 @@ const solutions: Solution[] = [
     accent: "Into Intelligence.",
     description:
       "Empower your business transformation with cutting-edge digital tools, connected technologies and data-driven architectures.",
-    video: "https://www.pexels.com/download/video/35977437/",
+    video: digitalSolutionsVideo,
     image:
       "https://static.wixstatic.com/media/3bf735_51e5ed1de97a47e88ae82e06098e96a3~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Abstract%20Geometric%20Sculpture.png",
     link: "/solutions/digital",
@@ -3341,7 +4566,7 @@ const solutions: Solution[] = [
     accent: "Advance Tomorrow.",
     description:
       "Streamline production lines and accelerate output with state-of-the-art robotic systems, intelligent automation and advanced industrial technologies.",
-    video: "https://www.pexels.com/download/video/32386532/",
+    video: industrialAutomationVideo,
     image:
       "https://static.wixstatic.com/media/3bf735_d04cfe8d7c504e5da2ba5a8ef2058fbb~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Gradient%20Bar%20Graph.png",
     link: "/solutions/industrial-automation",
@@ -3353,7 +4578,7 @@ const solutions: Solution[] = [
     accent: "Build Smarter.",
     description:
       "Accelerate your construction timeline with durable, high-quality and rapidly deployable prefabricated structures designed for modern infrastructure.",
-    video: "https://www.pexels.com/download/video/29923183/",
+    video: prefabStructuresVideo,
     image:
       "https://static.wixstatic.com/media/3bf735_fe73ada7ef754d74b53daccaffb49d9e~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Abstract%20Geometric%20Display.png",
     link: "/solutions/prefab",
@@ -3365,7 +4590,7 @@ const solutions: Solution[] = [
     accent: "Every Detail.",
     description:
       "Deliver precision and heavy-duty reliability for your manufacturing requirements with custom-engineered press components and quality-driven engineering.",
-    video: "https://www.pexels.com/download/video/31802320/",
+    video: pressComponentsVideo,
     image:
       "https://static.wixstatic.com/media/3bf735_b7cdbef3c4b54395ae299e570da1613f3~mv2.png/v1/fill/w_362,h_367,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Abstract%20Geometric%20Sculpture.png",
     link: "/solutions/press-components",
@@ -3377,7 +4602,7 @@ const solutions: Solution[] = [
     accent: "Creating Impact.",
     description:
       "Drive long-term growth and environmental responsibility through strategic sustainability frameworks built for the modern enterprise.",
-    video: "https://www.pexels.com/download/video/4380227/",
+    video: sustainableManagementVideo,
     image:
       "https://static.wixstatic.com/media/3bf735_9c1af6eed6b04b9f9740e69eb72e530b~mv2.png/v1/fill/w_362,h_364,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Gradient%20Bar%20Graph.png",
     link: "/solutions/sustainable-management",
@@ -3395,6 +4620,8 @@ export function TerraOrbitalHero() {
   const [playing, setPlaying] = useState(true);
   const [videoReady, setVideoReady] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
+
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const current = solutions[active];
 
@@ -3414,7 +4641,7 @@ export function TerraOrbitalHero() {
     setPlaying(true);
   };
 
-  // Autoplay
+  // Autoplay (slide rotation)
   useEffect(() => {
     if (!playing) return;
 
@@ -3425,10 +4652,26 @@ export function TerraOrbitalHero() {
     return () => window.clearInterval(timer);
   }, [playing]);
 
-  // Reset video loading state
+  // Reset video loading state on slide change
   useEffect(() => {
     setVideoReady(false);
     setVideoFailed(false);
+  }, [active]);
+
+  // Ensure the video actually starts (some browsers block autoplay)
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+
+    v.muted = true;
+    v.currentTime = 0;
+
+    const playPromise = v.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Autoplay was blocked — video will play once the user interacts
+      });
+    }
   }, [active]);
 
   // Eight positions along a left-facing 180-degree arc.
@@ -3438,7 +4681,7 @@ export function TerraOrbitalHero() {
     <section className="relative isolate min-h-[650px] overflow-hidden bg-[#03150F] text-white lg:min-h-[740px]">
 
       {/* ============================================= */}
-      {/* BACKGROUND IMAGE */}
+      {/* BACKGROUND IMAGE (fallback under video) */}
       {/* ============================================= */}
 
       <div className="absolute inset-0 -z-30">
@@ -3451,11 +4694,12 @@ export function TerraOrbitalHero() {
       </div>
 
       {/* ============================================= */}
-      {/* BACKGROUND VIDEO */}
+      {/* BACKGROUND VIDEO — FULLY COVERS THE HERO */}
       {/* ============================================= */}
 
       <div className="absolute inset-0 -z-20 overflow-hidden">
         <video
+          ref={videoRef}
           key={current.video}
           src={current.video}
           autoPlay
@@ -3466,9 +4710,7 @@ export function TerraOrbitalHero() {
           onCanPlay={() => setVideoReady(true)}
           onError={() => setVideoFailed(true)}
           className={`h-full w-full object-cover transition-opacity duration-1000 ${
-            videoReady && !videoFailed
-              ? "opacity-100"
-              : "opacity-0"
+            videoReady && !videoFailed ? "opacity-100" : "opacity-0"
           }`}
         />
       </div>

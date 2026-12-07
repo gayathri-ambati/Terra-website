@@ -397,8 +397,8 @@ export function HomePage() {
   return (
     <main>
       {/* <TerraCinematicHero /> */}
-      <Hero />
-      {/* <TerraOrbitalHero /> */}
+      {/* <Hero /> */}
+      <TerraOrbitalHero />
       {/* <TerraOrbitalSolutionsHero /> */}
       <BrandIntro />
       {/* <TerraCinematicHero /> */}
