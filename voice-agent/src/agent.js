@@ -1,4 +1,3 @@
-
 import "dotenv/config";
 
 import {
@@ -132,7 +131,7 @@ Clean Energy & Solar:
  /solutions/solar-wind-power
 
 Automation & IBMS:
- /solutions/integrated-building-management
+ /solutions/digital-solutions-automation
 
 Prefabricated Structures:
  /solutions/pre-fabricated-structures
@@ -195,6 +194,31 @@ IMPORTANT SUBMISSION RULES:
 - If success is true, thank the visitor and confirm receipt.
 - If success is false, explain that submission failed.
 - Never claim success without website confirmation.
+
+==========================================
+AUTOMATIC PAGE EXPLORATION
+==========================================
+
+When you navigate the visitor to a page, the frontend starts
+a guided tour after the destination has loaded.
+
+Do not stop after explaining only the hero heading.
+
+The browser will scroll through the page one section at a time
+and provide the actual section text.
+
+For every section:
+
+- Explain its purpose and important features in natural speech.
+- Explain benefits only when supported by the supplied content.
+- Do not merely read the heading or repeat raw website copy.
+- Never invent specifications, services, clients or results.
+- Explain one section at a time.
+- Wait for the current section's voice playback to finish.
+- Do not claim the tour is complete until all sections finish.
+
+If the visitor asks you to explain the page already open,
+call startPageTour.
 
 ==========================================
 CURRENT WEBSITE PAGE INFORMATION
@@ -271,6 +295,14 @@ export default defineAgent({
     };
 
     // ======================================
+    // PAGE TOUR STATE
+    // ======================================
+
+    let activePageTour = false;
+    let tourAckResolver = null;
+    let incomingTour = null;
+
+    // ======================================
     // GENERAL PAGE NAVIGATION TOOL
     // ======================================
 
@@ -332,7 +364,7 @@ Use navigateToContact for those workflows.
             "/solutions/solar-wind-power",
 
           automation:
-            "/solutions/integrated-building-management",
+            "/solutions/digital-solutions-automation",
 
           prefabricated:
             "/solutions/pre-fabricated-structures",
@@ -353,6 +385,7 @@ Use navigateToContact for those workflows.
         await publishToFrontend(ctx.room, {
           type: "navigate",
           path,
+          startTour: true,
         });
 
         console.log(
@@ -393,6 +426,31 @@ Current page route: ${currentPageContext.pathname}
 Page information:
 ${currentPageContext.content}
 `;
+      },
+    });
+
+    // ======================================
+    // START PAGE TOUR TOOL
+    // ======================================
+
+    const startPageTour = llm.tool({
+      description: `
+Start a guided tour of the page currently open in the visitor's
+browser.
+
+Use this when the visitor asks you to explain the page,
+its main headings, sections, features, or all page content.
+
+The frontend scrolls through the real page and sends section text.
+`,
+      parameters: z.object({}),
+
+      execute: async () => {
+        await publishToFrontend(ctx.room, {
+          type: "start_page_tour",
+        });
+
+        return "I am starting a guided tour. I will scroll through the page and explain its main sections and features.";
       },
     });
 
@@ -480,6 +538,7 @@ ${currentPageContext.content}
         fillContactField,
         submitContact,
         getCurrentPageContext,
+        startPageTour,
       },
     });
 
@@ -523,6 +582,216 @@ ${currentPageContext.content}
     console.log("[TERRA] Voice session started successfully");
 
     // ======================================
+    // RUN PAGE TOUR ONE SECTION AT A TIME
+    // ======================================
+
+    const runPageTour = async (message) => {
+
+      if (activePageTour) {
+        console.log("[TERRA] A page tour is already running.");
+        return;
+      }
+
+      const sections = Array.isArray(message.sections)
+        ? message.sections.slice(0, 35)
+        : [];
+
+      if (!sections.length) {
+        await session.generateReply({
+          instructions: `
+Tell the visitor you could not find enough readable
+section content on this page to provide a guided tour.
+
+Do not invent or guess the page content.
+`,
+        });
+
+        return;
+      }
+
+      activePageTour = true;
+
+      try {
+
+        // ----------------------------------
+        // TOUR INTRODUCTION
+        // ----------------------------------
+
+        const intro = await session.generateReply({
+          instructions: `
+Briefly tell the visitor you will scroll through
+the page and explain its main sections.
+
+Do not explain the sections yet.
+`,
+        });
+
+        if (
+          intro &&
+          typeof intro.waitForPlayout === "function"
+        ) {
+          await intro.waitForPlayout();
+        }
+
+        // ----------------------------------
+        // EXPLAIN EACH SECTION
+        // ----------------------------------
+
+        for (
+          let index = 0;
+          index < sections.length;
+          index += 1
+        ) {
+
+          const section = sections[index] || {};
+
+          if (
+            typeof section.heading !== "string" ||
+            typeof section.content !== "string"
+          ) {
+            continue;
+          }
+
+          console.log(
+            `[TERRA] Starting section ${index + 1}/${sections.length}:`,
+            section.heading
+          );
+
+          // Ask frontend to scroll to this section.
+          await publishToFrontend(ctx.room, {
+            type: "tour_scroll_to",
+            index,
+          });
+
+          // Wait for frontend to confirm that the section is visible.
+          const visible = await new Promise((resolve) => {
+
+            let settled = false;
+
+            const finish = (value) => {
+              if (settled) return;
+
+              settled = true;
+
+              clearTimeout(timeout);
+
+              tourAckResolver = null;
+
+              resolve(value);
+            };
+
+            const timeout = setTimeout(() => {
+              finish(false);
+            }, 9000);
+
+            tourAckResolver = (ack) => {
+              if (ack.index === index) {
+                finish(true);
+              }
+            };
+          });
+
+          if (!visible) {
+            console.warn(
+              "[TERRA] Scroll acknowledgement timed out:",
+              index
+            );
+          }
+
+          // Explain the current section.
+          const speech = await session.generateReply({
+            instructions: `
+Explain this section of the Terra Ecopreneurs website now.
+
+PAGE: ${message.title || "Terra website"}
+
+SECTION ${index + 1} OF ${sections.length}
+
+HEADING:
+${section.heading}
+
+ACTUAL SECTION CONTENT:
+${section.content.slice(0, 4500)}
+
+INSTRUCTIONS:
+
+Explain what this section is about and its important
+features, purpose and benefits in clear, natural
+spoken language.
+
+Do not simply repeat the heading.
+
+Use only information supported by the supplied section content.
+
+Keep the explanation focused, normally 3-6 sentences
+depending on the amount of content.
+
+Do not ask a question after every section.
+
+Do not start explaining the next section until the
+current voice playback has finished.
+`,
+          });
+
+          // IMPORTANT:
+          // Wait until the current section's speech finishes.
+          if (
+            speech &&
+            typeof speech.waitForPlayout === "function"
+          ) {
+            await speech.waitForPlayout();
+          }
+
+          console.log(
+            `[TERRA] Finished section ${index + 1}/${sections.length}`
+          );
+        }
+
+        // ----------------------------------
+        // TOUR COMPLETE
+        // ----------------------------------
+
+        await publishToFrontend(ctx.room, {
+          type: "tour_complete",
+        });
+
+        const closing = await session.generateReply({
+          instructions: `
+The guided tour of ${
+            message.title || "this Terra page"
+          } has reached its final section.
+
+Tell the visitor you have finished explaining
+the main sections.
+
+Invite them to ask about a particular feature.
+`,
+        });
+
+        if (
+          closing &&
+          typeof closing.waitForPlayout === "function"
+        ) {
+          await closing.waitForPlayout();
+        }
+
+        console.log("[TERRA] Page tour completed successfully.");
+
+      } catch (error) {
+
+        console.error(
+          "[TERRA] Page tour failed:",
+          error
+        );
+
+      } finally {
+
+        activePageTour = false;
+        tourAckResolver = null;
+      }
+    };
+
+    // ======================================
     // FRONTEND EVENTS
     // ======================================
 
@@ -533,6 +802,7 @@ ${currentPageContext.content}
         if (topic !== "terra-ui") return;
 
         try {
+
           const message = JSON.parse(
             new TextDecoder().decode(payload)
           );
@@ -547,6 +817,7 @@ ${currentPageContext.content}
           // --------------------------------
 
           if (message.type === "page_context") {
+
             currentPageContext = {
               pathname:
                 typeof message.pathname === "string"
@@ -575,10 +846,143 @@ ${currentPageContext.content}
           }
 
           // --------------------------------
+          // PAGE TOUR BEGIN
+          // --------------------------------
+
+          if (message.type === "page_tour_begin") {
+
+            const total = Number(message.total);
+
+            incomingTour = {
+              pathname:
+                typeof message.pathname === "string"
+                  ? message.pathname
+                  : "",
+
+              title:
+                typeof message.title === "string"
+                  ? message.title
+                  : "",
+
+              total: Number.isFinite(total)
+                ? Math.max(0, Math.min(total, 45))
+                : 0,
+
+              sections: [],
+            };
+
+            console.log(
+              "[TERRA] Page tour started. Sections:",
+              incomingTour.total
+            );
+
+            return;
+          }
+
+          // --------------------------------
+          // EMPTY PAGE TOUR
+          // --------------------------------
+
+          if (message.type === "page_tour_empty") {
+
+            incomingTour = null;
+
+            void runPageTour({
+              title: "Terra website",
+              sections: [],
+            });
+
+            return;
+          }
+
+          // --------------------------------
+          // RECEIVE INDIVIDUAL SECTION DATA
+          // --------------------------------
+
+          if (
+            message.type === "page_tour_section_data" &&
+            incomingTour
+          ) {
+
+            const index = Number(message.index);
+
+            if (
+              Number.isInteger(index) &&
+              index >= 0 &&
+              index < incomingTour.total &&
+              message.section &&
+              typeof message.section.heading === "string" &&
+              typeof message.section.content === "string"
+            ) {
+
+              incomingTour.sections[index] = {
+                heading: message.section.heading,
+                content: message.section.content.slice(0, 2200),
+              };
+            }
+
+            const received =
+              incomingTour.sections.filter(Boolean).length;
+
+            console.log(
+              "[TERRA] Received page tour section:",
+              received,
+              "/",
+              incomingTour.total
+            );
+
+            // Start the tour only after all section messages arrive.
+            if (received >= incomingTour.total) {
+
+              const completedTour = incomingTour;
+
+              incomingTour = null;
+
+              currentPageContext = {
+                pathname: completedTour.pathname,
+                title: completedTour.title,
+
+                content: completedTour.sections
+                  .map((item) => {
+                    return `${item.heading}\n${item.content}`;
+                  })
+                  .join("\n\n")
+                  .slice(0, 20000),
+              };
+
+              console.log(
+                "[TERRA] All page sections received. Starting guided tour."
+              );
+
+              void runPageTour(completedTour);
+            }
+
+            return;
+          }
+
+          // --------------------------------
+          // FRONTEND SCROLL ACKNOWLEDGEMENT
+          // --------------------------------
+
+          if (message.type === "tour_section_visible") {
+
+            if (tourAckResolver) {
+
+              tourAckResolver({
+                index: message.index,
+                missing: message.missing === true,
+              });
+            }
+
+            return;
+          }
+
+          // --------------------------------
           // SOLUTION SELECTED
           // --------------------------------
 
           if (message.type === "solution") {
+
             await session.generateReply({
               instructions: `
 The visitor selected this Terra solution:
@@ -591,6 +995,8 @@ helpful and conversational way.
 Ask how you can help with this particular solution.
 `,
             });
+
+            return;
           }
 
           // --------------------------------
@@ -598,6 +1004,7 @@ Ask how you can help with this particular solution.
           // --------------------------------
 
           if (message.type === "book_call") {
+
             await session.generateReply({
               instructions: `
 The visitor clicked Book a Call.
@@ -608,6 +1015,8 @@ Then collect the visitor's contact details,
 asking only one question at a time.
 `,
             });
+
+            return;
           }
 
           // --------------------------------
@@ -615,9 +1024,11 @@ asking only one question at a time.
           // --------------------------------
 
           if (message.type === "submission_result") {
+
             const success = message.success === true;
 
             await session.generateReply({
+
               instructions: success
                 ? `
 The website confirmed that the enquiry was
@@ -632,12 +1043,17 @@ failed.
 
 Apologize and tell the visitor that the form could
 not be submitted. Ask them to check the required
-details and try again. Do not claim success.
+details and try again.
+
+Do not claim success.
 `,
             });
+
+            return;
           }
 
         } catch (error) {
+
           console.error(
             "[TERRA] Website event error:",
             error
@@ -646,8 +1062,10 @@ details and try again. Do not claim success.
       }
     );
 
-    // Ask the frontend to send its current page context.
-    // This does not change the existing voice conversation.
+    // ======================================
+    // REQUEST INITIAL PAGE CONTEXT
+    // ======================================
+
     await publishToFrontend(ctx.room, {
       type: "request_page_context",
     });
@@ -659,6 +1077,7 @@ details and try again. Do not claim success.
     console.log("[TERRA] Generating initial greeting...");
 
     try {
+
       await session.generateReply({
         instructions: `
 Speak this exact greeting:
@@ -671,6 +1090,7 @@ I am Terra AI. How can I help you today?
       console.log("[TERRA] Initial greeting generated");
 
     } catch (error) {
+
       console.error(
         "[TERRA] GREETING ERROR:",
         error
