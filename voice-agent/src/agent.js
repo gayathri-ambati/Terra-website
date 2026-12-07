@@ -1,3 +1,4 @@
+
 import "dotenv/config";
 
 import {
@@ -271,13 +272,23 @@ export default defineAgent({
   // ========================================
 
   entry: async (ctx) => {
+    const startupTime = Date.now();
+
+    const logStartup = (stage) => {
+      console.log(
+        `[TERRA STARTUP] ${stage}: ${Date.now() - startupTime}ms`
+      );
+    };
+
     console.log("[TERRA] Agent starting...");
 
     await ctx.connect();
+    logStartup("Room connected");
 
     console.log("[TERRA] Connected to LiveKit room");
 
     const participant = await ctx.waitForParticipant();
+    logStartup("Participant joined");
 
     console.log(
       "[TERRA] Visitor connected:",
@@ -330,48 +341,32 @@ Use navigateToContact for those workflows.
           "energy-engineering",
           "agriculture",
           "insights",
-
           "energy-efficiency",
           "clean-energy",
           "automation",
           "prefabricated",
           "press-components",
-
           "careers",
           "other-enquiry",
         ]),
       }),
 
       execute: async ({ page }) => {
-
         const routes = {
           home: "/",
-
           about: "/about",
           impact: "/impact",
           portfolio: "/portfolio",
           solutions: "/solutions",
           projects: "/projects",
-
           "energy-engineering": "/energy-engineering",
           agriculture: "/agriculture",
           insights: "/insights",
-
-          "energy-efficiency":
-            "/solutions/energy-efficiency",
-
-          "clean-energy":
-            "/solutions/solar-wind-power",
-
-          automation:
-            "/solutions/digital-solutions-automation",
-
-          prefabricated:
-            "/solutions/pre-fabricated-structures",
-
-          "press-components":
-            "/solutions/press-components",
-
+          "energy-efficiency": "/solutions/energy-efficiency",
+          "clean-energy": "/solutions/solar-wind-power",
+          automation: "/solutions/digital-solutions-automation",
+          prefabricated: "/solutions/pre-fabricated-structures",
+          "press-components": "/solutions/press-components",
           careers: "/contact",
           "other-enquiry": "/contact",
         };
@@ -491,7 +486,6 @@ The frontend scrolls through the real page and sends section text.
           "type",
           "message",
         ]),
-
         value: z.string(),
       }),
 
@@ -547,7 +541,6 @@ The frontend scrolls through the real page and sends section text.
     // ======================================
 
     const session = new voice.AgentSession({
-
       vad: ctx.proc.userData.vad,
 
       stt: new inference.STT({
@@ -579,6 +572,8 @@ The frontend scrolls through the real page and sends section text.
       room: ctx.room,
     });
 
+    logStartup("Agent session started");
+
     console.log("[TERRA] Voice session started successfully");
 
     // ======================================
@@ -586,7 +581,6 @@ The frontend scrolls through the real page and sends section text.
     // ======================================
 
     const runPageTour = async (message) => {
-
       if (activePageTour) {
         console.log("[TERRA] A page tour is already running.");
         return;
@@ -612,7 +606,6 @@ Do not invent or guess the page content.
       activePageTour = true;
 
       try {
-
         // ----------------------------------
         // TOUR INTRODUCTION
         // ----------------------------------
@@ -642,7 +635,6 @@ Do not explain the sections yet.
           index < sections.length;
           index += 1
         ) {
-
           const section = sections[index] || {};
 
           if (
@@ -657,26 +649,20 @@ Do not explain the sections yet.
             section.heading
           );
 
-          // Ask frontend to scroll to this section.
           await publishToFrontend(ctx.room, {
             type: "tour_scroll_to",
             index,
           });
 
-          // Wait for frontend to confirm that the section is visible.
           const visible = await new Promise((resolve) => {
-
             let settled = false;
 
             const finish = (value) => {
               if (settled) return;
 
               settled = true;
-
               clearTimeout(timeout);
-
               tourAckResolver = null;
-
               resolve(value);
             };
 
@@ -698,7 +684,6 @@ Do not explain the sections yet.
             );
           }
 
-          // Explain the current section.
           const speech = await session.generateReply({
             instructions: `
 Explain this section of the Terra Ecopreneurs website now.
@@ -733,8 +718,6 @@ current voice playback has finished.
 `,
           });
 
-          // IMPORTANT:
-          // Wait until the current section's speech finishes.
           if (
             speech &&
             typeof speech.waitForPlayout === "function"
@@ -776,16 +759,12 @@ Invite them to ask about a particular feature.
         }
 
         console.log("[TERRA] Page tour completed successfully.");
-
       } catch (error) {
-
         console.error(
           "[TERRA] Page tour failed:",
           error
         );
-
       } finally {
-
         activePageTour = false;
         tourAckResolver = null;
       }
@@ -798,11 +777,9 @@ Invite them to ask about a particular feature.
     ctx.room.on(
       "dataReceived",
       async (payload, remoteParticipant, kind, topic) => {
-
         if (topic !== "terra-ui") return;
 
         try {
-
           const message = JSON.parse(
             new TextDecoder().decode(payload)
           );
@@ -817,7 +794,6 @@ Invite them to ask about a particular feature.
           // --------------------------------
 
           if (message.type === "page_context") {
-
             currentPageContext = {
               pathname:
                 typeof message.pathname === "string"
@@ -850,7 +826,6 @@ Invite them to ask about a particular feature.
           // --------------------------------
 
           if (message.type === "page_tour_begin") {
-
             const total = Number(message.total);
 
             incomingTour = {
@@ -884,7 +859,6 @@ Invite them to ask about a particular feature.
           // --------------------------------
 
           if (message.type === "page_tour_empty") {
-
             incomingTour = null;
 
             void runPageTour({
@@ -903,7 +877,6 @@ Invite them to ask about a particular feature.
             message.type === "page_tour_section_data" &&
             incomingTour
           ) {
-
             const index = Number(message.index);
 
             if (
@@ -914,7 +887,6 @@ Invite them to ask about a particular feature.
               typeof message.section.heading === "string" &&
               typeof message.section.content === "string"
             ) {
-
               incomingTour.sections[index] = {
                 heading: message.section.heading,
                 content: message.section.content.slice(0, 2200),
@@ -931,11 +903,8 @@ Invite them to ask about a particular feature.
               incomingTour.total
             );
 
-            // Start the tour only after all section messages arrive.
             if (received >= incomingTour.total) {
-
               const completedTour = incomingTour;
-
               incomingTour = null;
 
               currentPageContext = {
@@ -965,9 +934,7 @@ Invite them to ask about a particular feature.
           // --------------------------------
 
           if (message.type === "tour_section_visible") {
-
             if (tourAckResolver) {
-
               tourAckResolver({
                 index: message.index,
                 missing: message.missing === true,
@@ -978,11 +945,44 @@ Invite them to ask about a particular feature.
           }
 
           // --------------------------------
+          // MANUAL TEXT CHAT MESSAGE
+          // --------------------------------
+
+          if (message.type === "text_message") {
+            const text =
+              typeof message.text === "string"
+                ? message.text.trim().slice(0, 4000)
+                : "";
+
+            if (!text) return;
+
+            console.log(
+              "[TERRA] Received manual text message:",
+              text
+            );
+
+            await session.generateReply({
+              instructions: `
+The visitor sent this message through the website's manual text chat:
+
+${JSON.stringify(text)}
+
+Treat this as the visitor's latest question or request.
+Respond directly and naturally, just as you would to a spoken question.
+Use the existing website tools when appropriate, including page context,
+page tours, navigation, and the contact enquiry workflow.
+Do not say that you received a text message. Answer the visitor normally.
+`,
+            });
+
+            return;
+          }
+
+          // --------------------------------
           // SOLUTION SELECTED
           // --------------------------------
 
           if (message.type === "solution") {
-
             await session.generateReply({
               instructions: `
 The visitor selected this Terra solution:
@@ -1004,7 +1004,6 @@ Ask how you can help with this particular solution.
           // --------------------------------
 
           if (message.type === "book_call") {
-
             await session.generateReply({
               instructions: `
 The visitor clicked Book a Call.
@@ -1024,11 +1023,9 @@ asking only one question at a time.
           // --------------------------------
 
           if (message.type === "submission_result") {
-
             const success = message.success === true;
 
             await session.generateReply({
-
               instructions: success
                 ? `
 The website confirmed that the enquiry was
@@ -1051,9 +1048,7 @@ Do not claim success.
 
             return;
           }
-
         } catch (error) {
-
           console.error(
             "[TERRA] Website event error:",
             error
@@ -1066,8 +1061,15 @@ Do not claim success.
     // REQUEST INITIAL PAGE CONTEXT
     // ======================================
 
-    await publishToFrontend(ctx.room, {
+    // Do not delay the first greeting while waiting
+    // for the frontend page-context response.
+    void publishToFrontend(ctx.room, {
       type: "request_page_context",
+    }).catch((error) => {
+      console.error(
+        "[TERRA] Initial page context request failed:",
+        error
+      );
     });
 
     // ======================================
@@ -1075,9 +1077,9 @@ Do not claim success.
     // ======================================
 
     console.log("[TERRA] Generating initial greeting...");
+    logStartup("Starting initial greeting");
 
     try {
-
       await session.generateReply({
         instructions: `
 Speak this exact greeting:
@@ -1087,10 +1089,10 @@ I am Terra AI. How can I help you today?
 `,
       });
 
+      logStartup("Initial greeting generation completed");
+
       console.log("[TERRA] Initial greeting generated");
-
     } catch (error) {
-
       console.error(
         "[TERRA] GREETING ERROR:",
         error
