@@ -68,7 +68,7 @@ function Shell() {
       </div>
       <Footer />
       <WhatsAppButton />
-      <VoiceAgent />
+      {/* <VoiceAgent /> */}
     </div>
   );
 }
