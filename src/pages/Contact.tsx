@@ -708,6 +708,7 @@ import { useLocation } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2, ChevronDown, Mail, MapPin, Phone, X } from 'lucide-react';
 import { enquiryTypes } from '@/lib/content';
 import { MaskedLines, Reveal, ClipReveal } from '@/components/Reveal';
+import BASE_URL from '@/ApiUrls/api';
 
 interface FormState {
   name: string;
@@ -731,7 +732,7 @@ const EMPTY: FormState = {
 };
 
 const API_URL = (
-  import.meta.env.VITE_API_URL || 'http://localhost:5000'
+   BASE_URL
 ).replace(/\/+$/, '');
 
 const FORM_FIELDS: FormField[] = [

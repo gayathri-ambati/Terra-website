@@ -11,6 +11,7 @@ import { Mic, X, Sparkles, ArrowRight, Loader2 } from "lucide-react";
 
 import VoiceAgentPanel from "./VoiceAgentPanel";
 import "./VoiceAgent.css";
+import BASE_URL from "@/ApiUrls/api";
 
 type VoiceConnection = {
   token: string;
@@ -42,7 +43,7 @@ export default function VoiceAgent() {
       setError("");
 
       const apiUrl = (
-        import.meta.env.VITE_API_URL || "http://localhost:5000"
+        BASE_URL
       ).replace(/\/+$/, "");
 
       const response = await fetch(`${apiUrl}/api/voice/token`, {
