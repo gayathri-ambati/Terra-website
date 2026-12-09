@@ -27,11 +27,28 @@ import EnergyAuditsPage from './pages/solutions/EnergyAuditsPage';
 import SustainabilityPage from './pages/solutions/SustainabilityPage';
 import VoiceAgent from "@/components/VoiceAgent/VoiceAgent";
 
+import AdminLogin from "./pages/admin/AdminLogin";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+
 
 function Shell() {
   const { pathname } = useLocation();
   usePageMeta(pathname);
   useScrollTopOnNav();
+
+  const isAdmin = pathname.startsWith("/admin");
+
+  if (isAdmin) {
+    return (
+      <Routes>
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
+        <Route path="*" element={<Navigate to="/admin/login" replace />} />
+      </Routes>
+    );
+  }
+
   return (
     <div className="flex min-h-screen flex-col">
       <Nav />
@@ -62,7 +79,11 @@ function Shell() {
           <Route path="/portfolio" element={<TerraEcoPortfolio />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsAndConditions />} />
-        
+
+          {/* Admin fallback (also handled by isAdmin block above) */}
+          <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
+          <Route path="/admin/*" element={<Navigate to="/admin/login" replace />} />
+
           <Route path="*" element={<HomePage />} />
         </Routes>
       </div>
