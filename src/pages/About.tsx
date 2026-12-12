@@ -14,6 +14,9 @@ import { AboutValues } from '@/components/AboutCompo/Ourvalues';
 import TeamSection from '@/components/AboutCompo/TeamSection';
 import Contactsection from '@/components/AboutCompo/Contactsection';
 import WhoWeServe from '@/components/AboutCompo/WhoWeServe';
+import AboutTerra from '@/components/AboutCompo/Aboutussection';
+import WhyPartnerTerra from '@/components/AboutCompo/WhyPartnerTerra';
+import NetZeroCTA from '@/components/AboutCompo/NetZeroCTA';
 
 
 
@@ -21,21 +24,25 @@ export function AboutPage() {
   return (
     <main>
       <AboutHero />
-      <Visionmission />
-      <WhoWeServe />
-      <IdentitySection />
-      {/* <JourneySection /> */}
+      <AboutTerra />
       <SolarEnergyVideo />
-      <AboutValues />
+      <WhoWeServe />
+      <AboutPurpose />
+      <WhyPartnerTerra />
+      {/* <Visionmission /> */}
+      {/* <IdentitySection /> */}
+      {/* <JourneySection /> */}
+      {/* <AboutValues /> */}
       {/* <Contactsection /> */}
       {/* <AboutProcessSection /> */}
-      <AboutPurpose />
+      
       {/* <ApproachSection /> */}
       <TeamSection />
-      <ClosingCta
+      {/* <ClosingCta
         title={['Partner with us,', 'shape the decade ahead.']}
         cta="Explore collaboration"
-      />
+      /> */}
+      <NetZeroCTA />
       <div className="hidden">
         <Link to="/impact">Impact</Link>
         <ArrowRight size={12} />
