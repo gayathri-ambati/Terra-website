@@ -34,7 +34,7 @@ const IMAGES = {
 const SERIF = "'Newsreader', 'Source Serif 4', Georgia, 'Times New Roman', serif";
 
 const stats = [
-  { icon: UserRound, value: "10K+", label: "Farmers Empowered" },
+  { icon: UserRound, value: "6", label: "Integrated Verticals" },
   { icon: Tractor, value: "500+", label: "Acres Optimized" },
   { icon: TrendingUp, value: "35%", label: "Avg. Yield Increase" },
 ];
@@ -43,21 +43,21 @@ const pillars = [
   {
     icon: Users,
     eyebrow: "Who we are",
-    title: ["A team of innovators", "with a practical mindset."],
-    body: "Engineers, technologists and domain experts working together to solve real-world challenges in agriculture, energy and sustainability.",
+    title: ["Headquartered in", "Bengaluru, Karnataka."],
+    body: "We serve Karnataka’s industrial hubs and enterprises across India with end-to-end industrial decarbonization.",
   },
   {
     icon: Target,
     eyebrow: "Our purpose",
-    title: ["Technology that", "empowers farmers."],
-    body: "Our mission is to make farming more profitable and sustainable through smart, easy-to-use solutions.",
-    extra: "We believe that by empowering farmers, we can build a better, more resilient food future for everyone.",
+    title: ["Decarbonization", "without compromise."],
+    body: "We address both clean power generation and how every kilowatt and kilocalorie is consumed on the shop floor.",
+    extra: "Every solution is engineered to protect power reliability and operational uptime.",
   },
   {
     icon: Sprout,
     eyebrow: "Our vision",
-    title: ["A partner for measurable,", "lasting sustainability."],
-    body: "To be the partner of choice for organisations and communities pursuing a greener, more prosperous future.",
+    title: ["A sustainable,", "inclusive industrial future."],
+    body: "To accelerate India’s net-zero transition through intelligent renewable energy and efficiency solutions that power sustainable, inclusive growth.",
   },
 ];
 
@@ -110,7 +110,7 @@ export default function Visionmission() {
           <div className="flex items-center justify-center gap-4">
             <span className="h-px w-12 bg-green-800 sm:w-20" />
             <span className="text-[13px] font-semibold uppercase tracking-[0.28em] text-green-900">
-              About Terra
+                WHY TERRAECOPRENEURS LLP
             </span>
             <span className="h-px w-12 bg-green-800 sm:w-20" />
           </div>
@@ -120,14 +120,14 @@ export default function Visionmission() {
             style={{ fontFamily: SERIF }}
             className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-[#12301f] sm:text-5xl lg:text-[3.4rem]"
           >
-            Engineering progress.
-            <span className="block italic text-green-800">Growing a better tomorrow.</span>
+            Decarbonization shouldn’t mean
+            <span className="block italic text-green-800">operational disruption.</span>
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-gray-600 sm:text-lg">
-            We are a team of innovators, problem-solvers, and partners dedicated to
-            helping farmers thrive through practical technology and sustainable
-            solutions.
+            Rising power tariffs, tightening ESG mandates and high thermal losses challenge every
+            modern facility. Terraecopreneurs LLP takes an engineering-first, whole-facility approach—
+            reducing waste, digitizing operations and transitioning remaining loads to renewable energy.
           </p>
         </motion.div>
 
@@ -143,7 +143,7 @@ export default function Visionmission() {
           >
             <img
               src={IMAGES.farmer}
-              alt="Farmer reviewing crop data on a tablet in a green field"
+              alt="Industrial facility operating with an integrated energy system"
               className="h-full w-full object-cover"
               loading="lazy"
             />
@@ -169,7 +169,7 @@ export default function Visionmission() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75 motion-reduce:animate-none" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-green-600" />
               </span>
-              Growing Since 2020
+              Bengaluru, Karnataka
             </figcaption>
           </figure>
 

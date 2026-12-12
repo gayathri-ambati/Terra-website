@@ -5,8 +5,8 @@ import { ArrowRight, Leaf, Settings2, Sprout, Zap } from 'lucide-react';
 const PRINCIPLES = [
   {
     number: '01',
-    title: 'Engineering first',
-    body: 'Every claim we make is grounded in measurement. Audits precede action; data follows delivery.',
+    title: 'Eliminate energy waste',
+    body: 'We map thermal, HVAC and process utility loads first, then rank the highest-ROI improvements.',
     image:
       'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=85',
     imageAlt: 'Engineer reviewing equipment and system performance',
@@ -15,8 +15,8 @@ const PRINCIPLES = [
   },
   {
     number: '02',
-    title: 'Sustainable by design',
-    body: 'Sustainability that costs the business is unsustainable. We design for both margins and soil.',
+    title: 'Digitize operations',
+    body: 'AI and IBMS create continuous visibility, intelligent control and persistent energy savings.',
     image:
       'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=85',
     imageAlt: 'Solar panels generating clean energy',
@@ -25,8 +25,8 @@ const PRINCIPLES = [
   },
   {
     number: '03',
-    title: 'A healthier tomorrow',
-    body: 'We stay beyond commissioning — training teams, monitoring systems and sharing results honestly.',
+    title: 'Transition remaining load',
+    body: 'Cost-effective renewables, ISO 50001 and ESG frameworks deliver measurable decarbonization.',
     image:
       'https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=1400&q=85',
     imageAlt: 'Farmer working in a green field',
@@ -154,9 +154,9 @@ export function Story() {
           </p>
 
           <h2 className="font-display text-[clamp(2rem,4vw,4rem)] leading-[0.98] tracking-[-0.045em] text-forest-900">
-            <span className="block">Engineering done well</span>
+            <span className="block">Decarbonization shouldn’t mean</span>
             <span className="block">
-              protects both <span className="text-[#39733A]">margins</span>
+              operational <span className="text-[#39733A]">disruption</span>
             </span>
             <span className="block">
               and <span className="text-[#39733A]">soil.</span>

@@ -13,83 +13,57 @@ gsap.registerPlugin(ScrollTrigger);
 const services = [
   {
     number: "01",
-    id: "energy-efficiency-audit",
-    title: "Energy Efficiency & Audit",
-    description:
-      "Cut energy waste, lower costs, and boost performance with data-driven efficiency audits and upgrades.",
+    id: "renewable-energy",
+    title: "Renewable Energy Projects",
+    description: "Captive and group captive renewables engineered for cost-effective, reliable clean power.",
     image:
       "https://static.wixstatic.com/media/3bf735_eb19d0863fd8473dbf26a9df4a0496d3~mv2.png/v1/fill/w_543,h_543,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Energy%20efficiency%20dashboard%20display.png",
     imageAlt: "Energy efficiency dashboard display",
   },
   {
     number: "02",
-    id: "clean-energy",
-    title: "Clean Energy",
-    description:
-      "Transition to a greener, more resilient future with our scalable renewable energy installations.",
+    id: "waste-heat-recovery",
+    title: "Waste Heat Recovery (WHR)",
+    description: "Recover process heat and reduce thermal energy losses with integrated recovery systems.",
     image:
       "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85",
     imageAlt: "Solar panels under a clear sky",
   },
   {
     number: "03",
-    id: "ibms",
-    title: "IBMS",
-    description:
-      "Unify and automate your facility's core operations for smarter, safer, and highly efficient building management.",
+    id: "integrated-heating-cooling",
+    title: "Integrated Heating & Cooling",
+    description: "Whole-facility thermal design for efficient, resilient heating and cooling operations.",
     image:
       "https://static.wixstatic.com/media/3bf735_40bed995103643eea3cb38325b444283~mv2.png/v1/fill/w_543,h_543,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Digital%20energy%20monitoring%20display.png",
     imageAlt: "Digital energy monitoring display",
   },
   {
     number: "04",
-    id: "digital-solutions",
-    title: "Digital Solutions",
-    description:
-      "Empower your business transformation with cutting-edge digital tools and data-driven architectures.",
+    id: "hvac-utility-optimization",
+    title: "Advanced HVAC & Utility Optimization",
+    description: "Smart HVAC retrofits and utility optimization that reduce intensity without disrupting uptime.",
     image:
       "https://static.wixstatic.com/media/3bf735_d04cfe8d7c504e5da2ba5a8ef2058fbb~mv2.png/v1/fill/w_543,h_543,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Gradient%20Bar%20Graph.png",
     imageAlt: "Abstract gradient bar graph",
   },
   {
     number: "05",
-    id: "industrial-automation",
-    title: "Industrial Automation",
-    description:
-      "Streamline production lines and accelerate output with state-of-the-art robotic and automation systems.",
+    id: "smart-digital-solutions",
+    title: "Smart Digital Solutions (IBMS & AI)",
+    description: "AI and IBMS platforms for continuous visibility, controls and verified operational savings.",
     image:
       "https://static.wixstatic.com/media/3bf735_fe73ada7ef754d74b53daccaffb49d9e~mv2.png/v1/fill/w_543,h_543,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Abstract%20Geometric%20Display.png",
     imageAlt: "Abstract geometric display",
   },
   {
     number: "06",
-    id: "prefab-structures",
-    title: "Pre-fab Structures",
-    description:
-      "Accelerate your construction timeline with durable, high-quality, rapidly deployable prefabricated structures.",
+    id: "sustainability-esg",
+    title: "Sustainability & ESG Consulting",
+    description: "ISO 50001, carbon accounting and ESG frameworks that turn targets into documented impact.",
     image:
       "https://static.wixstatic.com/media/3bf735_b7cdbef3c4b54395ae299e570da1613f~mv2.png/v1/fill/w_543,h_551,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Abstract%20Geometric%20Sculpture.png",
     imageAlt: "Abstract geometric sculpture",
-  },
-  {
-    number: "07",
-    id: "press-components",
-    title: "Press Components",
-    description:
-      "Secure precision and heavy-duty reliability for manufacturing with custom-engineered press components.",
-    image:
-      "https://static.wixstatic.com/media/3bf735_51e5ed1de97a47e88ae82e06098e96a3~mv2.png/v1/fill/w_543,h_543,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Abstract%20Geometric%20Sculpture.png",
-    imageAlt: "Abstract geometric sculpture",
-  },
-  {
-    number: "08",
-    id: "sustainable-management",
-    title: "Sustainable Management",
-    description:
-      "Drive long-term growth and environmental responsibility with strategic frameworks built for the modern enterprise.",
-    image:
-      "https://static.wixstatic.com/media/3bf735_9c1af6eed6b04b9f9740e69eb72e530b~mv2.png/v1/fill/w_543,h_548,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Gradient%20Bar%20Graph.png",
-    imageAlt: "Abstract gradient graph",
   },
 ];
 

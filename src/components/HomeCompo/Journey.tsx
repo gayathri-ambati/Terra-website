@@ -330,14 +330,14 @@ export function Journey() {
             <Reveal>
               <p className="mb-4 flex items-center justify-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#168F96] sm:text-xs">
                 <span className="h-px w-9 bg-[#168F96]" />
-                Terra Ecopreneurs · Milestones
+                OUR METHODOLOGY
                 <span className="h-px w-9 bg-[#168F96]" />
               </p>
               <h2 className="font-display text-3xl leading-tight text-[#17363A] sm:text-5xl">
-                The journey so far
+                From Baseline Audit to Verified Net-Zero Impact
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#536266] sm:text-base">
-                Explore the milestones that have shaped Terra's story.
+                A four-step engagement built around measurement, engineering and verification.
               </p>
             </Reveal>
           </div>
