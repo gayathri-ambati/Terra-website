@@ -377,7 +377,8 @@
 
 
 
-import { AgricultureStrip } from "@/components/HomeCompo/AgricultureStrip";
+
+import AgricultureStrip from "@/components/HomeCompo/AgricultureStrip";
 import { BrandIntro } from "@/components/HomeCompo/BrandIntro";
 import { ClosingCta } from "@/components/HomeCompo/ClosingCta";
 import { Expertise } from "@/components/HomeCompo/Expertise";
@@ -392,22 +393,28 @@ import TerraOrbitalHero from "@/components/HomeCompo/TerraOrbitalHero";
 import { TerraOrbitalSolutionsHero } from "@/components/HomeCompo/TerraOrbitalSolutionsHero";
 
 import { Testimonials } from "@/components/HomeCompo/Testimonials";
+import { TrustBar } from "@/components/HomeCompo/TrustBar";
+
+import { VisionSection } from "@/components/HomeCompo/VisionSection";
 
 export function HomePage() {
   return (
     <main>
       {/* <TerraCinematicHero /> */}
-      {/* <Hero /> */}
-      <TerraOrbitalHero />
+      <Hero />
+      <TrustBar />
+      {/* <ValueProposition /> */}
+      {/* <TerraOrbitalHero /> */}
       {/* <TerraOrbitalSolutionsHero /> */}
       <BrandIntro />
       {/* <TerraCinematicHero /> */}
       <ImpactStats />
-      <Story />
+      {/* <Story /> */}
       <Expertise />
       <SolutionIndex />
+      <VisionSection />
       <AgricultureStrip />
-      <Journey />
+      {/* <Journey /> */}
       {/* <SuccessStories /> */}
       <Testimonials />
       <ClosingCta />

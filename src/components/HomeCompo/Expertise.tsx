@@ -1,7 +1,3 @@
-
-
-
-
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Leaf } from "lucide-react";
@@ -15,54 +11,66 @@ const services = [
     number: "01",
     id: "renewable-energy",
     title: "Renewable Energy Projects",
-    description: "Captive and group captive renewables engineered for cost-effective, reliable clean power.",
+    description:
+      "Lock in predictable green tariffs and cut Scope 2 emissions with structured Captive and Group Captive solar and hybrid power solutions.",
+    cta: "Explore Renewables",
     image:
-      "https://static.wixstatic.com/media/3bf735_eb19d0863fd8473dbf26a9df4a0496d3~mv2.png/v1/fill/w_543,h_543,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Energy%20efficiency%20dashboard%20display.png",
+      "https://i.pinimg.com/736x/95/4b/75/954b750e0b90747882c1a5c186dbcb69.jpg",
     imageAlt: "Energy efficiency dashboard display",
   },
   {
     number: "02",
     id: "waste-heat-recovery",
     title: "Waste Heat Recovery (WHR)",
-    description: "Recover process heat and reduce thermal energy losses with integrated recovery systems.",
+    description:
+      "Capture untapped thermal energy from boilers, air compressors, DG sets, and furnaces to slash fuel consumption with rapid ROI.",
+    cta: "Explore Waste Heat Recovery",
     image:
-      "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85",
+      "https://i.pinimg.com/236x/48/88/ed/4888ed798443fdab5e30dcc620086c38.jpg",
     imageAlt: "Solar panels under a clear sky",
   },
   {
     number: "03",
     id: "integrated-heating-cooling",
     title: "Integrated Heating & Cooling",
-    description: "Whole-facility thermal design for efficient, resilient heating and cooling operations.",
+    description:
+      "Electrify process heating and cooling with high-COP industrial heat pumps that simultaneously generate hot and chilled water.",
+    cta: "Explore Heat Pumps",
     image:
-      "https://static.wixstatic.com/media/3bf735_40bed995103643eea3cb38325b444283~mv2.png/v1/fill/w_543,h_543,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Digital%20energy%20monitoring%20display.png",
+      "https://i.pinimg.com/736x/1c/dd/0e/1cdd0ea42e4368ee666c3d59f3e0013d.jpg",
     imageAlt: "Digital energy monitoring display",
   },
   {
     number: "04",
     id: "hvac-utility-optimization",
     title: "Advanced HVAC & Utility Optimization",
-    description: "Smart HVAC retrofits and utility optimization that reduce intensity without disrupting uptime.",
+    description:
+      "Cut HVAC power by up to 45% using 2-stage evaporative cooling, Novenco Zerax® fans, Chiller Management Systems (CMS), Energy Valves, and VAVs.",
+    cta: "Explore HVAC Optimization",
     image:
-      "https://static.wixstatic.com/media/3bf735_d04cfe8d7c504e5da2ba5a8ef2058fbb~mv2.png/v1/fill/w_543,h_543,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Gradient%20Bar%20Graph.png",
+      "https://i.pinimg.com/736x/eb/94/26/eb942689270142a76f0909a880dad7df.jpg",
     imageAlt: "Abstract gradient bar graph",
   },
   {
     number: "05",
     id: "smart-digital-solutions",
     title: "Smart Digital Solutions (IBMS & AI)",
-    description: "AI and IBMS platforms for continuous visibility, controls and verified operational savings.",
+    description:
+      "Gain real-time utility visibility, predictive maintenance, and autonomous energy savings through AI-integrated Building Management Systems.",
+    cta: "Explore Digital & AI",
     image:
-      "https://static.wixstatic.com/media/3bf735_fe73ada7ef754d74b53daccaffb49d9e~mv2.png/v1/fill/w_543,h_543,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Abstract%20Geometric%20Display.png",
+      "https://i.pinimg.com/736x/4f/fd/3c/4ffd3cb2376522b88092a85349673375.jpg",
     imageAlt: "Abstract geometric display",
   },
   {
     number: "06",
     id: "sustainability-esg",
     title: "Sustainability & ESG Consulting",
-    description: "ISO 50001, carbon accounting and ESG frameworks that turn targets into documented impact.",
+    description:
+      "Build audit-ready compliance with ISO 50001 EnMS, Scope 1–3 Carbon Footprinting, Environmental Impact Studies, and Social Impact Assessments.",
+    cta: "Explore ESG Consulting",
     image:
-      "https://static.wixstatic.com/media/3bf735_b7cdbef3c4b54395ae299e570da1613f~mv2.png/v1/fill/w_543,h_551,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Abstract%20Geometric%20Sculpture.png",
+      "https://i.pinimg.com/1200x/ab/97/82/ab9782df5dcb83a27d5c5de149e947b8.jpg",
     imageAlt: "Abstract geometric sculpture",
   },
 ];
@@ -178,35 +186,33 @@ export function Expertise() {
         <div className="mb-3 flex items-center justify-between sm:mb-2">
           <p className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-forest-700">
             <span className="h-px w-9 bg-forest-700" />
-            What we do
+            OUR SOLUTIONS
           </p>
           <span className="font-mono text-[10px] tracking-[0.18em] text-forest-800/55">
-            08 EXPERTISE AREAS
+            06 EXPERTISE AREAS
           </span>
         </div>
 
         <div className="grid gap-5 border-b border-forest-800/15 pb-4 sm:gap-6 sm:pb-4 lg:grid-cols-12 lg:items-start lg:gap-5">
           <div className="expertise-heading lg:col-span-7">
-            <h2 className="font-display text-[clamp(2.8rem,5.3vw,5rem)] leading-[0.92] tracking-[-0.075em] text-forest-900">
-              Solutions for
+            <h2 className="font-display text-[clamp(2.4rem,4.5vw,4.5rem)] leading-[0.92] tracking-[-0.075em] text-forest-900">
+              End-to-End Clean Energy
               <br />
-              a better <span className="italic text-forest-700">tomorrow.</span>
+              & Efficiency <span className="italic text-forest-700">Capabilities.</span>
             </h2>
           </div>
 
           <div className="expertise-intro relative z-10 lg:right-14 lg:col-span-5 lg:pb-1 lg:pl-7 lg:pr-12">
             <p className="max-w-md border-l border-forest-700/45 pl-5 text-sm leading-6 text-charcoal/80 sm:text-[13px] sm:leading-6">
-              Terra Ecopreneurs helps businesses grow sustainably. We optimize
-              operations to reduce waste and build lasting profitability
-              through practical, eco-conscious strategies.
+              Integrated engineering and advisory tailored to your facility’s load profile and sustainability targets.
             </p>
 
             <Link
-              to="/agriculture"
+              to="/solutions"
               className="group mt-3 inline-flex max-w-full items-center gap-1 rounded-full bg-forest-900 py-1 pl-3 pr-1 text-xs font-semibold text-white shadow-lg shadow-forest-900/15 transition-colors duration-300 hover:bg-forest-700 sm:mt-3"
             >
               <span className="truncate">
-                Creating global change through green innovation
+                Explore all 6 verticals
               </span>
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-lime-200 text-forest-900 transition-transform duration-300 group-hover:translate-x-0.5">
                 <ArrowRight size={15} />
@@ -223,7 +229,7 @@ export function Expertise() {
             to="/solutions"
             className="group hidden shrink-0 items-center gap-2 text-sm font-semibold text-forest-800 transition-colors hover:text-forest-600 sm:inline-flex"
           >
-            Explore all solutions
+            View all capabilities
             <ArrowRight
               size={16}
               className="transition-transform duration-300 group-hover:translate-x-1"
@@ -231,8 +237,8 @@ export function Expertise() {
           </Link>
         </div>
 
-        {/* SERVICE GRID */}
-        <div className="grid gap-3 lg:grid-cols-2 lg:gap-x-4">
+        {/* SERVICE GRID - Spacing increased here */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-x-8 lg:gap-y-5">
           {services.map((service, index) => (
             <Link
               key={service.id}
@@ -255,6 +261,9 @@ export function Expertise() {
                     {service.number}
                   </span>
                   <span className="h-px w-5 bg-forest-700/40 transition-all duration-300 group-hover:w-8 group-hover:bg-forest-700" />
+                  <span className="text-[10px] font-semibold text-forest-800/0 transition-colors duration-300 group-hover:text-forest-800/70">
+                    {service.cta} →
+                  </span>
                 </div>
 
                 <h3 className="font-heading text-sm font-semibold leading-snug text-forest-900 transition-colors duration-300 group-hover:text-forest-700 sm:text-base">
