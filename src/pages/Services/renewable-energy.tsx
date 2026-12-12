@@ -47,7 +47,7 @@ export default function RenewableEnergyPage() {
           className="absolute inset-0 bg-cover bg-center opacity-40"
           style={{
             backgroundImage:
-              "url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1920&q=80')",
+              "url('https://i.pinimg.com/736x/e7/70/60/e77060d93be8a565201a04155fa86aff.jpg')",
           }}
           aria-hidden="true"
         />
