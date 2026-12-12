@@ -5724,14 +5724,14 @@ const BACKGROUND_IMAGE =
 
 const SLIDES: Slide[] = [
   {
-    title: "Energy Efficiency & Audit",
-    headline: ["Smarter Energy.", "Greater Efficiency."],
+    title: "BENGALURU’S END-TO-END INDUSTRIAL DECARBONIZATION PARTNER",
+    headline: ["Powering India’s Net-Zero", "Transition with Precision."],
     description:
-      "Cut energy waste, lower operational costs and boost performance through data-driven energy audits, intelligent monitoring and efficiency upgrades.",
+      "From captive and group captive renewables to waste heat recovery, smart HVAC retrofits, AI-driven IBMS and ISO 50001 consulting—we help Indian enterprises slash energy intensity and carbon emissions without compromising uptime.",
     video: "https://www.pexels.com/download/video/28652435/",
     image:
       "https://static.wixstatic.com/media/3bf735_eb19d0863fd8473dbf26a9df4a0496d3~mv2.png/v1/fill/w_362,h_362,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Energy%20efficiency%20dashboard%20display.png",
-    link: "/solutions",
+    link: "/contact",
   },
   {
     title: "Clean Energy",
@@ -5806,9 +5806,9 @@ const SLIDES: Slide[] = [
 ];
 
 const FEATURES = [
-  { icon: Leaf, lines: ["Green", "Planet"] },
-  { icon: Zap, lines: ["Clean", "Energy"] },
-  { icon: Globe, lines: ["Sustainable", "Future"] },
+  { icon: Leaf, lines: ["6 Integrated", "Verticals"] },
+  { icon: Zap, lines: ["Supply-to-", "Demand"] },
+  { icon: Globe, lines: ["Mission-Critical", "Uptime"] },
 ];
 
 const HEADLINE_SIZE =
@@ -6332,16 +6332,15 @@ export function Hero() {
                           backgroundImage: `linear-gradient(90deg, ${GREEN} 0%, ${GREEN_SOFT} 100%)`,
                         }}
                       >
-                        Explore this solution
+                        Schedule a Plant Assessment
 
                         <span className="grid h-11 w-11 place-items-center rounded-full bg-[#06200d] text-white transition-transform duration-300 group-hover:translate-x-0.5 sm:h-12 sm:w-12">
                           <ArrowRight size={19} />
                         </span>
                       </Link>
 
-                      <button
-                        type="button"
-                        onClick={watchVideo}
+                      <Link
+                        to="/solutions"
                         tabIndex={isActive ? 0 : -1}
                         className="group inline-flex items-center gap-3 rounded-full border border-white/45 bg-white/5 py-1.5 pl-1.5 pr-6 font-heading text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-[#7ED957] hover:bg-white/10 sm:text-base"
                       >
@@ -6352,9 +6351,8 @@ export function Hero() {
                             className="ml-0.5"
                           />
                         </span>
-
-                        Watch video
-                      </button>
+                        Explore Our Solutions
+                      </Link>
                     </div>
                   </div>
                 );

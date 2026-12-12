@@ -607,3 +607,86 @@
     margin-left: 14px;
   }
 }
+
+
+
+/* Add these styles to the END of your existing VoiceAgentPanel.css */
+.terra-chat-composer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 7px 8px 7px 16px;
+  border: 1px solid #dce5e7;
+  border-radius: 16px;
+  background: #fff;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.terra-chat-composer:focus-within {
+  border-color: #168b8d;
+  box-shadow: 0 0 0 3px rgba(22, 139, 141, 0.09);
+}
+
+.terra-chat-composer input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #243b45;
+  font: inherit;
+  font-size: 14px;
+}
+
+.terra-chat-composer input::placeholder {
+  color: #929da5;
+}
+
+.terra-chat-composer input:disabled {
+  cursor: not-allowed;
+}
+
+.terra-chat-send {
+  display: inline-flex;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 13px;
+  background: #087f83;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.terra-chat-send:hover:not(:disabled) {
+  background: #066d71;
+  transform: translateY(-1px);
+}
+
+.terra-chat-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.terra-chat-hint {
+  margin: 7px 3px 0;
+  color: #8a969e;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.terra-chat-spinner {
+  animation: terra-chat-rotate 1s linear infinite;
+}
+
+@keyframes terra-chat-rotate {
+  to { transform: rotate(360deg); }
+}

@@ -26,53 +26,43 @@ type Capability = {
 const ITEMS: Capability[] = [
   {
     code: '01',
-    title: 'Energy Efficiency & Audit',
-    blurb:
-      'Walk-through to investment-grade audits; metering, benchmarking and retrofit roadmaps.',
+    title: 'Renewable Energy Projects',
+    blurb: 'Captive and group captive renewables engineered for reliable, cost-effective clean power.',
   },
   {
     code: '02',
-    title: 'Clean Energy',
-    blurb:
-      'Solar PV, hybrid systems and decentralised renewables for industry and agriculture.',
+    title: 'Waste Heat Recovery (WHR)',
+    blurb: 'Recover process heat and reduce thermal energy losses with integrated recovery systems.',
   },
   {
     code: '03',
-    title: 'IBMS',
-    blurb:
-      'Integrated building management systems that make every plant visible and controllable.',
+    title: 'Integrated Heating & Cooling',
+    blurb: 'Whole-facility thermal design for efficient, resilient heating and cooling operations.',
   },
   {
     code: '04',
-    title: 'Digital Solutions',
-    blurb:
-      'Energy dashboards, IoT metering and analytics that keep savings honest after handover.',
+    title: 'Advanced HVAC & Utility Optimization',
+    blurb: 'Smart HVAC retrofits and utility optimization that protect uptime while reducing intensity.',
   },
   {
     code: '05',
-    title: 'Industrial Automation',
-    blurb:
-      'PLC, SCADA and process control engineered for reliability on the factory floor.',
+    title: 'Smart Digital Solutions (IBMS & AI)',
+    blurb: 'AI and IBMS platforms for continuous visibility, intelligent control and verified savings.',
   },
   {
     code: '06',
-    title: 'Prefabricated Structures',
-    blurb:
-      'Fast, low-waste steel buildings for industry and rural infrastructure.',
-  },
-  {
-    code: '07',
-    title: 'Press Components',
-    blurb:
-      'Precision sheet-metal press parts manufactured to client specification.',
-  },
-  {
-    code: '08',
-    title: 'Sustainable Management',
-    blurb:
-      'ESG advisory, carbon accounting and sustainability reporting for growing companies.',
+    title: 'Sustainability & ESG Consulting',
+    blurb: 'ISO 50001, carbon accounting and ESG frameworks that turn targets into verified impact.',
   },
 ];
+
+const LEFT_CAPABILITY_INDICES = ITEMS.map((_, index) => index).slice(
+  0,
+  Math.ceil(ITEMS.length / 2),
+);
+const RIGHT_CAPABILITY_INDICES = ITEMS.map((_, index) => index)
+  .slice(Math.ceil(ITEMS.length / 2))
+  .reverse();
 
 const COLORS = [
   '#075B43',
@@ -358,7 +348,7 @@ export function SolutionIndex() {
                   </p>
 
                   <h2 className="font-display text-[clamp(2rem,4vw,3rem)] leading-[1.08] tracking-[-0.035em] text-white">
-                    Eight disciplines.{' '}
+                    Six disciplines.{' '}
                     <span className="font-semibold text-lime-300">
                       One purpose.
                     </span>
@@ -389,7 +379,7 @@ export function SolutionIndex() {
         <div className="grid items-center gap-y-8 lg:grid-cols-[minmax(0,1fr)_360px_minmax(0,1fr)] lg:gap-x-5 xl:grid-cols-[minmax(0,1fr)_400px_minmax(0,1fr)]">
           {/* Capabilities 01–04 */}
           <div className="hidden flex-col gap-3 lg:flex">
-            {[0, 1, 2, 3].map((index) =>
+            {LEFT_CAPABILITY_INDICES.map((index) =>
               renderCapability(index, 'left', index)
             )}
           </div>
@@ -402,7 +392,7 @@ export function SolutionIndex() {
             <svg
               viewBox={`0 0 ${W} ${H}`}
               role="img"
-              aria-label="Eight capabilities surrounding the Terra Ecopreneurs approach"
+              aria-label="Six capabilities surrounding the Terra Ecopreneurs approach"
               className="h-full w-full overflow-visible"
             >
               <defs>
@@ -588,9 +578,9 @@ export function SolutionIndex() {
             </svg>
           </div>
 
-          {/* Capabilities 08–05 */}
+          {/* Remaining capabilities */}
           <div className="hidden flex-col gap-3 lg:flex">
-            {[7, 6, 5, 4].map((index, rank) =>
+            {RIGHT_CAPABILITY_INDICES.map((index, rank) =>
               renderCapability(index, 'right', rank)
             )}
           </div>

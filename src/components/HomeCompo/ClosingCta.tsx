@@ -30,10 +30,10 @@ const ctaImages = [
 ];
 
 export function ClosingCta({
-  title = ['Ready to build', 'what lasts?'],
+  title = ['Ready to lower your energy intensity', 'and accelerate net-zero?'],
   to = '/contact',
-  cta = 'Start a collaboration',
-  description = 'Bring us your challenge. Together, we can make progress practical, measurable, and lasting.',
+  cta = 'Schedule Your Consultation',
+  description = 'Connect with our Bengaluru engineering and sustainability specialists to identify high-impact savings across your facility.',
 }: ClosingCtaProps) {
   return (
     <section className="relative isolate overflow-hidden bg-[#F5F6ED] py-10 sm:py-12 lg:py-14">
@@ -91,7 +91,6 @@ export function ClosingCta({
                     <MaskedLines
                       key={`${line}-${index}`}
                       lines={[line]}
-                      as="span"
                       className="block text-left"
                       lineClassName={
                         index === title.length - 1

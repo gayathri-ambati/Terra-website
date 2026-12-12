@@ -6,17 +6,17 @@ export interface Stat {
 }
 
 export const company = {
-  name: 'Terra Ecopreneurs',
-  tagline: 'Engineering a sustainable future through innovation.',
-  heroHeadline: ['Progress that', 'respects the planet.', 'Innovation that', 'transforms tomorrow.'],
+  name: 'Terraecopreneurs LLP',
+  tagline: 'Engineering India’s Net-Zero Industrial Future.',
+  heroHeadline: ['Engineering India’s', 'Net-Zero', 'Industrial Future.'],
   heroSupport:
-    'Terra Ecopreneurs brings together engineering, technology and sustainable thinking to create meaningful solutions for industries, communities and the environment.',
+    'From captive and group captive renewables to waste heat recovery, smart HVAC retrofits, AI-driven IBMS and ISO 50001 consulting—we help Indian enterprises slash energy intensity and carbon emissions without compromising uptime.',
   intro:
-    'From our base in Coimbatore, Tamil Nadu, Terra Ecopreneurs began as a energy services company and has grown into a multi-vertical sustainability enterprise — pairing industrial engineering with rural transformation. We believe progress and ecology are not competing goals; engineering done well achieves both.',
+    'Bengaluru-based Terraecopreneurs LLP is an end-to-end industrial decarbonization partner. We optimize thermal, HVAC and process utilities, digitize operations with AI and IBMS, and transition remaining loads to cost-effective renewable energy—backed by ISO 50001 and ESG frameworks.',
   vision:
-    'To be the partner of choice for organisations and communities pursuing measurable, lasting sustainability — where every rupee of efficiency earned protects the environment it comes from.',
+    'To accelerate India’s net-zero transition through intelligent renewable energy and efficiency solutions that power sustainable, inclusive growth across industries and communities.',
   mission:
-    'We engineer energy, automation and agricultural solutions that deliver verified outcomes: lower emissions, stronger businesses and thriving rural livelihoods.',
+    'To help Indian enterprises lower energy intensity, reduce carbon emissions and accelerate net-zero progress through engineering-first, measurable solutions that protect operational uptime.',
   philosophy: [
     {
       title: 'Engineering first',
@@ -250,12 +250,10 @@ export const projects: Project[] = [
 ];
 
 export const milestones = [
-  { year: '2014', title: 'Terra founded', body: 'Established in Coimbatore as an energy services company serving textile and engineering industries.' },
-  { year: '2017', title: 'Into automation', body: 'Added industrial automation and building management capabilities after early retrofit success.' },
-  { year: '2019', title: 'TRANSFORM begins', body: 'Launched the TRANSFORM agriculture programme with the first farmer field schools.' },
-  { year: '2021', title: 'Prefab & manufacturing', body: 'Vertical integration into prefabricated structures and precision press components.' },
-  { year: '2023', title: 'Digital platform', body: 'Deployed our own energy-intelligence platform for persistent savings monitoring.' },
-  { year: '2025', title: 'Scale of impact', body: 'Crossed 120 projects and 7,500 farmers supported across Tamil Nadu and beyond.' },
+  { year: '01', title: 'Diagnostic & Energy Audit', body: 'Comprehensive thermal, electrical and utility baseline mapping to uncover high-ROI savings opportunities.' },
+  { year: '02', title: 'Custom Engineering & Structuring', body: 'Tailored technical design, financial payback modeling and Group Captive or ESCO structuring.' },
+  { year: '03', title: 'Zero-Downtime Execution', body: 'Precision installation and commissioning scheduled seamlessly around plant or hospital operations.' },
+  { year: '04', title: 'AI Monitoring & ESG Reporting', body: 'Continuous IBMS/AI tracking paired with ISO 50001 and carbon accounting documentation.' },
 ];
 
 export const testimonials = [
