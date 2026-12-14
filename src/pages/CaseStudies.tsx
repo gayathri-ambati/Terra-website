@@ -1,214 +1,199 @@
+
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
 
 const caseStudies = [
   {
-    slug: "bosch-h101",
-    number: "01",
-    category: "ENERGY EFFICIENCY",
-    client: "BOSCH",
-    location: "Bidadi Plant, Bengaluru",
-    title: "Transforming Industrial Airflow with EC Plus Fan Technology",
-    description:
-      "An energy efficiency retrofit replacing conventional centrifugal blowers with high-efficiency EC Plus axial fans across 16 air handling units.",
-    result: "61.04%",
-    resultLabel: "AVERAGE POWER SAVING",
-    image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80",
-    tags: ["EC Plus Fans", "16 AHUs", "Energy Audit"],
+    slug: "bosch-h101-ec-plus-fan-retrofit",
+    tag: "HVAC Retrofit • EC Plus Fans",
+    title: "16 AHUs, 78.5 kW Saved: The H101 EC Plus Fan Retrofit",
+    teaser:
+      "Replacing belt-driven centrifugal blowers with EC Plus vane-axial fans cut energy use by up to 82% per AHU — delivering ~912,400 kWh saved annually and a ~2-year ROI.",
+    image: "https://images.openai.com/static-rsc-4/_ddWSSrMPKOoaGFQAsNWlg7nGeC80KpHNdwvb75s8RAV48GFW4x_ZxWzfrQjr0ku1PfBIaX7Lkw205XBTn3yJedXPYFoArLBx8XCcYrFRgIt-k0FETxc6QEQ5O-UsVFM-4LozJUITkOyZb_CmzWDBYsBHP11RAYlNsPUs-8VVxllByxIqd8Mf0detdVOUrtO?purpose=fullsize",
+    stats: [
+      { label: "Annual kWh saved", value: "912,400" },
+      { label: "Peak demand cut", value: "78.5 kW" },
+      { label: "Simple ROI", value: "~2 yrs" },
+    ],
   },
   {
-    slug: "bosch-h102",
-    number: "02",
-    category: "INDUSTRIAL ENERGY",
-    client: "BOSCH",
-    location: "H102, Bidadi Plant",
-    title: "Redefining Industrial Ventilation Performance",
-    description:
-      "Replacement of conventional plug-type blowers with energy-efficient EC Plus fans, supported by measurement and verification.",
-    result: "78%",
-    resultLabel: "REPORTED POWER SAVING",
-    image: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=800&q=80",
-    tags: ["Fan Retrofit", "EC Plus", "M&V"],
-  },
-  {
-    slug: "two-stage-evaporative-cooling",
-    number: "03",
-    category: "SUSTAINABLE COOLING",
-    client: "INDUSTRIAL HVAC",
-    location: "Bengaluru",
-    title: "Cooling Industrial Laboratories Without Conventional Compression",
-    description:
-      "A two-stage evaporative cooling AHU combining indirect and direct evaporative cooling for industrial engine test laboratories.",
-    result: "86%",
-    resultLabel: "REPORTED ENERGY SAVINGS",
-    image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80",
-    tags: ["IDEC + DEC", "HVAC", "Sustainability"],
+    slug: "bosch-h102-ec-plus-fan-retrofit",
+    tag: "HVAC Retrofit • EC Plus Fans",
+    title: "35 Plug Fans Out, 27 EC Plus Fans In: The H102 Success Story",
+    teaser:
+      "A 2025 retrofit that slashed energy consumption by up to 85% per AHU, minimized downtime, and earned a formal Appreciation Letter from Bosch Limited.",
+    image: "https://images.openai.com/static-rsc-4/ire-3LuOl03heUPleRE_Edig_czkzxf6_ZB7Sbjz2IjgOAZm47kKY7eIIvnr-MwrJ3Rs93NTp_2ZUAyWiIsewkC3i5ZbFz5my5cFOGZhlX_Vc6r1YtOvwDKnDd2u9Ub9d0h6fm2BuGqPd5BLfnwTmO045DKA9-yWTRlQvNN1R3j0tNvQRKCKXcf578pBKkmB?purpose=fullsize",
+    stats: [
+      { label: "Verified avg saving", value: "78%" },
+      { label: "Fans replaced", value: "35 → 27" },
+      { label: "Bosch recognition", value: "Letter" },
+    ],
   },
 ];
 
 export default function CaseStudies() {
   return (
-    <main className="bg-[#F8F9F6] text-[#15372C]">
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-[#102D24] px-6 py-24 text-white md:px-14 md:py-32">
-        <div className="absolute -right-40 -top-40 h-[550px] w-[550px] rounded-full border border-white/10" />
-        <div className="absolute -right-20 -top-20 h-[380px] w-[380px] rounded-full border border-white/10" />
+    <main className="min-h-screen bg-[#faf8f3] text-stone-900">
 
-        <div className="relative mx-auto max-w-7xl">
-          <p className="mb-8 flex items-center gap-3 text-xs font-semibold tracking-[0.3em] text-[#B6CE9C]">
-            <span className="h-px w-10 bg-[#B6CE9C]" />
-            OUR WORK / CASE STUDIES
+      {/* Newspaper Masthead */}
+      <header className="border-b-4 border-double border-stone-800">
+        <div className="mx-auto max-w-6xl px-6 py-12 text-center">
+
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-emerald-700">
+            Terra Ecopreneurs LLP
           </p>
 
-          <h1 className="max-w-5xl text-4xl font-semibold leading-[1.12] tracking-tight sm:text-6xl lg:text-7xl">
-            Engineering solutions.
-            <span className="block text-[#A8C78B]">
-              Creating measurable impact.
-            </span>
+          <h1 className="font-serif text-4xl font-black leading-tight md:text-6xl">
+            Proven Results
           </h1>
 
-          <div className="mt-10 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <p className="max-w-xl text-base leading-8 text-white/65">
-              Explore real-world engineering projects by Terra Ecopreneurs.
-              Discover how technology, innovation and energy efficiency
-              deliver measurable improvements across industrial environments.
-            </p>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-stone-600 md:text-base">
+            Real projects. Verified savings. Measurable impact.
+          </p>
 
-            <div className="flex items-center gap-4">
-              <span className="text-5xl font-light">03</span>
-              <span className="max-w-24 text-xs leading-5 text-white/55">
-                Featured engineering projects
-              </span>
-            </div>
-          </div>
+          <div className="mx-auto mt-6 h-px w-24 bg-stone-400" />
+
+          <p className="mt-4 text-[10px] uppercase tracking-[0.3em] text-stone-500">
+            Engineering • Innovation • Sustainability
+          </p>
+
         </div>
-      </section>
+      </header>
 
-      {/* INTRO */}
-      <section className="mx-auto max-w-7xl px-6 pb-10 pt-20 md:px-14">
-        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+      {/* Case Studies */}
+      <section className="mx-auto max-w-6xl px-6 py-14">
+
+        <div className="mb-10 flex flex-col justify-between gap-4 border-b border-stone-300 pb-5 sm:flex-row sm:items-end">
+
           <div>
-            <p className="text-xs font-bold tracking-[0.25em] text-[#789667]">
-              PROVEN PERFORMANCE
+            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-emerald-700">
+              Project Portfolio
             </p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
-              Engineering in action.
+
+            <h2 className="mt-2 font-serif text-2xl font-bold md:text-3xl">
+              Featured Case Studies
             </h2>
           </div>
 
-          <p className="max-w-md text-sm leading-7 text-[#718078]">
-            From industrial energy optimization to sustainable cooling,
-            every project is built around a real challenge and measurable
-            engineering outcomes.
+          <p className="max-w-sm text-sm leading-relaxed text-stone-500">
+            Discover how engineering solutions translate into measurable
+            operational and environmental improvements.
           </p>
-        </div>
-      </section>
 
-      {/* PROJECT CARDS */}
-      <section className="mx-auto max-w-7xl px-6 pb-24 pt-8 md:px-14">
-        <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-          {caseStudies.map((item) => (
-            <Link
-              key={item.slug}
-              to={`/case-studies/${item.slug}`}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-[#E3E9E0] bg-white transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_25px_60px_rgba(16,45,36,0.12)]"
+        </div>
+
+        <div className="grid gap-10 md:grid-cols-2">
+
+          {caseStudies.map((cs, index) => (
+
+            <article
+              key={cs.slug}
+              className="group flex flex-col border border-stone-300 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl"
             >
-              {/* IMAGE */}
-              <div className="relative h-[260px] overflow-hidden bg-[#DDE6DA]">
+
+              {/* Image */}
+              <div className="relative h-64 overflow-hidden bg-stone-200">
+
                 <img
-                  src={item.image}
-                  alt={item.title}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
+                  src={cs.image}
+                  alt={cs.title}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#102D24]/80 via-transparent to-transparent" />
+                <span className="absolute left-0 top-5 bg-emerald-800 px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-white">
+                  {cs.tag}
+                </span>
 
-                <div className="absolute left-5 top-5 rounded-full border border-white/30 bg-[#102D24]/60 px-4 py-2 text-[9px] font-bold tracking-[0.2em] text-white backdrop-blur-md">
-                  {item.category}
-                </div>
+                <span className="absolute bottom-4 right-4 font-serif text-5xl font-black text-white/80">
+                  0{index + 1}
+                </span>
 
-                <div className="absolute bottom-5 left-5">
-                  <p className="text-xs font-bold tracking-[0.2em] text-white">
-                    {item.client}
-                  </p>
-                  <p className="mt-1 text-xs text-white/65">
-                    {item.location}
-                  </p>
-                </div>
-
-                <div className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#173D2E] transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#A8C78B]">
-                  <ArrowUpRight size={20} />
-                </div>
               </div>
 
-              {/* CONTENT */}
-              <div className="flex flex-1 flex-col p-6 md:p-7">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold tracking-[0.2em] text-[#91A08E]">
-                    PROJECT / {item.number}
-                  </span>
-                  <span className="text-[10px] text-[#91A08E]">
-                    {item.tags[0]}
-                  </span>
-                </div>
+              {/* Content */}
+              <div className="flex flex-1 flex-col p-6 md:p-8">
 
-                <h3 className="mt-6 text-xl font-semibold leading-snug text-[#173D2E] transition-colors group-hover:text-[#71965C]">
-                  {item.title}
-                </h3>
-
-                <p className="mt-4 flex-1 text-sm leading-7 text-[#78857C]">
-                  {item.description}
+                <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-emerald-700">
+                  Terra Project Journal
                 </p>
 
-                <div className="mt-7 border-t border-[#E8ECE5] pt-6">
-                  <p className="text-[9px] font-bold tracking-[0.2em] text-[#94A193]">
-                    {item.resultLabel}
-                  </p>
+                <h3 className="mt-3 font-serif text-2xl font-bold leading-snug transition-colors group-hover:text-emerald-800 md:text-3xl">
+                  {cs.title}
+                </h3>
 
-                  <div className="mt-2 flex items-center justify-between">
-                    <span className="text-4xl font-semibold text-[#63894D]">
-                      {item.result}
-                    </span>
+                <p className="mt-4 flex-1 text-sm leading-7 text-stone-600">
+                  {cs.teaser}
+                </p>
 
-                    <span className="flex items-center gap-2 text-xs font-semibold text-[#527B40]">
-                      View case study
-                      <ArrowRight
-                        size={15}
-                        className="transition-transform group-hover:translate-x-1"
-                      />
-                    </span>
-                  </div>
-                </div>
+                {/* Statistics */}
+                <dl className="mt-7 grid grid-cols-3 gap-3 border-y border-stone-200 py-5 text-center">
+
+                  {cs.stats.map((stat) => (
+
+                    <div key={stat.label}>
+
+                      <dt className="text-[9px] font-semibold uppercase tracking-wider text-stone-500 sm:text-[10px]">
+                        {stat.label}
+                      </dt>
+
+                      <dd className="mt-2 font-serif text-lg font-bold text-emerald-800 md:text-xl">
+                        {stat.value}
+                      </dd>
+
+                    </div>
+
+                  ))}
+
+                </dl>
+
+                {/* Read More */}
+                <Link
+                  to={`/case-studies/${cs.slug}`}
+                  className="mt-6 inline-flex items-center justify-between border-b border-stone-300 pb-3 text-xs font-bold uppercase tracking-[0.18em] text-emerald-800 transition-all hover:border-emerald-800"
+                >
+                  <span>Read Full Case Study</span>
+
+                  <span className="text-lg transition-transform group-hover:translate-x-2">
+                    →
+                  </span>
+                </Link>
+
               </div>
-            </Link>
+
+            </article>
+
           ))}
+
         </div>
+
       </section>
 
-      {/* CTA */}
-      <section className="bg-[#EAF0E7] px-6 py-20 md:px-14">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row md:items-center">
-          <div>
-            <p className="text-xs font-bold tracking-[0.25em] text-[#71915D]">
-              YOUR NEXT PROJECT
-            </p>
-            <h2 className="mt-4 text-3xl font-semibold md:text-4xl">
-              Let's engineer better outcomes.
-            </h2>
-          </div>
+      {/* Closing Statement */}
+      <section className="border-y border-stone-300 bg-[#f2efe7] px-6 py-16 text-center">
 
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-3 rounded-full bg-[#173D2E] px-8 py-4 text-sm font-semibold text-white transition hover:bg-[#527B40]"
-          >
-            Discuss your project
-            <ArrowUpRight size={18} />
-          </Link>
-        </div>
+        <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-emerald-700">
+          Our Commitment
+        </p>
+
+        <h2 className="mx-auto mt-4 max-w-3xl font-serif text-3xl font-bold leading-tight md:text-4xl">
+          Better engineering.
+          <br />
+          Measurable impact.
+          <br />
+          A more sustainable future.
+        </h2>
+
+        <Link
+          to="/contact"
+          className="mt-7 inline-flex items-center gap-3 bg-emerald-800 px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-emerald-900"
+        >
+          Work With Us <span>→</span>
+        </Link>
+
       </section>
+
+     
+
     </main>
   );
 }

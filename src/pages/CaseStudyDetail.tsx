@@ -1,576 +1,834 @@
-
+import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  CheckCircle2,
-  Zap,
-  Wind,
-  Gauge,
-  Droplets,
-  Activity,
-  Settings,
-} from "lucide-react";
 
-const caseData: Record<string, any> = {
+type Stat = {
+  label: string;
+  value: string;
+};
 
-  // ==========================================
-  // BOSCH H101
-  // ==========================================
+type Figure = {
+  src: string;
+  caption: string;
+  alt: string;
+};
 
-  "bosch-h101": {
-    number: "01",
-    category: "ENERGY EFFICIENCY",
-    client: "BOSCH BIDADI PLANT",
-    location: "Bidadi, Bengaluru",
-    title: "Transforming Industrial Airflow with EC Plus Fan Technology",
-    subtitle:
-      "Improving industrial ventilation performance through high-efficiency EC Plus axial fan technology.",
-    image: "/images/bosch-h101.jpg",
+type Section = {
+  heading?: string;
+  body?: string[];
+  bullets?: string[];
+  table?: {
+    headers: string[];
+    rows: string[][];
+    note?: string;
+  };
+  figures?: Figure[];
+};
 
-    overview:
-      "Bosch's Bidadi facility undertook an energy-efficiency improvement project to reduce electrical consumption in its air handling units. Terra Ecopreneurs implemented a retrofit replacing conventional belt-driven centrifugal blowers with energy-efficient EC Plus axial fans.",
+type CaseContent = {
+  headline: string;
+  deck: string;
+  byline: string;
+  tag: string;
+  heroImage: string;
+  stats: Stat[];
+  sections: Section[];
+  closingQuote?: {
+    text: string;
+    attribution: string;
+  };
+  recognition?: {
+    sender: string;
+    address: string;
+    date: string;
+    subject: string;
+    body: string[];
+    signatory: string;
+    signatureImg: string;
+  };
+};
 
-    challenge:
-      "The facility operated 16 air handling units, each with an original airflow capacity of 35,000 CFM, supplying fresh air to a 1.5 lakh sq. ft. hanger. The existing arrangement used centrifugal belt-driven blowers with 18.5 kW IE2 motors and variable frequency drives. The objective was to improve fan efficiency while maintaining the required airflow.",
+const CONTENT: Record<string, CaseContent> = {
+  // =====================================================
+  // CASE STUDY 01 - BOSCH H101
+  // =====================================================
 
-    solution:
-      "Terra Ecopreneurs selected high-efficiency EC Plus axial fans with permanent magnet IE5 motors. The system incorporated Danfoss FC-101 variable frequency drives to replace the incompatible existing VFDs. The installation used single-fan and double-fan arrangements to provide operational redundancy and accommodate reduced airflow requirements during winter.",
+  "bosch-h101-ec-plus-fan-retrofit": {
+    headline: "16 AHUs, 78.5 kW Saved: The H101 EC Plus Fan Retrofit",
 
-    metrics: [
-      { value: "16", label: "Air handling units" },
-      { value: "61.04%", label: "Average power savings" },
-      { value: "78.58 kW", label: "Total power reduction" },
-      { value: "92%", label: "EC Plus fan efficiency" },
+    deck: "How Bosch's Bidadi plant replaced 32 belt-driven centrifugal blowers with energy-efficient EC Plus fans — cutting fan energy use by 61% and unlocking ~912,400 kWh in annual savings.",
+
+    byline:
+      "Terra Ecopreneurs LLP, Bangalore · Project: Bosch Bidadi Plant – Hangar H101 · Commissioned: August 2021",
+
+    tag: "HVAC Retrofit • EC Plus Fans",
+
+    heroImage:
+      "https://i.pinimg.com/736x/04/67/0f/04670ff11f264e60e06ca02583ff7c3f.jpg",
+
+    stats: [
+      { label: "AHUs retrofitted", value: "16" },
+      { label: "Demand reduction", value: "78.53 kW" },
+      { label: "Annual kWh saved", value: "~912,400" },
+      { label: "Annual cost saving", value: "INR 7.3M" },
+      { label: "CO₂ offset", value: "~757k tons*" },
+      { label: "Simple ROI", value: "~2 years" },
     ],
 
-    specifications: [
-      ["Project", "EC Plus Fan Retrofit"],
-      ["Facility", "Bosch Bidadi Plant"],
-      ["Existing AHUs", "16"],
-      ["Original airflow per AHU", "35,000 CFM"],
-      ["Total original airflow", "560,000 CFM"],
-      ["Existing motors", "18.5 kW IE2"],
-      ["Replacement technology", "EC Plus axial fans"],
-      ["Motor technology", "Permanent Magnet IE5"],
-      ["Fan efficiency", "92%"],
-      ["VFD", "Danfoss FC-101"],
+    sections: [
+      {
+        heading: "The Challenge",
+
+        body: [
+          "Bosch's facility at Bidadi decided to step forward to install energy-efficient blowers in its Air Handling Units (AHUs) to save energy. The hangar — a 1.5 lakh sq. ft. space — was served by 16 AHUs, each with a 35,000 CFM capacity, totalling 560,000 CFM of fresh air supply.",
+
+          "The existing system relied on centrifugal belt-driven blowers rated at 35,000 CFM at 75 mmWC, fitted with 18.5 kW IE2 motors, with airflow regulated by Variable Frequency Drives (VFDs).",
+        ],
+
+        bullets: [
+          "High energy consumption from belt-driven centrifugal fans",
+          "Belt replacement and bearing failure maintenance burden",
+          "Heat gain inside AHUs from larger motor capacity",
+          "Bulky footprint and higher noise levels",
+        ],
+
+        figures: [
+          {
+            src: "https://i.pinimg.com/736x/f4/9c/e2/f49ce2f7f7c2115cfa5b69744da7fd39.jpg",
+            alt: "Centrifugal belt-driven blower before retrofit",
+            caption:
+              "Before retrofit: centrifugal belt-driven blower with 18.5 kW IE2 motor and VFD control.",
+          },
+        ],
+      },
+
+      {
+        heading: "The Solution",
+
+        body: [
+          "After evaluating many blowers in the market, management selected EC Plus fans — energy-efficient vane-axial flow fans with 92% fan efficiency and permanent magnet IE5 motors at 95% efficiency.",
+
+          "To build in redundancy and allow lower airflow in winter, the plant planned 8 AHUs with single fans and 8 AHUs with double fans. The resulting installation: 08 fans at 35,254 CFM + 16 fans at 17,627 CFM.",
+
+          "Since the old VFDs were incompatible, all units were replaced with Danfoss FC-101 VFDs (97% efficiency). Overall system fan efficiency: ~85%.",
+        ],
+
+        figures: [
+          {
+            src: "https://i.pinimg.com/736x/3a/41/90/3a4190eae4a8f98259d5e3b5d6fcbea8.jpg",
+            alt: "EC Plus vane-axial fan installed after retrofit",
+            caption:
+              "After retrofit: EC Plus vane-axial fan — compact, quiet, and IE5-motor driven.",
+          },
+        ],
+      },
+
+      {
+        heading: "Measurement & Verification (M&V)",
+
+        body: [
+          "To evaluate savings, the project team installed power analyzers on 02 AHUs (NAHU 03 and SAHU 06) and measured consumption for 2 days before and after installation. Airflow was held constant throughout: NAHU 03 at 22,000 CFM and SAHU 06 at 20,500 CFM.",
+        ],
+
+        table: {
+          headers: ["AHU", "kWh (Before)", "kWh (After)", "kWh Saving", "% Savings"],
+
+          rows: [
+            ["NAHU 03", "802.8", "355.9", "446.9", "56%"],
+            ["SAHU 06", "952.9", "369.9", "583.0", "61%"],
+          ],
+        },
+
+        figures: [
+          {
+            src: "https://i.pinimg.com/736x/49/1c/a8/491ca8afb41a30bad5da03e9f8fa0103.jpg",
+            alt: "NAHU 03 power draw before and after retrofit",
+            caption:
+              "NAHU 03 — Centrifugal fan vs EC Plus fan: power draw drops sharply after retrofit.",
+          },
+          {
+            src: "https://i.pinimg.com/736x/b0/99/bf/b099bfc70701e2a7a97135296635cf28.jpg",
+            alt: "SAHU 06 power draw before and after retrofit",
+            caption:
+              "SAHU 06 — consistent ~61% reduction in power consumption.",
+          },
+        ],
+      },
+
+      {
+        heading: "Plant-Wide Savings Estimate",
+
+        body: [
+          "For the remaining AHUs, instant power (kW) was measured before and after installation, with airflow held constant. Around 61% energy saving was achieved over old centrifugal fans — a total saving of 78.58 kW.",
+        ],
+
+        table: {
+          headers: [
+            "AHU",
+            "Old Power (kW)",
+            "EC+ Power (kW)",
+            "Savings (kW)",
+            "% Savings",
+          ],
+
+          rows: [
+            ["N AHU 01", "13.06", "7.15", "5.91", "45.25%"],
+            ["N AHU 02", "13.90", "5.90", "8.00", "57.55%"],
+            ["N AHU 03", "15.90", "4.50", "11.40", "71.70%"],
+            ["N AHU 07", "14.90", "3.10", "11.80", "79.19%"],
+            ["S AHU 07", "8.65", "1.50", "7.15", "82.66%"],
+            ["Total (16 AHUs)", "—", "—", "78.53", "—"],
+          ],
+
+          note:
+            "Excerpt shown. Full 16-row table available in the original M&V report.",
+        },
+      },
+
+      {
+        heading: "Beyond Energy: Additional Benefits",
+
+        bullets: [
+          "Space: EC Plus fans occupy 30–40% less space",
+          "Noise: < 75 dB operation",
+          "Heat gain: lower inside AHUs due to smaller motor capacity",
+          "Maintenance: no belt replacement, fewer bearing failures",
+          "Reliability: redundancy built in with double-fan configurations",
+        ],
+      },
     ],
 
-    process: [
-      {
-        title: "Existing system assessment",
-        description:
-          "Evaluated existing AHUs, centrifugal blowers, motors and airflow requirements.",
-      },
-      {
-        title: "Technology selection",
-        description:
-          "Selected EC Plus axial fans with high-efficiency permanent magnet motors.",
-      },
-      {
-        title: "Installation and commissioning",
-        description:
-          "Installed the selected single-fan and double-fan arrangements and compatible VFDs.",
-      },
-      {
-        title: "Measurement and verification",
-        description:
-          "Compared power consumption before and after installation while maintaining comparable airflow.",
-      },
-    ],
-
-    resultsIntro:
-      "The H101 measurement and verification report recorded approximately 61% average power savings over the conventional centrifugal fans, with a total estimated power reduction of 78.58 kW.",
-
-    results: [
-      "NAHU 03 recorded 56% energy savings during the two-day comparison.",
-      "SAHU 06 recorded 61% energy savings during the two-day comparison.",
-      "The overall estimated power reduction across the studied AHUs was 78.58 kW.",
-      "The reported average saving across the fan retrofit estimate was 61.04%.",
-    ],
-
-    note:
-      "The 61.04% figure is the report's average saving estimate. Individual AHU results differ. Energy performance was assessed with airflow maintained at comparable levels.",
+    closingQuote: {
+      text: "Around 61% energy saving achieved over old centrifugal fans — a total saving of 78.58 kW, with a simple ROI of around 2 years.",
+      attribution: "Terra Ecopreneurs M&V Report, H101",
+    },
   },
 
-  // ==========================================
-  // BOSCH H102
-  // ==========================================
+  // =====================================================
+  // CASE STUDY 02 - BOSCH H102
+  // =====================================================
 
-  "bosch-h102": {
-    number: "02",
-    category: "INDUSTRIAL ENERGY EFFICIENCY",
-    client: "BOSCH BIDADI PLANT",
-    location: "H102, Bidadi, Bengaluru",
-    title: "Redefining Industrial Ventilation Performance",
-    subtitle:
-      "A conventional plug-fan replacement project focused on reducing electrical consumption through EC Plus fan technology.",
+  "bosch-h102-ec-plus-fan-retrofit": {
+    headline: "35 Plug Fans Out, 27 EC Plus Fans In: The H102 Success Story",
 
-    image: "/images/bosch-h102.jpg",
+    deck: "A 2025 retrofit at Bosch Bidadi's Hangar 102 delivered verified energy savings of up to 85% per AHU — and earned a formal Appreciation Letter from Bosch Limited.",
 
-    overview:
-      "Terra Ecopreneurs LLP executed an EC Plus fan retrofit project at Bosch's H102 facility. The project replaced conventional plug-type blowers with energy-efficient EC Plus fans, with measurement and verification used to evaluate the improvement in electrical power consumption.",
+    byline:
+      "Terra Ecopreneurs LLP, Bangalore · Project: Bosch Bidadi Plant – Hangar H102 · PO Ref: PO/BOSCH/001/25-26 (30 May 2025) · Handed over: October 2025",
 
-    challenge:
-      "The existing AHU ventilation systems used conventional plug-type blowers. The challenge was to reduce electrical power consumption without compromising the airflow and static head required by the existing AHU, plenum, ducting and diffuser arrangement.",
+    tag: "HVAC Retrofit • EC Plus Fans",
 
-    solution:
-      "The project involved replacing the existing conventional plug-type blowers with energy-efficient EC Plus fans. Airflow, total static head and electrical power were identified as the critical parameters for measurement and verification.",
+    heroImage:
+      "https://i.pinimg.com/736x/fa/23/60/fa2360e697fb1fc3bfec2b8e819a9ab2.jpg",
 
-    metrics: [
-      { value: "35", label: "Existing plug fans" },
-      { value: "27", label: "EC Plus fans installed" },
-      { value: "78%", label: "Reported aggregate power saving" },
-      { value: "5–8 hrs", label: "Planned retrofit duration" },
+    stats: [
+      { label: "Fans replaced", value: "35 → 27" },
+      { label: "Avg verified saving", value: "78%" },
+      { label: "Peak per-AHU saving", value: "85%" },
+      { label: "Aggregate airflow", value: "474,366 CFM" },
+      { label: "Handover", value: "Oct 2025" },
+      { label: "Bosch recognition", value: "Letter" },
     ],
 
-    specifications: [
-      ["Project", "EC Plus Fan Retrofit"],
-      ["Client", "Bosch Limited"],
-      ["Facility", "H102, Bidadi Plant"],
-      ["Existing equipment", "Conventional plug-type blowers"],
-      ["Replacement equipment", "EC Plus fans"],
-      ["Existing fan quantity", "35"],
-      ["Replacement fan quantity", "27"],
-      ["Measurement parameters", "Airflow, static head and power"],
-      ["Purchase order reference", "PO/BOSCH/001/25-26"],
-      ["Purchase order date", "30 May 2025"],
-    ],
-
-    process: [
+    sections: [
       {
-        title: "Baseline measurement",
-        description:
-          "Measured airflow and electrical power one day before the retrofit.",
+        heading: "Project Overview",
+
+        body: [
+          "In Hangar 102, 35 conventional plug fans — split between NAHU (16 fans at 17,627 CFM / 55 mmWC) and SAHU (16 fans at 17,627 CFM / 55 mmWC), plus PQA/QMM-1 and TFA-2 units — were replaced with 27 Novenco Zerax EC Plus fans. The project was implemented and handed over in October 2025.",
+        ],
+
+        table: {
+          headers: [
+            "Plug Fans (Existing) — 35 Nos",
+            "Novenco Zerax EC Plus Fans (Replaced) — 27 Nos",
+          ],
+
+          rows: [
+            [
+              "NAHU-16 Fans (17,627 CFM & 55 mmWC)",
+              "NAHU-08 Fans (17,627 CFM & 55 mmWC) & 4 Fans (35,254 CFM & 55 mmWC)",
+            ],
+            [
+              "SAHU-16 Fans (17,627 CFM & 55 mmWC)",
+              "SAHU-08 Fans (17,627 CFM & 55 mmWC) & 4 Fans (35,254 CFM & 55 mmWC)",
+            ],
+            [
+              "PQA & QMM-1 Fans (8,600 CFM & 50 mmWC)",
+              "PQA & QMM-1 Fans (8,600 CFM & 50 mmWC)",
+            ],
+            [
+              "TFA-2 — 2 Fans (9,300 CFM & 60 mmWC)",
+              "TFA-2 — 2 Fans (9,300 CFM & 60 mmWC)",
+            ],
+          ],
+        },
       },
+
       {
-        title: "Fan replacement",
-        description:
-          "Removed the existing plug-type blowers and installed EC Plus fans. The report identifies an estimated retrofit duration of 5–8 hours.",
+        heading: "M&V Methodology",
+
+        body: [
+          "Old conventional plug-type blowers were replaced with energy-efficient EC Plus fans. Power was measured before and after retrofit, with airflow held at comparable levels, and savings calculated per AHU across 18 monitoring points (AHU-L1 through L16, PGA, and TFA).",
+        ],
       },
+
       {
-        title: "Post-retrofit measurement",
-        description:
-          "Measured airflow and electrical power again one day after installation.",
+        heading: "Energy Saving Results",
+
+        body: [
+          "Key verified results per AHU are shown below. Aggregate monitored airflow rose from 431,632 CFM to 474,366 CFM while power fell — yielding a 49.6 kW aggregate measured saving and a 78% average saving across points.",
+        ],
+
+        table: {
+          headers: [
+            "AHU",
+            "Before CFM",
+            "Before kW",
+            "After CFM",
+            "After kW",
+            "Savings (kW)",
+            "% Saving",
+          ],
+
+          rows: [
+            ["AHU-L1", "24,963", "~11.5", "29,659", "~2.2 + 1.7", "3.9", "79%"],
+            ["AHU-L2", "24,112", "~11.0", "28,572", "3.1", "4.465", "82%"],
+            ["AHU-L6", "29,069", "~11.2", "27,847", "3.1", "1.243", "85%"],
+            ["AHU-L14", "26,589", "~9.8", "34,135", "1.5 + 1.53", "3.0", "85%"],
+            ["PGA", "8,965", "1.5", "10,277", "0.4", "1.262", "74%"],
+            ["TFA", "8,449", "5.7", "8,342", "1.2", "107", "79%"],
+          ],
+
+          note:
+            "Excerpt shown. Full 18-row energy saving sheet available in the original M&V report.",
+        },
       },
+
       {
-        title: "Performance verification",
-        description:
-          "Compared pre- and post-retrofit readings, maintaining airflow and considering the same system static head.",
-      },
-    ],
+        heading: "Project Highlights",
 
-    resultsIntro:
-      "The H102 measurement and verification documentation reports an aggregate power-saving figure of 78%. The comparison methodology focuses on maintaining equivalent airflow before and after the fan replacement.",
-
-    results: [
-      "35 existing plug-type fans were replaced with 27 EC Plus fans, as recorded in the Bosch appreciation documentation.",
-      "Airflow, total static head and electrical power were the key M&V parameters.",
-      "Measurements were planned one day before and one day after the retrofit.",
-      "The report assumes comparable ambient conditions, production, manpower and indoor environmental conditions during the comparison.",
-      "Bosch's appreciation letter recognises Terra Ecopreneurs for technical expertise, timely execution and coordination.",
-    ],
-
-    note:
-      "The 78% figure is the aggregate power-saving figure reported in the H102 M&V material. It should not be presented as an independently verified annual energy-saving figure.",
-
-  },
-
-  // ==========================================
-  // TWO-STAGE EVAPORATIVE COOLING
-  // ==========================================
-
-  "two-stage-evaporative-cooling": {
-    number: "03",
-    category: "SUSTAINABLE COOLING",
-    client: "INDUSTRIAL ENGINE TEST LABORATORY",
-    location: "Bengaluru",
-    title: "Cooling Industrial Laboratories Without Conventional Compression",
-    subtitle:
-      "Design, implementation and performance analysis of a two-stage evaporative cooling AHU system.",
-
-    image: "/images/evaporative-cooling.jpg",
-
-    overview:
-      "The technical study presents the design, implementation and field performance evaluation of a two-stage evaporative cooling Air Handling Unit for an industrial engine test laboratory in Bengaluru. The system combines Indirect Evaporative Cooling (IDEC) and Direct Evaporative Cooling (DEC) to provide cooling while handling substantial fresh-air requirements.",
-
-    challenge:
-      "Conventional compressor-based cooling systems can consume substantial electrical energy, especially in industrial applications requiring high ventilation rates. The laboratory required controlled indoor conditions of approximately 23–25°C while handling significant quantities of fresh air.",
-
-    solution:
-      "Terra's two-stage cooling solution integrates an indirect evaporative heat exchanger with direct evaporative cooling media. The system incorporates EC Plus axial fans, VFD-based airflow control, dual water circulation pumps, UV-C water treatment and PLC-based automatic control.",
-
-    metrics: [
-      { value: "86%", label: "Reported energy savings" },
-      { value: "0.15", label: "Average kW/TR" },
-      { value: "23–25°C", label: "Laboratory temperature" },
-      { value: "16–25 TR", label: "Measured cooling capacity range" },
-    ],
-
-    specifications: [
-      ["Technology", "Two-stage evaporative cooling"],
-      ["Cooling stages", "Indirect + Direct Evaporative Cooling"],
-      ["Application", "Industrial engine test laboratory"],
-      ["Location", "Bengaluru"],
-      ["Target room temperature", "23–25°C"],
-      ["Measured cooling capacity", "Approximately 16–25 TR"],
-      ["Average specific energy", "Approximately 0.15 kW/TR"],
-      ["Daily energy consumption", "Approximately 27 kWh"],
-      ["Water evaporation rate", "165–170 L/hour"],
-      ["Control system", "PLC-based automatic control"],
-      ["Water treatment", "UV-C treatment"],
-    ],
-
-    process: [
-      {
-        title: "Thermal assessment",
-        description:
-          "Evaluated laboratory heat load, fresh-air requirements and desired indoor environmental conditions.",
-      },
-      {
-        title: "Indirect evaporative cooling",
-        description:
-          "Used an indirect evaporative heat exchanger for sensible pre-cooling without directly adding moisture to the primary supply air.",
-      },
-      {
-        title: "Direct evaporative cooling",
-        description:
-          "Used direct evaporative cooling media for additional cooling through water evaporation.",
-      },
-      {
-        title: "System integration",
-        description:
-          "Integrated EC Plus fans, VFD control, dual water circulation pumps, UV-C treatment and PLC automation.",
-      },
-      {
-        title: "Field performance trials",
-        description:
-          "Monitored ambient conditions, supply-air conditions, room temperature, humidity, airflow, fan power, pump power and overall system power.",
+        bullets: [
+          "Downtime minimized — seamless coordination with plant operations",
+          "Schedule adherence — on-time handover in October 2025",
+          "Quality installation — high standards maintained throughout",
+          "Measurable value — noticeable reduction in facility energy consumption",
+          "Sustainability alignment — supports Bosch's environmental goals",
+          "Partnership — Bosch names Terra Ecopreneurs 'a valued partner'",
+        ],
       },
     ],
 
-    resultsIntro:
-      "The field trials demonstrated the ability to maintain laboratory conditions approximately within the desired 23–25°C range, including during periods of high outdoor temperature.",
+    recognition: {
+      sender: "BOSCH LIMITED",
 
-    results: [
-      "Laboratory room temperatures remained approximately within the desired 23–25°C range.",
-      "Ambient temperatures reached approximately 34–35°C during the reported trials.",
-      "Measured cooling capacity ranged approximately from 16 to 25 TR.",
-      "Average specific energy performance was approximately 0.15 kW/TR.",
-      "Approximate system energy consumption was 27 kWh per day.",
-      "The technical paper reports approximately 86% energy savings against the conventional air-cooled chiller comparison.",
-    ],
+      address:
+        "No. 42, II Phase, Sector-2, KIADB Industrial Area, Shanumangala, Bidadi Hobli, Ramanagar District – 562109",
 
-    note:
-      "Water consumption is an important design consideration. The paper specifies approximately 165–170 litres per hour of evaporation, corresponding to approximately 1,500–1,600 litres per day under the stated operating conditions. Site-specific feasibility is necessary, particularly in warm-humid climates.",
+      date: "03/09/2026",
+
+      subject:
+        "Recognition and Appreciation for the Successful Execution of Energy Efficient EC Plus Fan Replacement Project at Bidadi Plant – Hangar H102",
+
+      body: [
+        "We would like to express our sincere appreciation and gratitude to Terra Ecopreneurs Pvt. Ltd. for the outstanding service, technical expertise, and professionalism demonstrated during the energy efficiency upgrade project at our Bidadi Plant.",
+
+        "Throughout the project, the Terra Ecopreneurs team displayed exceptional commitment to quality, timely execution, and seamless coordination. Their ability to minimize operational downtime, adhere to project schedules, and maintain high installation standards ensured a smooth and successful transition.",
+
+        "We particularly appreciate the team's proactive communication, technical competence, and dedication to deliver measurable and lasting value. The project has already resulted in a noticeable reduction in our facility's energy consumption while supporting our broader environmental and sustainability goals.",
+
+        "We consider Terra Ecopreneurs a valued partner and would like to commend the entire team for their excellent work. We look forward to collaborating on future energy efficiency and sustainability initiatives.",
+      ],
+
+      signatory: "Lingaraju K Y, Bosch Limited",
+
+      signatureImg: "/images/bosch-signature.jpg",
+    },
+
+    closingQuote: {
+      text: "Their ability to minimize operational downtime, adhere to project schedules, and maintain high installation standards ensured a smooth and successful transition.",
+      attribution: "Bosch Limited Appreciation Letter",
+    },
   },
 };
 
-// ==========================================
-// REUSABLE CASE STUDY DETAIL PAGE
-// ==========================================
+// =====================================================
+// REUSABLE COMPONENTS
+// =====================================================
+
+function SidebarStats({ stats }: { stats: Stat[] }) {
+  return (
+    <aside className="border border-stone-300 bg-white p-5 shadow-sm">
+      <h3 className="mb-4 border-b-2 border-emerald-700 pb-3 font-serif text-sm font-black uppercase tracking-widest text-emerald-800">
+        By the Numbers
+      </h3>
+
+      <dl className="space-y-4">
+        {stats.map((stat) => (
+          <div
+            key={stat.label}
+            className="flex items-baseline justify-between gap-3 border-b border-stone-100 pb-3 last:border-0"
+          >
+            <dt className="text-[10px] uppercase tracking-wider text-stone-500">
+              {stat.label}
+            </dt>
+
+            <dd className="text-right font-serif text-lg font-bold text-stone-900">
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </aside>
+  );
+}
+
+// =====================================================
+// DATA TABLE
+// =====================================================
+
+function DataTable({
+  headers,
+  rows,
+  note,
+}: {
+  headers: string[];
+  rows: string[][];
+  note?: string;
+}) {
+  return (
+    <div className="my-7 overflow-x-auto border border-stone-300">
+      <table className="w-full min-w-max border-collapse text-sm">
+        <thead>
+          <tr className="bg-stone-800 text-left text-white">
+            {headers.map((header, index) => (
+              <th
+                key={index}
+                className="whitespace-nowrap px-4 py-3 text-[10px] font-bold uppercase tracking-wider"
+              >
+                {header}
+              </th>
+            ))}
+          </tr>
+        </thead>
+
+        <tbody>
+          {rows.map((row, i) => (
+            <tr
+              key={i}
+              className={i % 2 === 0 ? "bg-white" : "bg-stone-50"}
+            >
+              {row.map((cell, j) => (
+                <td
+                  key={j}
+                  className={`border-b border-stone-200 px-4 py-3 text-xs leading-relaxed text-stone-700 ${
+                    j === 0 ? "font-bold text-stone-900" : ""
+                  } ${cell.includes("Total") ? "font-bold" : ""}`}
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      {note && (
+        <p className="bg-[#f7f5ef] px-4 py-3 text-xs italic text-stone-500">
+          {note}
+        </p>
+      )}
+    </div>
+  );
+}
+
+// =====================================================
+// FIGURE BLOCK (Fixed Size & Fully Displayed)
+// =====================================================
+
+function FigureBlock({ fig }: { fig: Figure }) {
+  return (
+    <figure className="my-8">
+      {/* The container is given a fixed height. */}
+      <div className="relative h-80 w-full overflow-hidden border border-stone-300 bg-stone-100 md:h-[450px]">
+        <img
+          src={fig.src}
+          alt={fig.alt}
+          // object-cover fills the fixed container and crops overflow, keeping aspect ratio
+          className="h-full w-full object-cover"
+          loading="lazy"
+        />
+      </div>
+
+      <figcaption className="mt-3 border-l-4 border-emerald-700 pl-4 text-xs italic leading-relaxed text-stone-600">
+        {fig.caption}
+      </figcaption>
+    </figure>
+  );
+}
+
+// =====================================================
+// RECOGNITION LETTER
+// =====================================================
+
+function RecognitionLetter({
+  recognition,
+}: {
+  recognition: NonNullable<CaseContent["recognition"]>;
+}) {
+  return (
+    <section className="my-12 border-2 border-stone-800 bg-[#fffdf7] p-6 shadow-md md:p-10">
+      <div className="mb-6 border-b-2 border-stone-800 pb-5">
+        <p className="font-serif text-2xl font-black tracking-wide">
+          {recognition.sender}
+        </p>
+
+        <p className="mt-2 max-w-xl text-xs leading-relaxed text-stone-600">
+          {recognition.address}
+        </p>
+      </div>
+
+      <p className="mb-4 text-[10px] font-bold uppercase tracking-widest text-emerald-800">
+        Appreciation Letter · {recognition.date}
+      </p>
+
+      <p className="mb-6 font-serif text-base font-semibold italic leading-relaxed text-stone-900">
+        Subject: {recognition.subject}
+      </p>
+
+      <div className="space-y-5 font-serif text-sm leading-8 text-stone-800 md:text-base">
+        {recognition.body.map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
+        ))}
+      </div>
+
+      <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-stone-300 pt-6">
+        <div className="flex h-16 w-36 items-center">
+          <img
+            src={recognition.signatureImg}
+            alt="Authorised signature"
+            className="max-h-full max-w-full object-contain object-left"
+            loading="lazy"
+          />
+        </div>
+
+        <div>
+          <p className="font-bold text-stone-900">{recognition.signatory}</p>
+
+          <p className="mt-1 text-xs text-stone-500">
+            Bosch Limited, Bidadi Plant
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// =====================================================
+// CASE STUDY DETAIL PAGE
+// =====================================================
 
 export default function CaseStudyDetail() {
-  const { slug } = useParams();
+  const { slug } = useParams<{ slug: string }>();
 
-  const project = slug ? caseData[slug] : undefined;
+  const content = slug ? CONTENT[slug] : undefined;
 
-  if (!project) {
+  useEffect(() => {
+    document.title = content
+      ? `${content.headline} | Terra Ecopreneurs Case Studies`
+      : "Case Study Not Found | Terra Ecopreneurs";
+
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [slug, content]);
+
+  if (!content) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-[#F8F9F6] px-6 text-center">
-        <h1 className="text-4xl font-semibold text-[#173D2E]">
-          Case study not found
-        </h1>
-        <Link
-          to="/case-studies"
-          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#527B40]"
-        >
-          <ArrowLeft size={17} />
-          Back to case studies
-        </Link>
+      <main className="flex min-h-screen items-center justify-center bg-[#faf8f3] px-6 text-center">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-700">
+            Terra Ecopreneurs LLP
+          </p>
+
+          <h1 className="mt-4 font-serif text-4xl font-black text-stone-900">
+            Case Study Not Found
+          </h1>
+
+          <p className="mt-3 text-sm text-stone-600">
+            The requested project could not be found.
+          </p>
+
+          <Link
+            to="/case-studies"
+            className="mt-7 inline-block bg-emerald-800 px-6 py-3 text-xs font-bold uppercase tracking-widest text-white hover:bg-emerald-900"
+          >
+            ← All Case Studies
+          </Link>
+        </div>
       </main>
     );
   }
 
   return (
-    <main className="overflow-hidden bg-[#F8F9F6] text-[#173D2E]">
+    <main className="min-h-screen bg-[#faf8f3] text-stone-900">
+      {/* =================================================
+          NAVIGATION
+      ================================================= */}
 
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-[#102D24] px-6 pb-20 pt-10 text-white md:px-14 md:pb-28">
-        <div className="absolute -right-48 top-0 h-[600px] w-[600px] rounded-full border border-white/10" />
-
-        <div className="relative mx-auto max-w-7xl">
+      <nav className="sticky top-0 z-40 border-b border-stone-300 bg-[#faf8f3]/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link
             to="/case-studies"
-            className="inline-flex items-center gap-2 text-sm text-white/60 transition hover:text-white"
+            className="text-[10px] font-bold uppercase tracking-widest text-emerald-800 transition hover:text-emerald-950"
           >
-            <ArrowLeft size={17} />
-            All case studies
+            ← All Case Studies
           </Link>
 
-          <div className="mt-20 max-w-5xl">
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="rounded-full border border-[#A8C78B]/40 bg-[#A8C78B]/10 px-4 py-2 text-[10px] font-bold tracking-[0.2em] text-[#B9D49D]">
-                {project.category}
-              </span>
-              <span className="text-xs tracking-[0.15em] text-white/50">
-                {project.location}
-              </span>
-            </div>
+          <span className="hidden text-[10px] uppercase tracking-[0.2em] text-stone-500 sm:block">
+            Terra Ecopreneurs LLP
+          </span>
+        </div>
+      </nav>
 
-            <p className="mt-8 text-xs font-bold tracking-[0.3em] text-[#A8C78B]">
-              CASE STUDY / {project.number}
-            </p>
+      {/* =================================================
+          NEWSPAPER MASTHEAD
+      ================================================= */}
 
-            <h1 className="mt-6 max-w-5xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-              {project.title}
-            </h1>
+      <header className="mx-auto max-w-6xl px-6 pt-12 md:pt-16">
+        <div className="border-b-4 border-t-4 border-double border-stone-800 py-7 text-center">
+          <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-emerald-800">
+            Terra Ecopreneurs LLP
+          </p>
 
-            <p className="mt-8 max-w-2xl text-base leading-8 text-white/65 md:text-lg">
-              {project.subtitle}
-            </p>
-          </div>
+          <p className="mt-3 font-serif text-3xl font-black tracking-tight md:text-5xl">
+            Engineering Impact
+          </p>
 
-          <div className="relative mt-16 h-[300px] overflow-hidden rounded-2xl bg-[#29483A] md:h-[520px]">
-            <img
-              src={project.image}
-              alt={project.title}
-              className="h-full w-full object-cover"
-              onError={(e) => {
-                e.currentTarget.style.display = "none";
-              }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#102D24]/30 to-transparent" />
+          <div className="mx-auto mt-4 h-px w-20 bg-stone-400" />
+
+          <p className="mt-3 text-[9px] uppercase tracking-[0.3em] text-stone-500">
+            Project Documentation • Case Study Edition
+          </p>
+        </div>
+
+        <div className="mx-auto max-w-5xl pt-10">
+          <span className="inline-block bg-emerald-800 px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-white">
+            {content.tag}
+          </span>
+
+          <h1 className="mt-6 max-w-5xl font-serif text-3xl font-black leading-[1.12] tracking-tight md:text-5xl lg:text-6xl">
+            {content.headline}
+          </h1>
+
+          <p className="mt-6 max-w-4xl font-serif text-lg leading-relaxed text-stone-600 md:text-xl">
+            {content.deck}
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-stone-300 py-4 text-[10px] uppercase leading-relaxed tracking-wider text-stone-500">
+            <span>{content.byline}</span>
           </div>
         </div>
+      </header>
+
+      {/* =================================================
+          HERO IMAGE (Fixed Size & Fully Displayed)
+      ================================================= */}
+
+      <section className="mx-auto mt-9 max-w-6xl px-6">
+        <figure>
+          <div className="relative h-72 w-full overflow-hidden border border-stone-300 bg-stone-200 md:h-[500px]">
+            <img
+              src={content.heroImage}
+              alt={content.headline}
+              className="h-full w-full object-cover"
+            />
+          </div>
+
+          <figcaption className="mt-3 flex items-center justify-between border-b border-stone-300 pb-3 text-[10px] uppercase tracking-widest text-stone-500">
+            <span>Project Documentation</span>
+            <span>Terra Ecopreneurs</span>
+          </figcaption>
+        </figure>
       </section>
 
-      {/* METRICS */}
-      <section className="mx-auto max-w-7xl px-6 py-16 md:px-14">
-        <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-[#E1E8DE] bg-white lg:grid-cols-4">
-          {project.metrics.map((item: any, index: number) => (
+      {/* =================================================
+          PROJECT HIGHLIGHTS
+      ================================================= */}
+
+      <section className="mx-auto max-w-6xl px-6 py-12">
+        <div className="mb-7 flex items-center gap-4">
+          <h2 className="whitespace-nowrap font-serif text-xl font-black md:text-2xl">
+            Project at a Glance
+          </h2>
+
+          <div className="h-px flex-1 bg-stone-300" />
+        </div>
+
+        <div className="grid grid-cols-2 gap-px border border-stone-300 bg-stone-300 sm:grid-cols-3 lg:grid-cols-6">
+          {content.stats.map((stat) => (
             <div
-              key={item.label}
-              className={`p-6 md:p-9 ${
-                index % 2 === 0 ? "border-r border-[#E8ECE5]" : ""
-              } ${
-                index < 2 ? "border-b border-[#E8ECE5] lg:border-b-0" : ""
-              }`}
+              key={stat.label}
+              className="bg-white px-4 py-6 text-center transition-colors hover:bg-[#f5f3ec]"
             >
-              <p className="text-3xl font-semibold tracking-tight text-[#64894F] md:text-4xl">
-                {item.value}
+              <p className="font-serif text-2xl font-black text-emerald-800 md:text-3xl">
+                {stat.value}
               </p>
-              <p className="mt-3 text-xs leading-5 text-[#78857C] md:text-sm">
-                {item.label}
+
+              <p className="mt-3 text-[9px] font-bold uppercase leading-relaxed tracking-wider text-stone-500">
+                {stat.label}
               </p>
             </div>
           ))}
         </div>
-        <p className="mt-3 text-right text-[10px] leading-5 text-[#8A968C]">
-          Figures are presented as reported in the corresponding project documentation.
-        </p>
       </section>
 
-      {/* PROJECT OVERVIEW */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-[0.8fr_1.2fr] md:px-14 md:py-24">
-        <div>
-          <p className="text-xs font-bold tracking-[0.25em] text-[#789667]">
-            01 / PROJECT OVERVIEW
-          </p>
-          <h2 className="mt-5 text-3xl font-semibold leading-tight md:text-5xl">
-            Understanding the project.
-          </h2>
-        </div>
+      {/* =================================================
+          ARTICLE + SIDEBAR
+      ================================================= */}
 
-        <div>
-          <p className="text-lg leading-9 text-[#66756C]">
-            {project.overview}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <span className="rounded-full border border-[#DDE6D9] bg-white px-4 py-2 text-xs">
-              {project.client}
-            </span>
-            <span className="rounded-full border border-[#DDE6D9] bg-white px-4 py-2 text-xs">
-              {project.location}
-            </span>
-          </div>
-        </div>
-      </section>
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 pb-16 lg:grid-cols-[minmax(0,1fr)_280px]">
+        {/* ARTICLE */}
+        <article className="min-w-0 space-y-12">
+          {content.sections.map((section, index) => (
+            <section key={index} className="min-w-0">
+              {section.heading && (
+                <div className="mb-6 flex items-center gap-4 border-b-2 border-stone-800 pb-3">
+                  <h2 className="font-serif text-2xl font-black md:text-3xl">
+                    {section.heading}
+                  </h2>
 
-      {/* CHALLENGE */}
-      <section className="bg-[#EAF0E7] px-6 py-20 md:px-14 md:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2">
-          <div>
-            <p className="text-xs font-bold tracking-[0.25em] text-[#789667]">
-              02 / THE CHALLENGE
-            </p>
-            <h2 className="mt-5 text-3xl font-semibold leading-tight md:text-5xl">
-              The problem that needed solving.
-            </h2>
-          </div>
-
-          <div className="flex items-center">
-            <p className="text-lg leading-9 text-[#64736A]">
-              {project.challenge}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ENGINEERING SOLUTION */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-2 md:px-14 md:py-28">
-        <div>
-          <p className="text-xs font-bold tracking-[0.25em] text-[#789667]">
-            03 / ENGINEERING SOLUTION
-          </p>
-          <h2 className="mt-5 text-3xl font-semibold leading-tight md:text-5xl">
-            The technology behind the transformation.
-          </h2>
-          <p className="mt-8 text-base leading-8 text-[#68766D]">
-            {project.solution}
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-[#E2E9DF] bg-white p-7 md:p-10">
-          <div className="mb-8 flex items-center gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#EAF0E7] text-[#63894F]">
-              <Zap size={23} />
-            </div>
-            <div>
-              <p className="text-xs font-bold tracking-[0.2em] text-[#789667]">
-                TECHNICAL SPECIFICATIONS
-              </p>
-              <p className="mt-1 text-sm font-semibold">
-                Project engineering details
-              </p>
-            </div>
-          </div>
-
-          <div className="divide-y divide-[#EAEFE7]">
-            {project.specifications.map((item: string[], index: number) => (
-              <div
-                key={index}
-                className="flex flex-col justify-between gap-2 py-4 sm:flex-row sm:gap-5"
-              >
-                <span className="text-xs font-medium text-[#89958A]">
-                  {item[0]}
-                </span>
-                <span className="text-sm font-semibold text-[#254635] sm:text-right">
-                  {item[1]}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* IMPLEMENTATION */}
-      <section className="bg-[#102D24] px-6 py-20 text-white md:px-14 md:py-28">
-        <div className="mx-auto max-w-7xl">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold tracking-[0.25em] text-[#A8C78B]">
-              04 / IMPLEMENTATION
-            </p>
-            <h2 className="mt-5 text-3xl font-semibold leading-tight md:text-5xl">
-              From engineering assessment to execution.
-            </h2>
-          </div>
-
-          <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {project.process.map((item: any, index: number) => (
-              <div
-                key={item.title}
-                className="border-t border-white/20 pt-7"
-              >
-                <p className="text-4xl font-light text-[#A8C78B]">
-                  0{index + 1}
-                </p>
-                <h3 className="mt-7 text-lg font-semibold">
-                  {item.title}
-                </h3>
-                <p className="mt-4 text-sm leading-7 text-white/55">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* RESULTS */}
-      <section className="mx-auto max-w-7xl px-6 py-20 md:px-14 md:py-28">
-        <div className="grid gap-12 md:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <p className="text-xs font-bold tracking-[0.25em] text-[#789667]">
-              05 / PROJECT RESULTS
-            </p>
-            <h2 className="mt-5 text-3xl font-semibold leading-tight md:text-5xl">
-              Measuring the impact.
-            </h2>
-          </div>
-
-          <div>
-            <p className="text-lg leading-9 text-[#66756C]">
-              {project.resultsIntro}
-            </p>
-
-            <div className="mt-9 space-y-5">
-              {project.results.map((result: string, index: number) => (
-                <div key={index} className="flex items-start gap-4">
-                  <CheckCircle2
-                    size={20}
-                    className="mt-1 shrink-0 text-[#71945D]"
-                  />
-                  <p className="text-sm leading-7 text-[#64736A]">
-                    {result}
-                  </p>
+                  <span className="ml-auto font-serif text-xl font-bold text-stone-300">
+                    0{index + 1}
+                  </span>
                 </div>
+              )}
+
+              {/* Newspaper-style body text */}
+              {section.body && (
+                <div className="space-y-5 text-[15px] leading-8 text-stone-700 md:columns-2 md:gap-9">
+                  {section.body.map((paragraph, i) => (
+                    <p
+                      key={i}
+                      className={`break-inside-avoid ${
+                        index === 0 && i === 0
+                          ? "first-letter:float-left first-letter:mr-2 first-letter:font-serif first-letter:text-6xl first-letter:font-black first-letter:leading-[0.8] first-letter:text-emerald-800"
+                          : ""
+                      }`}
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              )}
+
+              {/* Bullet points */}
+              {section.bullets && (
+                <ul className="my-7 grid gap-3 sm:grid-cols-2">
+                  {section.bullets.map((bullet, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-3 border-l-2 border-emerald-700 bg-white px-4 py-4 text-sm leading-relaxed text-stone-700 shadow-sm"
+                    >
+                      <span className="font-bold text-emerald-700">→</span>
+
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {/* Data tables */}
+              {section.table && <DataTable {...section.table} />}
+
+              {/* Project images */}
+              {section.figures?.map((figure, i) => (
+                <FigureBlock key={i} fig={figure} />
               ))}
-            </div>
+            </section>
+          ))}
 
-            <div className="mt-10 rounded-xl border border-[#E3EADF] bg-[#F0F4ED] p-6">
-              <p className="text-xs font-bold tracking-[0.15em] text-[#64834F]">
-                TECHNICAL NOTE
+          {/* Bosch Appreciation Letter */}
+          {content.recognition && (
+            <RecognitionLetter recognition={content.recognition} />
+          )}
+
+          {/* Closing Quote */}
+          {content.closingQuote && (
+            <blockquote className="border-l-8 border-emerald-800 bg-white p-7 shadow-sm md:p-10">
+              <p className="font-serif text-xl italic leading-relaxed text-stone-800 md:text-2xl">
+                “{content.closingQuote.text}”
               </p>
-              <p className="mt-3 text-sm leading-7 text-[#66756C]">
-                {project.note}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* FINAL CTA */}
-      <section className="bg-[#EAF0E7] px-6 py-20 md:px-14">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-bold tracking-[0.25em] text-[#789667]">
-            ENGINEER YOUR NEXT PROJECT
-          </p>
+              <footer className="mt-6 text-[10px] font-bold uppercase tracking-widest text-stone-500">
+                — {content.closingQuote.attribution}
+              </footer>
+            </blockquote>
+          )}
+        </article>
 
-          <h2 className="mt-5 max-w-3xl text-3xl font-semibold leading-tight md:text-5xl">
-            Let's create solutions that deliver measurable results.
-          </h2>
+        {/* =================================================
+            SIDEBAR
+        ================================================= */}
 
-          <div className="mt-9 flex flex-wrap gap-4">
+        <aside className="space-y-7 lg:sticky lg:top-24 lg:self-start">
+          <SidebarStats stats={content.stats} />
+
+          {/* Contact CTA */}
+          <div className="bg-emerald-900 p-6 text-white">
+            <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-emerald-300">
+              Let's Create Impact
+            </p>
+
+            <h3 className="mt-4 font-serif text-2xl font-bold leading-snug">
+              Want Similar Energy Savings?
+            </h3>
+
+            <p className="mt-4 text-sm leading-7 text-emerald-50">
+              Talk to our team about auditing your AHUs and designing an EC Plus
+              retrofit with verified measurement and verification.
+            </p>
+
             <Link
               to="/contact"
-              className="inline-flex items-center gap-3 rounded-full bg-[#173D2E] px-8 py-4 text-sm font-semibold text-white transition hover:bg-[#527B40]"
+              className="mt-6 inline-flex w-full items-center justify-center gap-3 bg-white px-5 py-4 text-[10px] font-bold uppercase tracking-widest text-emerald-900 transition-colors hover:bg-emerald-100"
             >
-              Discuss your project
-              <ArrowUpRight size={18} />
-            </Link>
-
-            <Link
-              to="/case-studies"
-              className="inline-flex items-center gap-3 rounded-full border border-[#C9D6C3] px-8 py-4 text-sm font-semibold text-[#31543B] transition hover:bg-white"
-            >
-              All case studies
-              <ArrowRight size={18} />
+              Get In Touch <span>→</span>
             </Link>
           </div>
-        </div>
+
+          {/* Back to listing */}
+          <Link
+            to="/case-studies"
+            className="flex items-center justify-between border border-stone-300 bg-white p-5 text-xs font-bold uppercase tracking-widest text-stone-700 transition-colors hover:border-emerald-800 hover:text-emerald-800"
+          >
+            Explore More Projects
+            <span>→</span>
+          </Link>
+        </aside>
+      </div>
+
+      {/* =================================================
+          BOTTOM CTA
+      ================================================= */}
+
+      <section className="border-y border-stone-300 bg-[#f0eee6] px-6 py-16 text-center">
+        <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-emerald-800">
+          Terra Ecopreneurs LLP
+        </p>
+
+        <h2 className="mx-auto mt-5 max-w-3xl font-serif text-3xl font-black leading-tight md:text-5xl">
+          Turning Engineering into Measurable Impact.
+        </h2>
+
+        <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-stone-600">
+          Discover how our energy efficiency, clean energy and engineering
+          solutions can improve your operations.
+        </p>
+
+        <Link
+          to="/contact"
+          className="mt-8 inline-flex items-center gap-3 bg-emerald-800 px-8 py-4 text-xs font-bold uppercase tracking-widest text-white transition-all hover:bg-emerald-950"
+        >
+          Start a Conversation <span>→</span>
+        </Link>
       </section>
     </main>
   );

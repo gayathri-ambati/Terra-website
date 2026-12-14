@@ -279,6 +279,7 @@ import EsgConsultingPage       from './pages/Services/sg-consulting';
 import { ClientStoriesPage } from './pages/ClientStories';
 import CaseStudies from './pages/CaseStudies';
 import CaseStudyDetail from './pages/CaseStudyDetail';
+import CaseStudyDetailPage from './pages/CaseStudyDetail';
 /* ───────────────────────────────────────────────────── */
 
 function Shell() {
@@ -344,7 +345,7 @@ function Shell() {
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsAndConditions />} />
           <Route path="/case-study" element={<CaseStudies />} />
-          <Route path="/case-studies/:slug"element={<CaseStudyDetail />} />
+          <Route path="/case-studies/:slug"element={<CaseStudyDetailPage />} />
           <Route path="/client-stories" element={<ClientStoriesPage />} />
 
 
