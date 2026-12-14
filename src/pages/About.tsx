@@ -37,7 +37,7 @@ export function AboutPage() {
       {/* <AboutProcessSection /> */}
       
       {/* <ApproachSection /> */}
-      <TeamSection />
+      {/* <TeamSection /> */}
       {/* <ClosingCta
         title={['Partner with us,', 'shape the decade ahead.']}
         cta="Explore collaboration"

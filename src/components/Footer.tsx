@@ -649,25 +649,25 @@ import {
 import logo from "@/assets/logo.avif";
 
 const SOLUTIONS = [
-  { label: "Renewable Energy", to: "/solutions" },
-  { label: "Waste Heat Recovery", to: "/solutions" },
-  { label: "Industrial Heat Pumps", to: "/solutions" },
-  { label: "HVAC Optimization", to: "/solutions" },
-  { label: "Digital & AI (IBMS)", to: "/solutions" },
-  { label: "ESG & ISO 50001", to: "/solutions" },
+  { label: "Renewable Energy", to: "/services/renewable-energy" },
+  { label: "Waste Heat Recovery", to: "/services/waste-heat-recovery" },
+  { label: "Industrial Heat Pumps", to: "/services/industrial-heat-pumps" },
+  { label: "HVAC Optimization", to: "/services/hvac-optimization" },
+  { label: "Digital & AI (IBMS)", to: "/services/smart-digital" },
+  { label: "ESG & ISO 50001", to: "/services/esg-consulting" },
 ];
 
 const INDUSTRIES = [
-  { label: "Automotive & Ancillaries", to: "/industries" },
-  { label: "Pharma & Healthcare", to: "/industries" },
-  { label: "Aerospace", to: "/industries" },
-  { label: "Textiles, Rubber & Tyre", to: "/industries" },
-  { label: "Hospitality", to: "/industries" },
+  { label: "Automotive & Ancillaries", to: "/projects" },
+  { label: "Pharma & Healthcare", to: "/projects" },
+  { label: "Aerospace", to: "/projects" },
+  { label: "Textiles, Rubber & Tyre", to: "/projects" },
+  { label: "Hospitality", to: "/projects" },
 ];
 
 const COMPANY = [
   { label: "About Us", to: "/about" },
-  { label: "Vision & Mission", to: "/vision-mission" },
+  { label: "Vision & Mission", to: "/about" },
   { label: "Contact Us", to: "/contact" },
 ];
 
