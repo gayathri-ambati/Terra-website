@@ -275,6 +275,10 @@ import IndustrialHeatPumpsPage from './pages/Services/industrial-heat-pumps';
 import HvacOptimizationPage    from './pages/Services/hvac-optimization';
 import SmartDigitalPage        from './pages/Services/smart-digital';
 import EsgConsultingPage       from './pages/Services/sg-consulting';
+
+import { ClientStoriesPage } from './pages/ClientStories';
+import CaseStudies from './pages/CaseStudies';
+import CaseStudyDetail from './pages/CaseStudyDetail';
 /* ───────────────────────────────────────────────────── */
 
 function Shell() {
@@ -339,6 +343,10 @@ function Shell() {
           <Route path="/portfolio" element={<TerraEcoPortfolio />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsAndConditions />} />
+          <Route path="/case-study" element={<CaseStudies />} />
+          <Route path="/case-studies/:slug"element={<CaseStudyDetail />} />
+          <Route path="/client-stories" element={<ClientStoriesPage />} />
+
 
           {/* Admin fallback (also handled by isAdmin block above) */}
           <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
