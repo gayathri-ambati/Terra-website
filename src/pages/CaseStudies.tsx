@@ -42,7 +42,7 @@ export default function CaseStudies() {
             Terra Ecopreneurs LLP
           </p>
 
-          <h1 className="font-serif text-4xl font-black leading-tight md:text-6xl">
+          <h1 className="font-serif text-4xl font-black leading-tight md:text-6xl mt-12">
             Proven Results
           </h1>
 
