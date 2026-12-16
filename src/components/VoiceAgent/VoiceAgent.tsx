@@ -1,5 +1,4 @@
-
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import {
   LiveKitRoom,
   RoomAudioRenderer,
@@ -28,12 +27,69 @@ type VoiceTokenResponse = {
   message?: string;
 };
 
+// Backend token TTL is 15 minutes; reuse a prefetched token for 8 minutes max.
+const TOKEN_MAX_AGE_MS = 8 * 60 * 1000;
+
 export default function VoiceAgent() {
   const [open, setOpen] = useState(false);
   const [connecting, setConnecting] = useState(false);
-  const [connection, setConnection] =
-    useState<VoiceConnection | null>(null);
+  const [connection, setConnection] = useState<VoiceConnection | null>(null);
   const [error, setError] = useState("");
+
+  const cacheRef = useRef<{ conn: VoiceConnection; at: number } | null>(null);
+  const inflightRef = useRef<Promise<VoiceConnection> | null>(null);
+
+  const fetchConnection = useCallback(async (): Promise<VoiceConnection> => {
+    const apiUrl = BASE_URL.replace(/\/+$/, "");
+
+    const response = await fetch(`${apiUrl}/api/voice/token`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({}),
+    });
+
+    const data: VoiceTokenResponse = await response.json();
+
+    if (!response.ok || !data.success || !data.token) {
+      throw new Error(
+        data.message || "Unable to start the Terra AI voice session."
+      );
+    }
+
+    const serverUrl = data.serverUrl || data.url;
+
+    if (!serverUrl) {
+      throw new Error("LiveKit server URL is missing.");
+    }
+
+    return {
+      token: data.token,
+      serverUrl,
+      roomName: data.roomName || `terra-${Date.now()}`,
+    };
+  }, []);
+
+  // Warm the token in the background. Errors are ignored here;
+  // pressing Start will retry and show a real error if needed.
+  const prefetchToken = useCallback(() => {
+    const cached = cacheRef.current;
+    if (cached && Date.now() - cached.at < TOKEN_MAX_AGE_MS) return;
+    if (inflightRef.current) return;
+
+    const promise = fetchConnection()
+      .then((conn) => {
+        cacheRef.current = { conn, at: Date.now() };
+        return conn;
+      })
+      .finally(() => {
+        inflightRef.current = null;
+      });
+
+    inflightRef.current = promise;
+    promise.catch(() => {});
+  }, [fetchConnection]);
 
   const startConversation = useCallback(async () => {
     if (connecting) return;
@@ -42,37 +98,20 @@ export default function VoiceAgent() {
       setConnecting(true);
       setError("");
 
-      const apiUrl = (
-        BASE_URL
-      ).replace(/\/+$/, "");
+      let conn: VoiceConnection;
 
-      const response = await fetch(`${apiUrl}/api/voice/token`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({}),
-      });
-
-      const data: VoiceTokenResponse = await response.json();
-
-      if (!response.ok || !data.success || !data.token) {
-        throw new Error(
-          data.message || "Unable to start the Terra AI voice session."
-        );
+      const cached = cacheRef.current;
+      if (cached && Date.now() - cached.at < TOKEN_MAX_AGE_MS) {
+        conn = cached.conn;
+      } else if (inflightRef.current) {
+        conn = await inflightRef.current;
+      } else {
+        conn = await fetchConnection();
       }
 
-      const serverUrl = data.serverUrl || data.url;
-
-      if (!serverUrl) {
-        throw new Error("LiveKit server URL is missing.");
-      }
-
-      setConnection({
-        token: data.token,
-        serverUrl,
-        roomName: data.roomName || `terra-${Date.now()}`,
-      });
+      // One token per session.
+      cacheRef.current = null;
+      setConnection(conn);
     } catch (err) {
       console.error("[TERRA] Voice connection error:", err);
 
@@ -84,7 +123,7 @@ export default function VoiceAgent() {
     } finally {
       setConnecting(false);
     }
-  }, [connecting]);
+  }, [connecting, fetchConnection]);
 
   const closeConversation = useCallback(() => {
     setConnection(null);
@@ -105,9 +144,13 @@ export default function VoiceAgent() {
         <button
           type="button"
           className="terra-ai-launcher"
+          onMouseEnter={prefetchToken}
+          onFocus={prefetchToken}
+          onTouchStart={prefetchToken}
           onClick={() => {
             setOpen(true);
             setError("");
+            prefetchToken();
           }}
           aria-label="Open Terra AI voice assistant"
         >
@@ -115,9 +158,7 @@ export default function VoiceAgent() {
             <Mic size={25} strokeWidth={2.3} />
           </span>
 
-          <span className="terra-ai-launcher-label">
-            Ask Terra AI
-          </span>
+          <span className="terra-ai-launcher-label">Ask Terra AI</span>
         </button>
       )}
 
@@ -165,16 +206,13 @@ export default function VoiceAgent() {
                 <span className="terra-ai-avatar-pulse" />
               </div>
 
-              <span className="terra-ai-eyebrow">
-                TERRA INTELLIGENCE
-              </span>
+              <span className="terra-ai-eyebrow">TERRA INTELLIGENCE</span>
 
               <h2>How can I help you today?</h2>
 
               <p>
-                Talk with Terra AI to explore our solutions,
-                understand our services, discuss partnerships,
-                or book a consultation.
+                Talk with Terra AI to explore our solutions, understand our
+                services, discuss partnerships, or book a consultation.
               </p>
 
               {error && (

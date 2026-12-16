@@ -17,15 +17,16 @@ import { fileURLToPath } from "node:url";
 const AGENT_NAME = "terra-voice-agent";
 const TOPIC = "terra";
 
+const GREETING_TEXT =
+  "Hello! Welcome to Terra Ecopreneurs. I am Terra AI. How can I help you today?";
+
 // ==========================================
 // SEND EVENTS TO FRONTEND
 // ==========================================
 
 async function publishToFrontend(room, data) {
   try {
-    const payload = new TextEncoder().encode(
-      JSON.stringify(data)
-    );
+    const payload = new TextEncoder().encode(JSON.stringify(data));
 
     await room.localParticipant.publishData(payload, {
       reliable: true,
@@ -254,7 +255,6 @@ I am Terra AI. How can I help you today?"
 // ==========================================
 
 export default defineAgent({
-
   // ========================================
   // PREWARM
   // ========================================
@@ -283,17 +283,8 @@ export default defineAgent({
     console.log("[TERRA] Agent starting...");
 
     await ctx.connect();
+
     logStartup("Room connected");
-
-    console.log("[TERRA] Connected to LiveKit room");
-
-    const participant = await ctx.waitForParticipant();
-    logStartup("Participant joined");
-
-    console.log(
-      "[TERRA] Visitor connected:",
-      participant.identity
-    );
 
     // ======================================
     // CURRENT WEBSITE PAGE CONTEXT
@@ -438,6 +429,7 @@ its main headings, sections, features, or all page content.
 
 The frontend scrolls through the real page and sends section text.
 `,
+
       parameters: z.object({}),
 
       execute: async () => {
@@ -486,6 +478,7 @@ The frontend scrolls through the real page and sends section text.
           "type",
           "message",
         ]),
+
         value: z.string(),
       }),
 
@@ -558,10 +551,25 @@ The frontend scrolls through the real page and sends section text.
       }),
     });
 
+    // ======================================
+    // SESSION ERROR LOGGING
+    // ======================================
+
     session.on("error", (event) => {
       console.error(
         "[TERRA] SESSION ERROR:",
         event.error
+      );
+    });
+
+    // ======================================
+    // CONVERSATION ITEM LOGGING
+    // ======================================
+
+    session.on("conversation_item_added", (ev) => {
+      console.log(
+        "[TERRA] Conversation item:",
+        ev.item.role
       );
     });
 
@@ -574,7 +582,29 @@ The frontend scrolls through the real page and sends section text.
 
     logStartup("Agent session started");
 
-    console.log("[TERRA] Voice session started successfully");
+    console.log(
+      "[TERRA] Voice session started successfully"
+    );
+
+    // ======================================
+    // FAST GREETING
+    // Fixed text goes straight to TTS.
+    // ======================================
+
+    logStartup("Starting initial greeting");
+
+    try {
+      session.say(GREETING_TEXT, {
+        allowInterruptions: true,
+      });
+
+      logStartup("Greeting queued");
+    } catch (error) {
+      console.error(
+        "[TERRA] GREETING ERROR:",
+        error
+      );
+    }
 
     // ======================================
     // RUN PAGE TOUR ONE SECTION AT A TIME
@@ -582,7 +612,10 @@ The frontend scrolls through the real page and sends section text.
 
     const runPageTour = async (message) => {
       if (activePageTour) {
-        console.log("[TERRA] A page tour is already running.");
+        console.log(
+          "[TERRA] A page tour is already running."
+        );
+
         return;
       }
 
@@ -661,8 +694,11 @@ Do not explain the sections yet.
               if (settled) return;
 
               settled = true;
+
               clearTimeout(timeout);
+
               tourAckResolver = null;
+
               resolve(value);
             };
 
@@ -758,7 +794,9 @@ Invite them to ask about a particular feature.
           await closing.waitForPlayout();
         }
 
-        console.log("[TERRA] Page tour completed successfully.");
+        console.log(
+          "[TERRA] Page tour completed successfully."
+        );
       } catch (error) {
         console.error(
           "[TERRA] Page tour failed:",
@@ -776,7 +814,12 @@ Invite them to ask about a particular feature.
 
     ctx.room.on(
       "dataReceived",
-      async (payload, remoteParticipant, kind, topic) => {
+      async (
+        payload,
+        remoteParticipant,
+        kind,
+        topic
+      ) => {
         if (topic !== "terra-ui") return;
 
         try {
@@ -905,6 +948,7 @@ Invite them to ask about a particular feature.
 
             if (received >= incomingTour.total) {
               const completedTour = incomingTour;
+
               incomingTour = null;
 
               currentPageContext = {
@@ -946,6 +990,7 @@ Invite them to ask about a particular feature.
 
           // --------------------------------
           // MANUAL TEXT CHAT MESSAGE
+          // FALLBACK ONLY
           // --------------------------------
 
           if (message.type === "text_message") {
@@ -961,18 +1006,14 @@ Invite them to ask about a particular feature.
               text
             );
 
+            // Interrupt existing speech before responding.
+            session.interrupt();
+
+            // IMPORTANT:
+            // Add the text as an actual user input,
+            // not as instructions describing a message.
             await session.generateReply({
-              instructions: `
-The visitor sent this message through the website's manual text chat:
-
-${JSON.stringify(text)}
-
-Treat this as the visitor's latest question or request.
-Respond directly and naturally, just as you would to a spoken question.
-Use the existing website tools when appropriate, including page context,
-page tours, navigation, and the contact enquiry workflow.
-Do not say that you received a text message. Answer the visitor normally.
-`,
+              userInput: text,
             });
 
             return;
@@ -1059,10 +1100,9 @@ Do not claim success.
 
     // ======================================
     // REQUEST INITIAL PAGE CONTEXT
+    // Sent AFTER greeting is queued.
     // ======================================
 
-    // Do not delay the first greeting while waiting
-    // for the frontend page-context response.
     void publishToFrontend(ctx.room, {
       type: "request_page_context",
     }).catch((error) => {
@@ -1071,33 +1111,6 @@ Do not claim success.
         error
       );
     });
-
-    // ======================================
-    // INITIAL GREETING
-    // ======================================
-
-    console.log("[TERRA] Generating initial greeting...");
-    logStartup("Starting initial greeting");
-
-    try {
-      await session.generateReply({
-        instructions: `
-Speak this exact greeting:
-
-Hello! Welcome to Terra Ecopreneurs.
-I am Terra AI. How can I help you today?
-`,
-      });
-
-      logStartup("Initial greeting generation completed");
-
-      console.log("[TERRA] Initial greeting generated");
-    } catch (error) {
-      console.error(
-        "[TERRA] GREETING ERROR:",
-        error
-      );
-    }
   },
 });
 
@@ -1109,8 +1122,13 @@ cli.runApp(
   new ServerOptions({
     agent: fileURLToPath(import.meta.url),
     agentName: AGENT_NAME,
+
     initializeProcessTimeout: 120_000,
-    numIdleProcesses: 0,
+
+    // Warm workers: VAD is preloaded before visitors arrive.
+    numIdleProcesses:
+      process.env.NODE_ENV === "production" ? 3 : 1,
+
     maxRetry: 10,
   })
 );
