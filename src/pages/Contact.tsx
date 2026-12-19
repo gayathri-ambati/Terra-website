@@ -701,8 +701,6 @@
 // }
 
 
-
-
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2, ChevronDown, Mail, MapPin, Phone, X } from 'lucide-react';
@@ -753,6 +751,20 @@ interface VoiceFillEvent extends CustomEvent {
 
 interface VoiceSubmitEvent extends Event {}
 
+const PHONE_MAX_DIGITS = 10;
+
+// Keeps digits only, drops a pasted +91 / 91 / 0 prefix, and caps at 10 digits
+function sanitizePhone(raw: string): string {
+  let digits = raw.replace(/\D/g, '');
+
+  if (digits.length > PHONE_MAX_DIGITS) {
+    if (digits.startsWith('91') && digits.length === 12) digits = digits.slice(2);
+    else if (digits.startsWith('0') && digits.length === 11) digits = digits.slice(1);
+  }
+
+  return digits.slice(0, PHONE_MAX_DIGITS);
+}
+
 function notifyVoiceAgent(success: boolean, message: string) {
   window.dispatchEvent(
     new CustomEvent('terra-contact-result', {
@@ -790,7 +802,8 @@ export function ContactPage() {
 
   const set = (field: FormField) =>
     (e: { target: { value: string } }) => {
-      const value = e.target.value;
+      const value =
+        field === 'phone' ? sanitizePhone(e.target.value) : e.target.value;
 
       setForm((current) => ({ ...current, [field]: value }));
 
@@ -803,6 +816,28 @@ export function ContactPage() {
       });
     };
 
+  // Shows the red border / message as soon as the user leaves email or phone
+  const handleBlur = (field: 'email' | 'phone') => () => {
+    const value = form[field].trim();
+    let message = '';
+
+    if (value) {
+      if (field === 'email' && !/^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(value)) {
+        message = 'Please enter a valid Gmail address (e.g. name@gmail.com).';
+      }
+      if (field === 'phone' && !/^\d{10}$/.test(value)) {
+        message = 'Phone number must be exactly 10 digits.';
+      }
+    }
+
+    setErrors((current) => {
+      const next = { ...current };
+      if (message) next[field] = message;
+      else delete next[field];
+      return next;
+    });
+  };
+
   const validate = useCallback((currentForm: FormState): boolean => {
     const next: Partial<Record<FormField, string>> = {};
 
@@ -810,15 +845,12 @@ export function ContactPage() {
       next.name = 'Please tell us your name.';
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(currentForm.email.trim())) {
-      next.email = 'Please enter a valid email address.';
+    if (!/^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(currentForm.email.trim())) {
+      next.email = 'Please enter a valid Gmail address (e.g. name@gmail.com).';
     }
 
-    if (
-      currentForm.phone &&
-      !/^[+\d][\d\s-]{6,}$/.test(currentForm.phone.trim())
-    ) {
-      next.phone = 'Please enter a valid phone number.';
+    if (currentForm.phone && !/^\d{10}$/.test(currentForm.phone.trim())) {
+      next.phone = 'Phone number must be exactly 10 digits.';
     }
 
     if (!currentForm.message.trim()) {
@@ -923,7 +955,7 @@ export function ContactPage() {
 
       setForm((current) => ({
         ...current,
-        [targetField]: value,
+        [targetField]: targetField === 'phone' ? sanitizePhone(value) : value,
       }));
 
       setErrors((current) => {
@@ -1171,9 +1203,10 @@ export function ContactPage() {
                       <input
                         value={form.email}
                         onChange={set('email')}
+                        onBlur={handleBlur('email')}
                         type="email"
                         className={inputCls(!!errors.email)}
-                        placeholder="you@company.com"
+                        placeholder="yourname@gmail.com"
                         autoComplete="email"
                       />
                     </Field>
@@ -1182,9 +1215,13 @@ export function ContactPage() {
                       <input
                         value={form.phone}
                         onChange={set('phone')}
+                        onBlur={handleBlur('phone')}
                         className={inputCls(!!errors.phone)}
-                        placeholder="+91 …"
+                        placeholder="10-digit mobile number"
                         autoComplete="tel"
+                        type="tel"
+                        inputMode="numeric"
+                        maxLength={15}
                       />
                     </Field>
 
