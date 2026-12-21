@@ -56,7 +56,7 @@ export function PerformanceImpact() {
 
             <div className="mt-10">
               <img
-                src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85"
+                src="https://i.pinimg.com/1200x/17/7d/dd/177dddf7565d843d34f37ef709dc5343.jpg"
                 alt="Industrial energy engineering"
                 className="h-[300px] w-full object-cover"
               />

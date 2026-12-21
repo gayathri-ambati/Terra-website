@@ -1,75 +1,47 @@
+import { Cpu, Flame, Globe, Sun, Thermometer, Wind } from "lucide-react";
+
 export const solutions = [
   {
     number: "01",
-    slug: "energy-efficiency",
-    title: "Energy Efficiency",
-    description:
-      "Optimize industrial energy consumption through intelligent heating, cooling, pumping and heat recovery systems.",
-    image:
-      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=85",
+    title: "Renewable Energy",
+    description: "Solar and wind power systems that cut energy costs and emissions.",
+    image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80",
+    icon: Sun,
   },
   {
     number: "02",
-    slug: "integrated-building-management",
-    title: "Integrated Building Management",
-    description:
-      "Intelligent building systems designed to monitor, manage and optimize operational performance.",
-    image:
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85",
+    title: "Waste Heat Recovery",
+    description: "Capture and reuse process heat that would otherwise be lost.",
+    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
+    icon: Flame,
   },
   {
     number: "03",
-    slug: "digital-solutions-automation",
-    title: "Digital Solutions & Automation",
-    description:
-      "Digital transformation and industrial automation solutions built around Industry 4.0.",
-    image:
-      "https://i.pinimg.com/736x/75/5b/f4/755bf41ac03c7ccb44783e88bf5861af.jpg",
+    title: "Industrial Heat Pumps",
+    description: "Efficient electric heating and cooling for industrial processes.",
+    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
+    icon: Thermometer,
   },
   {
     number: "04",
-    slug: "pre-fabricated-structures",
-    title: "Pre-fabricated Structures",
-    description:
-      "Customized MS and SS structures for industrial facilities, equipment and infrastructure.",
-    image:
-      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=85",
+    title: "HVAC Optimization",
+    description: "Lower HVAC energy use without compromising comfort.",
+    image: "https://i.pinimg.com/1200x/f3/53/2c/f3532c9175433dd1aad5e98e53948d81.jpg",
+    icon: Wind,
   },
   {
     number: "05",
-    slug: "press-components",
-    title: "Press Components",
-    description:
-      "Customized steel metal press components designed for industrial applications.",
-    image:
-      "https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1400&q=85",
+    title: "Digital & AI",
+    description: "Monitoring, automation and AI to find and fix energy waste.",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
+    icon: Cpu,
   },
   {
     number: "06",
-    slug: "solar-wind-power",
-    title: "Solar & Wind Power",
-    description:
-      "Renewable energy solutions through multi-megawatt supply and rooftop solar projects.",
-    image:
-      "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=85",
-  },
-  {
-    number: "07",
-    slug: "energy-audits",
-    title: "Energy Audits",
-    description:
-      "Specific and comprehensive energy audits for industrial and commercial facilities.",
-    image:
-      "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1400&q=85",
-  },
-  {
-    number: "08",
-    slug: "sustainability-management",
-    title: "Sustainability Management",
-    description:
-      "Carbon footprint, ISO 50001 and environment and social impact assessment services.",
-    image:
-      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1400&q=85",
+    title: "ESG Consulting",
+    description: "Reporting, targets and roadmaps for your sustainability goals.",
+    image: "https://i.pinimg.com/736x/d1/a5/8e/d1a58ef3313c3d25c23174feaaedc561.jpg",
+    icon: Globe,
   },
 ];
 
@@ -80,7 +52,7 @@ export const technologies = [
     description:
       "Heat pump technology can replace conventional electrical heating and support industrial process heating, water heating and integrated heating and cooling applications.",
     image:
-      "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1600&q=85",
+      "https://i.pinimg.com/736x/46/9f/51/469f51866c04e2db3e2b7d4ba3668174.jpg",
     saving: "40–60%",
     roi: "1.5–2 years",
   },
@@ -332,7 +304,7 @@ export const projects = [
     title: "JaP – Air Compressor HRU",
     category: "Heat Recovery",
     image:
-      "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85",
+      "https://i.pinimg.com/1200x/15/f8/71/15f871e83b13b9af052590e04160fcc7.jpg",
   },
   {
     title: "Biocon – Water Source Heat Pump",

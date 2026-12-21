@@ -40,8 +40,8 @@ const CONTACT_ITEMS = [
   },
   {
     icon: Phone,
-    label: "+91-XXXXXXXXXX",
-    href: "tel:+91XXXXXXXXXX",
+    label: "+91 9900108813",
+    href: "tel:+91 9900108813",
   },
 ];
 

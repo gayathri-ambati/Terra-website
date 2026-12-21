@@ -24,7 +24,7 @@ const stages = [
     description:
       "Reuse recovered thermal energy in industrial process heating applications.",
     image:
-      "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85",
+      "https://i.pinimg.com/1200x/07/ce/c6/07cec611a502aef6afca4103634b4f94.jpg",
   },
 ];
 

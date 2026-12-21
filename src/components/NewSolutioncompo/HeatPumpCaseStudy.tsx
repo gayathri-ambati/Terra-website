@@ -26,7 +26,7 @@ export function HeatPumpCaseStudy() {
           >
             <div className="relative overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1600&q=85"
+                src="https://i.pinimg.com/736x/e0/10/e3/e010e30506c45a0c4e436665b9a1b453.jpg"
                 alt="Industrial heat pump installation"
                 className="h-[350px] w-full object-cover sm:h-[500px]"
               />
