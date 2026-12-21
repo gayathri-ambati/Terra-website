@@ -7,6 +7,7 @@ export const solutions = [
     description: "Solar and wind power systems that cut energy costs and emissions.",
     image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80",
     icon: Sun,
+    href: "/solutions/renewable-energy",
   },
   {
     number: "02",
@@ -14,6 +15,7 @@ export const solutions = [
     description: "Capture and reuse process heat that would otherwise be lost.",
     image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
     icon: Flame,
+    href: "/solutions/waste-heat-recovery",
   },
   {
     number: "03",
@@ -21,6 +23,7 @@ export const solutions = [
     description: "Efficient electric heating and cooling for industrial processes.",
     image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
     icon: Thermometer,
+    href: "/solutions/industrial-heat-pumps",
   },
   {
     number: "04",
@@ -28,6 +31,7 @@ export const solutions = [
     description: "Lower HVAC energy use without compromising comfort.",
     image: "https://i.pinimg.com/1200x/f3/53/2c/f3532c9175433dd1aad5e98e53948d81.jpg",
     icon: Wind,
+    href: "/solutions/hvac-optimization",
   },
   {
     number: "05",
@@ -35,6 +39,7 @@ export const solutions = [
     description: "Monitoring, automation and AI to find and fix energy waste.",
     image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
     icon: Cpu,
+    href: "/solutions/digital-ai",
   },
   {
     number: "06",
@@ -42,6 +47,7 @@ export const solutions = [
     description: "Reporting, targets and roadmaps for your sustainability goals.",
     image: "https://i.pinimg.com/736x/d1/a5/8e/d1a58ef3313c3d25c23174feaaedc561.jpg",
     icon: Globe,
+    href: "/solutions/esg-consulting",
   },
 ];
 

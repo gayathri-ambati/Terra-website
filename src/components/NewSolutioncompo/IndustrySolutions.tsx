@@ -209,16 +209,7 @@ export function IndustrySolutions() {
                   ))}
                 </div>
 
-                <a
-                  href="#contact"
-                  className="group mt-10 inline-flex w-fit items-center gap-5 bg-[#18372A] px-7 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-[#356548]"
-                >
-                  Discuss Your Industry
-                  <ArrowUpRight
-                    size={18}
-                    className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                  />
-                </a>
+                
 
               </motion.div>
             </AnimatePresence>

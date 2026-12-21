@@ -21,19 +21,20 @@ export default function Solutions() {
 
       <EnergyTechnologySection />
 
-      <EngineeringProcess />
-
       <IndustrySolutions />
-
-      <ProjectShowcase />
-
-      <CompressorHeatRecovery />
 
       <PerformanceImpact />
 
-      <OtherSolutions />
+      {/* <EngineeringProcess /> */}
 
-      <SolutionsCTA />
+      {/* <ProjectShowcase /> */}
+
+      {/* <CompressorHeatRecovery /> */}
+
+      {/* <OtherSolutions /> */}
+
+      {/* <SolutionsCTA /> */}
+
     </main>
   );
 }

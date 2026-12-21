@@ -402,11 +402,12 @@ export function HomePage() {
     <main>
       {/* <TerraCinematicHero /> */}
       <Hero />
+      <BrandIntro />
       <TrustBar />
       {/* <ValueProposition /> */}
       {/* <TerraOrbitalHero /> */}
       {/* <TerraOrbitalSolutionsHero /> */}
-      <BrandIntro />
+     
       {/* <TerraCinematicHero /> */}
       <ImpactStats />
       {/* <Story /> */}

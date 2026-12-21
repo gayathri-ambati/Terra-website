@@ -21,7 +21,7 @@ export function SolutionsHero() {
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-7 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#B4D5B4]"
+            className="mb-7 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#B4D5B4] mt-6"
           >
             <span className="h-px w-12 bg-[#B4D5B4]" />
             Terra Ecopreneurs
@@ -70,7 +70,7 @@ export function SolutionsHero() {
             </a>
 
             <a
-              href="#contact"
+              href="/contact"
               className="inline-flex items-center gap-3 border border-white/30 px-7 py-4 text-sm font-semibold transition hover:bg-white hover:text-[#10251B]"
             >
               Discuss Your Project

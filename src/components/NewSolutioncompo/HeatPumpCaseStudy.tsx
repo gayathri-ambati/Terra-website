@@ -95,7 +95,7 @@ export function HeatPumpCaseStudy() {
             </div>
 
             <a
-              href="#contact"
+              href="/services/industrial-heat-pumps"
               className="mt-10 inline-flex items-center gap-3 bg-[#18372A] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#2E6043]"
             >
               Explore Heat Pump Solutions
