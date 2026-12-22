@@ -6,13 +6,13 @@ export interface Stat {
 }
 
 export const company = {
-  name: 'Terraecopreneurs LLP',
+  name: 'Terra Eco',
   tagline: 'Engineering India’s Net-Zero Industrial Future.',
   heroHeadline: ['Engineering India’s', 'Net-Zero', 'Industrial Future.'],
   heroSupport:
     'From captive and group captive renewables to waste heat recovery, smart HVAC retrofits, AI-driven IBMS and ISO 50001 consulting—we help Indian enterprises slash energy intensity and carbon emissions without compromising uptime.',
   intro:
-    'Bengaluru-based Terraecopreneurs LLP is an end-to-end industrial decarbonization partner. We optimize thermal, HVAC and process utilities, digitize operations with AI and IBMS, and transition remaining loads to cost-effective renewable energy—backed by ISO 50001 and ESG frameworks.',
+    'Bengaluru-based Terra Eco is an end-to-end industrial decarbonization partner. We optimize thermal, HVAC and process utilities, digitize operations with AI and IBMS, and transition remaining loads to cost-effective renewable energy—backed by ISO 50001 and ESG frameworks.',
   vision:
     'To accelerate India’s net-zero transition through intelligent renewable energy and efficiency solutions that power sustainable, inclusive growth across industries and communities.',
   mission:

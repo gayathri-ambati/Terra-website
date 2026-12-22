@@ -78,7 +78,7 @@ export function ClientStoriesPage() {
 
             <p className="mt-8 max-w-md text-[15px] leading-relaxed text-black/70">
               How our clients are cutting energy costs and emissions with
-              Terraecopreneurs LLP. Real results from manufacturing,
+              Terra Eco. Real results from manufacturing,
               textiles and commercial buildings.
             </p>
           </div>

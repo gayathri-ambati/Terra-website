@@ -15,19 +15,19 @@ export default function Solutions() {
     <main className="overflow-hidden">
       <SolutionsHero />
 
-      <HeatPumpCaseStudy />
+      {/* <HeatPumpCaseStudy /> */}
 
       <SolutionsOverview />
 
-      <EnergyTechnologySection />
-
       <IndustrySolutions />
 
-      <PerformanceImpact />
+      {/* <PerformanceImpact /> */}
 
       {/* <EngineeringProcess /> */}
 
       {/* <ProjectShowcase /> */}
+
+      {/* <EnergyTechnologySection /> */}
 
       {/* <CompressorHeatRecovery /> */}
 

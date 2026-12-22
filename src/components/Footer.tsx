@@ -102,12 +102,12 @@
 //             >
 //               <img
 //                 src={logo}
-//                 alt="Terra Ecopreneurs"
+//                 alt="Terra Eco"
 //                 className="h-24 w-auto object-contain sm:h-28"
 //               />
 //             </Link>
 //             <p className="mt-4 max-w-sm font-body text-[15px] leading-7 text-[#21372C]/85">
-//               Terra Ecopreneurs drives sustainable innovation through
+//               Terra Eco drives sustainable innovation through
 //               engineering, clean energy, and smart solutions for a greener
 //               tomorrow.
 //             </p>
@@ -270,7 +270,7 @@
 
 //         <div className="mt-20 flex flex-col gap-4 border-t border-white/40 pt-5 text-xs text-white/85 sm:mt-24 md:flex-row md:items-center md:justify-between">
 //           <span>
-//             © {new Date().getFullYear()} Terra Ecopreneurs. All rights reserved.
+//             © {new Date().getFullYear()} Terra Eco. All rights reserved.
 //           </span>
 //           <div className="flex flex-wrap items-center gap-3">
 //             <Link
@@ -416,12 +416,12 @@
 //             >
 //               <img
 //                 src={logo}
-//                 alt="Terra Ecopreneurs"
+//                 alt="Terra Eco"
 //                 className="h-24 w-auto object-contain sm:h-28"
 //               />
 //             </Link>
 //             <p className="mt-4 max-w-sm font-body text-[15px] leading-7 text-[#21372C]/85">
-//               Terra Ecopreneurs drives sustainable innovation through
+//               Terra Eco drives sustainable innovation through
 //               engineering, clean energy, and smart solutions for a greener
 //               tomorrow.
 //             </p>
@@ -590,7 +590,7 @@
 
 //         <div className="mt-20 flex flex-col gap-4 border-t border-white/40 pt-5 text-xs text-white/85 sm:mt-24 md:flex-row md:items-center md:justify-between">
 //           <span>
-//             © {new Date().getFullYear()} Terra Ecopreneurs. All rights reserved.
+//             © {new Date().getFullYear()} Terra Eco. All rights reserved.
 //           </span>
 //           <div className="flex flex-wrap items-center gap-3">
 //             <Link
@@ -750,7 +750,7 @@ export function Footer() {
             >
               <img
                 src={logo}
-                alt="Terra Ecopreneurs LLP"
+                alt="Terra Eco LLP"
                 className="h-24 w-auto object-contain sm:h-28"
               />
             </Link>
@@ -905,7 +905,7 @@ export function Footer() {
 
         <div className="mt-20 flex flex-col gap-4 border-t border-white/40 pt-5 text-xs text-white/85 sm:mt-24 md:flex-row md:items-center md:justify-between">
           <span>
-            © {new Date().getFullYear()} Terra Ecopreneurs LLP. All rights
+            © {new Date().getFullYear()} Terra Eco LLP. All rights
             reserved.
           </span>
           <div className="flex flex-wrap items-center gap-3">

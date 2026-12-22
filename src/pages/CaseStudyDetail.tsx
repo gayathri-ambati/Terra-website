@@ -58,7 +58,7 @@ const CONTENT: Record<string, CaseContent> = {
     deck: "How Bosch's Bidadi plant replaced 32 belt-driven centrifugal blowers with energy-efficient EC Plus fans — cutting fan energy use by 61% and unlocking ~912,400 kWh in annual savings.",
 
     byline:
-      "Terra Ecopreneurs LLP, Bangalore · Project: Bosch Bidadi Plant – Hangar H101 · Commissioned: August 2021",
+      "Terra Eco LLP, Bangalore · Project: Bosch Bidadi Plant – Hangar H101 · Commissioned: August 2021",
 
     tag: "HVAC Retrofit • EC Plus Fans",
 
@@ -199,7 +199,7 @@ const CONTENT: Record<string, CaseContent> = {
 
     closingQuote: {
       text: "Around 61% energy saving achieved over old centrifugal fans — a total saving of 78.58 kW, with a simple ROI of around 2 years.",
-      attribution: "Terra Ecopreneurs M&V Report, H101",
+      attribution: "Terra Eco M&V Report, H101",
     },
   },
 
@@ -213,7 +213,7 @@ const CONTENT: Record<string, CaseContent> = {
     deck: "A 2025 retrofit at Bosch Bidadi's Hangar 102 delivered verified energy savings of up to 85% per AHU — and earned a formal Appreciation Letter from Bosch Limited.",
 
     byline:
-      "Terra Ecopreneurs LLP, Bangalore · Project: Bosch Bidadi Plant – Hangar H102 · PO Ref: PO/BOSCH/001/25-26 (30 May 2025) · Handed over: October 2025",
+      "Terra Eco LLP, Bangalore · Project: Bosch Bidadi Plant – Hangar H102 · PO Ref: PO/BOSCH/001/25-26 (30 May 2025) · Handed over: October 2025",
 
     tag: "HVAC Retrofit • EC Plus Fans",
 
@@ -313,7 +313,7 @@ const CONTENT: Record<string, CaseContent> = {
           "Quality installation — high standards maintained throughout",
           "Measurable value — noticeable reduction in facility energy consumption",
           "Sustainability alignment — supports Bosch's environmental goals",
-          "Partnership — Bosch names Terra Ecopreneurs 'a valued partner'",
+          "Partnership — Bosch names Terra Eco 'a valued partner'",
         ],
       },
     ],
@@ -330,13 +330,13 @@ const CONTENT: Record<string, CaseContent> = {
         "Recognition and Appreciation for the Successful Execution of Energy Efficient EC Plus Fan Replacement Project at Bidadi Plant – Hangar H102",
 
       body: [
-        "We would like to express our sincere appreciation and gratitude to Terra Ecopreneurs Pvt. Ltd. for the outstanding service, technical expertise, and professionalism demonstrated during the energy efficiency upgrade project at our Bidadi Plant.",
+        "We would like to express our sincere appreciation and gratitude to Terra Eco Pvt. Ltd. for the outstanding service, technical expertise, and professionalism demonstrated during the energy efficiency upgrade project at our Bidadi Plant.",
 
-        "Throughout the project, the Terra Ecopreneurs team displayed exceptional commitment to quality, timely execution, and seamless coordination. Their ability to minimize operational downtime, adhere to project schedules, and maintain high installation standards ensured a smooth and successful transition.",
+        "Throughout the project, the Terra Eco team displayed exceptional commitment to quality, timely execution, and seamless coordination. Their ability to minimize operational downtime, adhere to project schedules, and maintain high installation standards ensured a smooth and successful transition.",
 
         "We particularly appreciate the team's proactive communication, technical competence, and dedication to deliver measurable and lasting value. The project has already resulted in a noticeable reduction in our facility's energy consumption while supporting our broader environmental and sustainability goals.",
 
-        "We consider Terra Ecopreneurs a valued partner and would like to commend the entire team for their excellent work. We look forward to collaborating on future energy efficiency and sustainability initiatives.",
+        "We consider Terra Eco a valued partner and would like to commend the entire team for their excellent work. We look forward to collaborating on future energy efficiency and sustainability initiatives.",
       ],
 
       signatory: "Lingaraju K Y, Bosch Limited",
@@ -534,8 +534,8 @@ export default function CaseStudyDetail() {
 
   useEffect(() => {
     document.title = content
-      ? `${content.headline} | Terra Ecopreneurs Case Studies`
-      : "Case Study Not Found | Terra Ecopreneurs";
+      ? `${content.headline} | Terra Eco Case Studies`
+      : "Case Study Not Found | Terra Eco";
 
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [slug, content]);
@@ -545,7 +545,7 @@ export default function CaseStudyDetail() {
       <main className="flex min-h-screen items-center justify-center bg-[#faf8f3] px-6 text-center">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-700">
-            Terra Ecopreneurs LLP
+            Terra Eco LLP
           </p>
 
           <h1 className="mt-4 font-serif text-4xl font-black text-stone-900">
@@ -583,7 +583,7 @@ export default function CaseStudyDetail() {
           </Link>
 
           <span className="hidden text-[10px] uppercase tracking-[0.2em] text-stone-500 sm:block">
-            Terra Ecopreneurs LLP
+            Terra Eco LLP
           </span>
         </div>
       </nav>
@@ -595,7 +595,7 @@ export default function CaseStudyDetail() {
       <header className="mx-auto max-w-6xl px-6 pt-12 md:pt-16">
         <div className="border-b-4 border-t-4 border-double border-stone-800 py-7 text-center">
           <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-emerald-800">
-            Terra Ecopreneurs LLP
+            Terra Eco LLP
           </p>
 
           <p className="mt-3 font-serif text-3xl font-black tracking-tight md:text-5xl">
@@ -644,7 +644,7 @@ export default function CaseStudyDetail() {
 
           <figcaption className="mt-3 flex items-center justify-between border-b border-stone-300 pb-3 text-[10px] uppercase tracking-widest text-stone-500">
             <span>Project Documentation</span>
-            <span>Terra Ecopreneurs</span>
+            <span>Terra Eco</span>
           </figcaption>
         </figure>
       </section>
@@ -811,7 +811,7 @@ export default function CaseStudyDetail() {
 
       <section className="border-y border-stone-300 bg-[#f0eee6] px-6 py-16 text-center">
         <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-emerald-800">
-          Terra Ecopreneurs LLP
+          Terra Eco LLP
         </p>
 
         <h2 className="mx-auto mt-5 max-w-3xl font-serif text-3xl font-black leading-tight md:text-5xl">

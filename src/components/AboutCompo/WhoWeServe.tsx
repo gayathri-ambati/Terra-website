@@ -1,7 +1,5 @@
-
 import { useState } from "react";
 import {
-  ArrowUpRight,
   MapPin,
   CarFront,
   HeartPulse,
@@ -250,14 +248,8 @@ export default function WhoWeServe() {
                       </div>
                     </div>
 
-                    <ArrowUpRight
-                      size={21}
-                      className={`shrink-0 transition-all duration-300 ${
-                        isActive
-                          ? "text-[#78A943]"
-                          : "text-[#B0BCAF] group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#78A943]"
-                      }`}
-                    />
+                    {/* Right-side ArrowUpRight removed */}
+
                   </div>
                 </div>
               );
@@ -265,30 +257,7 @@ export default function WhoWeServe() {
           </div>
         </div>
 
-        {/* Bottom CTA */}
-        <div className="mt-20 flex flex-col justify-between gap-7 border-t border-[#D8E3D1] pt-9 sm:flex-row sm:items-center">
-
-          <div>
-            <p className="text-xl font-semibold text-[#193D2B]">
-              One partner. Multiple industries. Lasting impact.
-            </p>
-            <p className="mt-2 text-sm text-[#718174]">
-              Let's build a more energy-efficient and sustainable future.
-            </p>
-          </div>
-
-          <a
-            href="/contact"
-            className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#244D34] px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#6F9D40] hover:shadow-lg hover:shadow-[#6F9D40]/20"
-          >
-            Talk to Our Experts
-            <ArrowRight
-              size={17}
-              className="transition-transform group-hover:translate-x-1"
-            />
-          </a>
-        </div>
-
+    
       </div>
     </section>
   );

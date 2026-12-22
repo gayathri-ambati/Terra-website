@@ -84,7 +84,7 @@ export default function WasteHeatRecoveryPage() {
         <p className="mt-4 max-w-4xl text-lg leading-relaxed text-slate-700">
           In energy-intensive manufacturing, up to 30%–50% of input thermal
           energy escapes through exhaust gases, cooling jackets, and radiation.
-          Terraecopreneurs LLP designs custom Waste Heat Recovery (WHR) systems
+          Terra Eco designs custom Waste Heat Recovery (WHR) systems
           that trap this wasted heat and feed it straight back into your
           process—delivering one of the fastest paybacks in industrial energy
           efficiency.

@@ -190,7 +190,7 @@ export default function DigitalAutomationPage() {
         <div className="relative z-10 mx-auto max-w-5xl">
 
           <span className="mb-7 inline-flex rounded-full border border-white/30 px-5 py-2 text-xs tracking-[0.25em] text-white/90">
-            TERRA ECOPRENEURS / 03
+            Terra Eco / 03
           </span>
 
           <h1 className="text-5xl font-medium leading-[1.08] tracking-tight md:text-7xl lg:text-8xl">

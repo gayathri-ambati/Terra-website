@@ -30,7 +30,7 @@ const PILLARS = [
     icon: MapPin,
     title: "Bengaluru & Pan-India",
     description:
-      "Serving Karnataka’s industrial hubs and enterprises across India",
+      "Serving Karnataka's industrial hubs and enterprises across India",
   },
 ];
 
@@ -64,7 +64,7 @@ export function TrustBar() {
             style={{ color: GREEN }}
           >
             <span className="h-px w-6" style={{ backgroundColor: GREEN }} />
-            Why Terraecopreneurs
+            Why Terra Eco
             <span className="h-px w-6" style={{ backgroundColor: GREEN }} />
           </p>
           <h2 className="mt-4 font-heading text-2xl font-bold text-charcoal sm:text-3xl lg:text-4xl">
@@ -79,56 +79,38 @@ export function TrustBar() {
             return (
               <div
                 key={pillar.id}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-forest-800/10 bg-[#FAFCF7] p-6 shadow-[0_2px_10px_rgba(27,67,50,0.03)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#7ED957] hover:shadow-[0_20px_50px_-15px_rgba(126,217,87,0.45)] sm:p-7 lg:p-8"
+                className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-forest-800/10 bg-[#FAFCF7] p-6 shadow-[0_2px_10px_rgba(27,67,50,0.03)] sm:p-7 lg:p-8"
               >
-                {/* FULL CARD GREEN BACKGROUND FILL ON HOVER */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 -z-0 origin-bottom scale-y-0 bg-gradient-to-br from-[#1c6b2d] via-[#114d1e] to-[#06280f] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:scale-y-100"
-                />
-
-                {/* Subtle bright green top-right radial glow (comes in on hover) */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100"
-                  style={{
-                    backgroundImage:
-                      "radial-gradient(circle at 100% 0%, rgba(126,217,87,0.25) 0%, transparent 60%)",
-                  }}
-                />
-
                 {/* Top accent line */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 top-0 z-10 h-[3px] scale-x-0 rounded-t-3xl transition-transform duration-500 ease-out group-hover:scale-x-100"
+                  className="absolute inset-x-0 top-0 z-10 h-[3px] rounded-t-3xl"
                   style={{
                     backgroundImage: `linear-gradient(90deg, transparent, ${GREEN_SOFT}, transparent)`,
                   }}
                 />
 
-                {/* Content (z-indexed above the background fill) */}
-                <div className="relative z-10 flex flex-col justify-between h-full">
+                <div className="relative z-10 flex h-full flex-col justify-between">
                   {/* Header row: Icon + Number */}
                   <div className="flex items-center justify-between">
-                    <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D5E6B8] bg-white text-forest-700 shadow-sm transition-all duration-500 group-hover:border-[#7ED957]/60 group-hover:bg-[#062f15] group-hover:shadow-[0_0_30px_rgba(126,217,87,0.5)]">
+                    <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D5E6B8] bg-white text-forest-700 shadow-sm">
                       <Icon
                         size={24}
                         style={{ color: GREEN }}
                         strokeWidth={1.6}
-                        className="transition-all duration-500 group-hover:text-white group-hover:scale-110"
                       />
                     </div>
-                    <span className="font-heading text-sm font-semibold tracking-[0.1em] text-forest-800/20 transition-colors duration-500 group-hover:text-white/40">
+                    <span className="font-heading text-sm font-semibold tracking-[0.1em] text-forest-800/20">
                       /{pillar.id}
                     </span>
                   </div>
 
                   {/* Text content */}
                   <div className="mt-8">
-                    <h3 className="font-heading text-lg font-bold text-charcoal transition-colors duration-500 group-hover:text-white sm:text-xl">
+                    <h3 className="font-heading text-lg font-bold text-charcoal sm:text-xl">
                       {pillar.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-charcoal/60 transition-colors duration-500 group-hover:text-white/75">
+                    <p className="mt-2.5 text-sm leading-relaxed text-charcoal/60">
                       {pillar.description}
                     </p>
                   </div>

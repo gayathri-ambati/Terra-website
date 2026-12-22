@@ -23,7 +23,7 @@ import NetZeroCTA from '@/components/AboutCompo/NetZeroCTA';
 export function AboutPage() {
   return (
     <main>
-      <AboutHero />
+      {/* <AboutHero /> */}
       <AboutTerra />
       <SolarEnergyVideo />
       <WhoWeServe />
@@ -42,7 +42,7 @@ export function AboutPage() {
         title={['Partner with us,', 'shape the decade ahead.']}
         cta="Explore collaboration"
       /> */}
-      <NetZeroCTA />
+      {/* <NetZeroCTA /> */}
       <div className="hidden">
         <Link to="/impact">Impact</Link>
         <ArrowRight size={12} />

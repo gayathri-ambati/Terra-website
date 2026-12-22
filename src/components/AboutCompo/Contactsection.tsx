@@ -20,7 +20,7 @@ const Contactsection: React.FC = () => {
           <div className="group relative min-h-[320px] overflow-hidden rounded-[24px] bg-[#12301F] lg:min-h-[360px]">
             <img
               src="https://i.pinimg.com/736x/50/65/25/506525f43d5ab8582fc27df85d9d6c20.jpg"
-              alt="Terra Ecopreneurs engineering team"
+              alt="Terra Eco engineering team"
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               onError={(e) => {
@@ -55,7 +55,7 @@ const Contactsection: React.FC = () => {
               <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white p-2.5">
                 <img
                   src={logo}
-                  alt="Terra Ecopreneurs LLP"
+                  alt="Terra Eco LLP"
                   className="h-full w-full object-contain"
                 />
               </div>

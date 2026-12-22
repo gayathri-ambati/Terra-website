@@ -69,7 +69,7 @@
 //             <h2 className="max-w-3xl text-4xl font-semibold leading-[1.12] tracking-tight text-[#193D2B] sm:text-5xl lg:text-7xl">
 //               Why Partner with
 //               <span className="block text-[#78A943]">
-//                 Terraecopreneurs?
+//                Terra Eco?
 //               </span>
 //             </h2>
 //           </div>

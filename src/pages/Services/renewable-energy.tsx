@@ -80,7 +80,7 @@ export default function RenewableEnergyPage() {
         </h2>
         <p className="mt-4 max-w-4xl text-lg leading-relaxed text-slate-700">
           Grid tariffs are rising, and global supply chains increasingly demand
-          verifiable green power. At Terraecopreneurs LLP, we simplify your shift
+          verifiable green power. At Terra Eco, we simplify your shift
           to renewable energy—handling feasibility, regulatory structuring,
           engineering, and execution so you secure uninterrupted,
           cost-competitive clean power without operational distractions.

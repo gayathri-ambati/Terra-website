@@ -85,7 +85,7 @@ export default function EsgConsultingPage() {
         <p className="mt-4 max-w-4xl text-lg leading-relaxed text-slate-700">
           Sustainability is no longer optional—it is a prerequisite for export
           competitiveness, institutional financing, and regulatory compliance.
-          Terraecopreneurs LLP provides structured, science-backed consulting
+          Terra Eco provides structured, science-backed consulting
           that aligns your engineering upgrades with recognized national and
           international ESG standards.
         </p>

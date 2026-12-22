@@ -12,9 +12,9 @@ export function CaseStudyPage() {
 
   useEffect(() => {
     if (!project) return;
-    document.title = `${project.title} — Terra Ecopreneurs Case Study`;
+    document.title = `${project.title} — Terra Eco Case Study`;
     return () => {
-      document.title = 'Projects & Case Studies — Terra Ecopreneurs';
+      document.title = 'Projects & Case Studies — Terra Eco';
     };
   }, [project]);
 

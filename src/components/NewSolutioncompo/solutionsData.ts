@@ -268,7 +268,7 @@ export const industries = [
   {
     name: "Manufacturing",
     image:
-      "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1400&q=85",
+      "https://i.pinimg.com/736x/28/ed/f2/28edf2feadc32e02a64637e83781d677.jpg",
     solutions: [
       "Detailed Energy Audits",
       "Energy Efficient Furnaces & Ovens",

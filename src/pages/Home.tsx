@@ -31,7 +31,7 @@
 //       <div className="absolute inset-0 bg-gradient-to-t from-forest-900 via-forest-900/30 to-forest-900/60" />
 //       <div className="shell relative z-10 pb-24 pt-40 md:pb-32">
 //         <p className="label-caps mb-6 flex items-center gap-3 text-sage-400">
-//           <span className="h-px w-10 bg-sage-400" /> Terra Ecopreneurs · Est. Coimbatore
+//           <span className="h-px w-10 bg-sage-400" /> Terra Eco · Est. Coimbatore
 //         </p>
 //         <MaskedLines
 //           lines={company.heroHeadline}
@@ -409,7 +409,7 @@ export function HomePage() {
       {/* <TerraOrbitalSolutionsHero /> */}
      
       {/* <TerraCinematicHero /> */}
-      <ImpactStats />
+      {/* <ImpactStats /> */}
       {/* <Story /> */}
       <Expertise />
       <SolutionIndex />

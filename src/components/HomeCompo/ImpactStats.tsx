@@ -93,7 +93,7 @@ export function ImpactStats() {
             <Reveal>
               <p className="mb-5 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-forest-700 sm:mb-6 sm:text-xs">
                 <span className="h-px w-8 bg-forest-700" />
-                Why Terraecopreneurs LLP
+                Why Terra Eco
               </p>
             </Reveal>
 
@@ -113,7 +113,7 @@ export function ImpactStats() {
                   isolated equipment upgrades rarely deliver sustained results.
                 </p>
                 <p>
-                  At Terraecopreneurs LLP, we take an{" "}
+                  At Terra Eco, we take an{" "}
                   <span className="font-semibold text-charcoal">
                     engineering-first, whole-facility approach
                   </span>

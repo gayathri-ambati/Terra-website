@@ -23,7 +23,7 @@ export const SOLUTIONS: Solution[] = [
     subheadline:
       "Transition to green energy and slash Scope 2 emissions with structured Captive and Group Captive renewable energy solutions tailored for high-load industrial and commercial consumers.",
     overview:
-      "Grid tariffs are rising, and global supply chains increasingly demand verifiable green power. At Terraecopreneurs LLP, we simplify your shift to renewable energy—handling feasibility, regulatory structuring, engineering, and execution so you secure uninterrupted, cost-competitive clean power without operational distractions.",
+      "Grid tariffs are rising, and global supply chains increasingly demand verifiable green power. At Terra Eco, we simplify your shift to renewable energy—handling feasibility, regulatory structuring, engineering, and execution so you secure uninterrupted, cost-competitive clean power without operational distractions.",
     image:
       "https://i.pinimg.com/736x/41/96/2a/41962a95931aa055e74dd2b910f1ede8.jpg",
     offeringsTitle: "What We Offer",
@@ -74,7 +74,7 @@ export const SOLUTIONS: Solution[] = [
     subheadline:
       "Capture and repurpose wasted thermal energy from boilers, air compressors, DG sets, and furnaces to dramatically cut fuel bills and carbon intensity.",
     overview:
-      "In energy-intensive manufacturing, up to 30%–50% of input thermal energy escapes through exhaust gases, cooling jackets, and radiation. Terraecopreneurs LLP designs custom Waste Heat Recovery (WHR) systems that trap this wasted heat and feed it straight back into your process—delivering one of the fastest paybacks in industrial energy efficiency.",
+      "In energy-intensive manufacturing, up to 30%–50% of input thermal energy escapes through exhaust gases, cooling jackets, and radiation. Terra Eco designs custom Waste Heat Recovery (WHR) systems that trap this wasted heat and feed it straight back into your process—delivering one of the fastest paybacks in industrial energy efficiency.",
     image:
       "https://i.pinimg.com/736x/79/13/0e/79130ed0c7bdc6866db539aab0c8b290.jpg",
     offeringsTitle: "What We Recover Heat From",
@@ -130,7 +130,7 @@ export const SOLUTIONS: Solution[] = [
     subheadline:
       "High-COP industrial heat pumps that simultaneously deliver process heat and chilled water—cutting thermal energy costs by up to 60%.",
     overview:
-      "Conventional fossil-fuel boilers and electric resistance heaters are expensive and carbon-heavy. Terraecopreneurs LLP deploys advanced, high-temperature industrial heat pumps that extract ambient or waste heat to generate hot water/air while simultaneously producing chilled water for your facility—doubling your energy value from a single unit of electricity.",
+      "Conventional fossil-fuel boilers and electric resistance heaters are expensive and carbon-heavy. Terra Eco deploys advanced, high-temperature industrial heat pumps that extract ambient or waste heat to generate hot water/air while simultaneously producing chilled water for your facility—doubling your energy value from a single unit of electricity.",
     image:
       "https://i.pinimg.com/736x/eb/94/26/eb942689270142a76f0909a880dad7df.jpg",
     offeringsTitle: "Applications & Solutions",
@@ -181,7 +181,7 @@ export const SOLUTIONS: Solution[] = [
     subheadline:
       "Maximize airflow, chiller, and hydronic efficiency with 2-stage evaporative cooling, Novenco Zerax fans, Chiller Management Systems (CMS), Energy Valves, and VAVs.",
     overview:
-      "HVAC and air-handling utilities often account for 40%–60% of total electricity consumption in hospitals, cleanrooms, hotels, and precision factories. Terraecopreneurs LLP upgrades aging, energy-draining HVAC infrastructure with world-class aerodynamic and hydronic technologies—improving comfort and air quality while slashing kW/TR consumption.",
+      "HVAC and air-handling utilities often account for 40%–60% of total electricity consumption in hospitals, cleanrooms, hotels, and precision factories. Terra Eco upgrades aging, energy-draining HVAC infrastructure with world-class aerodynamic and hydronic technologies—improving comfort and air quality while slashing kW/TR consumption.",
     image:
       "https://i.pinimg.com/736x/04/67/0f/04670ff11f264e60e06ca02583ff7c3f.jpg",
     offeringsTitle: "Our Core HVAC Solutions",
@@ -237,7 +237,7 @@ export const SOLUTIONS: Solution[] = [
     subheadline:
       "Integrated Building Management Systems (IBMS) and AI-driven industrial analytics that monitor, predict, and optimize energy performance in real time.",
     overview:
-      "You cannot optimize what you cannot see. Static meters and manual logbooks miss hidden energy leaks, peak demand spikes, and equipment degradation. Terraecopreneurs LLP bridges operational technology (OT) and artificial intelligence—giving plant and facility teams real-time visibility and automated control over every utility asset.",
+      "You cannot optimize what you cannot see. Static meters and manual logbooks miss hidden energy leaks, peak demand spikes, and equipment degradation. Terra Eco bridges operational technology (OT) and artificial intelligence—giving plant and facility teams real-time visibility and automated control over every utility asset.",
     image:
       "https://i.pinimg.com/736x/0f/fb/e3/0ffbe394c7190844baf6ea8352082335.jpg",
     offeringsTitle: "What We Deploy",
@@ -293,7 +293,7 @@ export const SOLUTIONS: Solution[] = [
     subheadline:
       "Strategic advisory and compliance execution for ISO 50001, Carbon Footprinting, Environmental Impact Studies, and Social Impact Assessments.",
     overview:
-      "Sustainability is no longer optional—it is a prerequisite for export competitiveness, institutional financing, and regulatory compliance. Terraecopreneurs LLP provides structured, science-backed consulting that aligns your engineering upgrades with recognized national and international ESG standards.",
+      "Sustainability is no longer optional—it is a prerequisite for export competitiveness, institutional financing, and regulatory compliance. Terra Eco provides structured, science-backed consulting that aligns your engineering upgrades with recognized national and international ESG standards.",
     image:
       "https://i.pinimg.com/736x/45/4b/68/454b685d02c95b70752fe7fd38c78fcd.jpg",
     offeringsTitle: "Our Advisory Services",

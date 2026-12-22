@@ -93,7 +93,7 @@
 //             Sustainable solutions for modern businesses
 //           </h2>
 //           <p className="mt-5 text-lg leading-relaxed text-[#3D5246]">
-//             Terra Ecopreneurs guides businesses toward sustainable growth. We
+//             Terra Eco guides businesses toward sustainable growth. We
 //             optimise your operations to cut waste and protect long-term
 //             profitability.
 //           </p>
@@ -336,7 +336,7 @@ export default function SolutionsSection() {
           </h2>
 
           <p className="mt-5 text-lg leading-relaxed text-[#3D5246]">
-            Terra Ecopreneurs guides businesses toward sustainable growth. We
+            Terra Eco guides businesses toward sustainable growth. We
             optimise your operations to cut waste and protect long-term
             profitability.
           </p>

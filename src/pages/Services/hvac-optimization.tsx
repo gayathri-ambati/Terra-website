@@ -6,7 +6,7 @@ const solutions = [
     body: "Ultra-low-energy cooling for large shop floors, warehouses, and assembly lines—delivering fresh, filtered, cool air at up to 70%–80% lower power than conventional DX/chilled-water systems.",
   },
   {
-    title: "Fan Efficiency Upgradation (Novenco Zerax® Fans)",
+    title: "Fan Efficiency Upgradation",
     body: "Retrofitting legacy centrifugal fans in AHUs and ventilation systems with high-efficiency axial fans achieving up to 92% efficiency.",
   },
   {
@@ -85,7 +85,7 @@ export default function HvacOptimizationPage() {
         <p className="mt-4 max-w-4xl text-lg leading-relaxed text-slate-700">
           HVAC and air-handling utilities often account for 40%–60% of total
           electricity consumption in hospitals, cleanrooms, hotels, and
-          precision factories. Terraecopreneurs LLP upgrades aging,
+          precision factories. Terra Eco upgrades aging,
           energy-draining HVAC infrastructure with world-class aerodynamic and
           hydronic technologies—improving comfort and air quality while slashing
           kW/TR consumption.

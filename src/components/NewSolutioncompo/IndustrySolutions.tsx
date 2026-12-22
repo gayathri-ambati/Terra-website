@@ -103,7 +103,7 @@ export function IndustrySolutions() {
 
                   <div className="absolute bottom-0 left-0 p-7 sm:p-10">
                     <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.25em] text-white/70">
-                      Terra Ecopreneurs / {String(active + 1).padStart(2, "0")}
+                      Terra Eco / {String(active + 1).padStart(2, "0")}
                     </p>
 
                     <h3 className="max-w-xl text-3xl font-medium text-white sm:text-5xl">

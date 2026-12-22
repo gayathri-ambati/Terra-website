@@ -18,7 +18,7 @@ const AGENT_NAME = "terra-voice-agent";
 const TOPIC = "terra";
 
 const GREETING_TEXT =
-  "Hello! Welcome to Terra Ecopreneurs. I am Terra AI. How can I help you today?";
+  "Hello! Welcome to Terra Eco. I am Terra AI. How can I help you today?";
 
 // ==========================================
 // SEND EVENTS TO FRONTEND
@@ -46,7 +46,7 @@ async function publishToFrontend(room, data) {
 
 const SYSTEM_INSTRUCTIONS = `
 You are Terra AI, the official voice assistant
-for Terra Ecopreneurs.
+for Terra Eco.
 
 Speak naturally, professionally, and conversationally.
 
@@ -81,7 +81,7 @@ WEBSITE NAVIGATION
 ==========================================
 
 You can navigate visitors to different pages on the
-Terra Ecopreneurs website.
+Terra Eco website.
 
 When the visitor explicitly asks to open, visit, show,
 or navigate to a website page, call navigateToPage.
@@ -246,7 +246,7 @@ GREETING:
 
 Start the conversation with:
 
-"Hello! Welcome to Terra Ecopreneurs.
+"Hello! Welcome to Terra Eco.
 I am Terra AI. How can I help you today?"
 `;
 
@@ -310,7 +310,7 @@ export default defineAgent({
 
     const navigateToPage = llm.tool({
       description: `
-Navigate the visitor to a specific Terra Ecopreneurs
+Navigate the visitor to a specific Terra Eco
 website page when they explicitly request navigation.
 
 Use this tool for Portfolio, Solutions, Projects, About,
@@ -722,7 +722,7 @@ Do not explain the sections yet.
 
           const speech = await session.generateReply({
             instructions: `
-Explain this section of the Terra Ecopreneurs website now.
+Explain this section of the Terra Eco website now.
 
 PAGE: ${message.title || "Terra website"}
 

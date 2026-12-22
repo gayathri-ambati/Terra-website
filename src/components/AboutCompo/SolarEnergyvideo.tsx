@@ -57,7 +57,7 @@
 
 //             {/* Description */}
 //             <p className="mt-6 text-base leading-8 text-slate-700 md:text-lg">
-//               At <span className="font-semibold text-[#14532d]">Terraecopreneurs LLP</span>,
+//               At <span className="font-semibold text-[#14532d]">Terra Eco</span>,
 //               we bring six specialized verticals together under one roof to deliver
 //               seamless, turnkey impact—optimizing how clean power is generated and
 //               how every kilowatt and kilocalorie is consumed.

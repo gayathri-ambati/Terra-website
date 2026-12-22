@@ -571,8 +571,8 @@
 //               scrolled ? "shadow-[0_12px_40px_rgba(0,0,0,0.28)]" : "shadow-[0_8px_30px_rgba(0,0,0,0.18)]"
 //             }`}
 //           >
-//             <Link to="/" className="flex shrink-0 items-center" aria-label="Terraecopreneurs LLP home">
-//               <img src={logo} alt="Terraecopreneurs LLP" className="h-11 w-auto object-contain sm:h-12" />
+//             <Link to="/" className="flex shrink-0 items-center" aria-label="Terra Eco home">
+//               <img src={logo} alt="Terra Eco" className="h-11 w-auto object-contain sm:h-12" />
 //             </Link>
 
 //             <span className="mx-6 hidden h-9 w-px bg-black/15 lg:block" />
@@ -1068,8 +1068,8 @@
 //               scrolled ? "shadow-[0_12px_40px_rgba(0,0,0,0.28)]" : "shadow-[0_8px_30px_rgba(0,0,0,0.18)]"
 //             }`}
 //           >
-//             <Link to="/" className="flex shrink-0 items-center" aria-label="Terraecopreneurs LLP home">
-//               <img src={logo} alt="Terraecopreneurs LLP" className="h-11 w-auto object-contain sm:h-12" />
+//             <Link to="/" className="flex shrink-0 items-center" aria-label="Terra Eco home">
+//               <img src={logo} alt="Terra Eco" className="h-11 w-auto object-contain sm:h-12" />
 //             </Link>
 
 //             <span className="mx-6 hidden h-9 w-px bg-black/15 lg:block" />
@@ -1718,8 +1718,8 @@
 //               scrolled ? "shadow-[0_12px_40px_rgba(0,0,0,0.28)]" : "shadow-[0_8px_30px_rgba(0,0,0,0.18)]"
 //             }`}
 //           >
-//             <Link to="/" className="flex shrink-0 items-center" aria-label="Terraecopreneurs LLP home">
-//               <img src={logo} alt="Terraecopreneurs LLP" className="h-11 w-auto object-contain sm:h-12" />
+//             <Link to="/" className="flex shrink-0 items-center" aria-label="Terra Eco home">
+//               <img src={logo} alt="Terra Eco" className="h-11 w-auto object-contain sm:h-12" />
 //             </Link>
 
 //             <span className="mx-6 hidden h-9 w-px bg-black/15 lg:block" />
@@ -2109,7 +2109,7 @@ const SOLUTIONS = [
 ];
 
 const GREEN_GRADIENT = "linear-gradient(135deg, #7ED957 0%, #B5F27E 100%)";
-const CTA_LABEL = "Book an Energy Audit";
+const CTA_LABEL = "Book Now";
 const CTA_LINK = "/contact#enquiry";
 
 /**
@@ -2511,10 +2511,10 @@ export function Nav() {
               scrolled ? "shadow-[0_12px_40px_rgba(0,0,0,0.28)]" : "shadow-[0_8px_30px_rgba(0,0,0,0.18)]"
             }`}
           >
-            <Link to="/" className="flex min-w-0 shrink-0 items-center" aria-label="Terraecopreneurs LLP home">
+            <Link to="/" className="flex min-w-0 shrink-0 items-center" aria-label="Terra Eco home">
               <img
                 src={logo}
-                alt="Terraecopreneurs LLP"
+                alt="Terra Eco"
                 className="h-9 w-auto max-w-[150px] object-contain min-[380px]:h-10 sm:h-12 sm:max-w-none xl:h-12"
               />
             </Link>

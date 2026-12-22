@@ -39,7 +39,7 @@ export default function CaseStudies() {
         <div className="mx-auto max-w-6xl px-6 py-12 text-center">
 
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-emerald-700">
-            Terra Ecopreneurs LLP
+            Terra Eco LLP
           </p>
 
           <h1 className="font-serif text-4xl font-black leading-tight md:text-6xl mt-12">

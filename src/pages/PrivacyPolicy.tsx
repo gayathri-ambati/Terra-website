@@ -49,7 +49,7 @@ export default function PrivacyPolicy() {
               1. Introduction
             </h2>
             <p className="mt-3">
-              Terra Ecopreneurs (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;) is
+              Terra Eco (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;) is
               committed to protecting your privacy. This Privacy Policy explains
               how we collect, use, disclose, and safeguard your information when
               you visit our website, contact us, or use our services. By using

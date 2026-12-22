@@ -87,7 +87,7 @@
 //             <Reveal>
 //               <p className="mb-4 flex items-center justify-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#168F96] sm:text-xs">
 //                 <span className="h-px w-9 bg-[#168F96]" />
-//                 Terra Ecopreneurs · Milestones
+//                 Terra Eco · Milestones
 //                 <span className="h-px w-9 bg-[#168F96]" />
 //               </p>
 

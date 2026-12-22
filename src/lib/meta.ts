@@ -2,30 +2,30 @@
 // import { useLocation } from 'react-router-dom';
 
 // export const DOC_TITLES: Record<string, string> = {
-//   '/': 'Terra Ecopreneurs — Engineering a Sustainable Future',
-//   '/about': 'About Terra — Terra Ecopreneurs',
-//   '/impact': 'Our Impact — Terra Ecopreneurs',
-//   '/solutions': 'Solutions — Terra Ecopreneurs',
-//   '/energy-engineering': 'Energy & Engineering — Terra Ecopreneurs',
-//   '/agriculture': 'Agriculture & TRANSFORM — Terra Ecopreneurs',
-//   '/projects': 'Projects & Case Studies — Terra Ecopreneurs',
-//   '/insights': 'Insights — Terra Ecopreneurs',
-//   '/contact': 'Contact — Terra Ecopreneurs',
+//   '/': 'Terra Eco — Engineering a Sustainable Future',
+//   '/about': 'About Terra — Terra Eco',
+//   '/impact': 'Our Impact — Terra Eco',
+//   '/solutions': 'Solutions — Terra Eco',
+//   '/energy-engineering': 'Energy & Engineering — Terra Eco',
+//   '/agriculture': 'Agriculture & TRANSFORM — Terra Eco',
+//   '/projects': 'Projects & Case Studies — Terra Eco',
+//   '/insights': 'Insights — Terra Eco',
+//   '/contact': 'Contact — Terra Eco',
 // };
 
 // const META_DESCRIPTIONS: Record<string, string> = {
-//   '/about': 'The Terra Ecopreneurs story — from Coimbatore energy services to a multi-vertical sustainability enterprise.',
+//   '/about': 'The Terra Eco story — from Coimbatore energy services to a multi-vertical sustainability enterprise.',
 //   '/impact': 'Verified achievements: energy saved, emissions avoided, farmers supported, communities reached.',
 //   '/solutions': 'Energy efficiency, clean energy, IBMS, automation, prefab structures and sustainability management.',
-//   '/projects': 'Case studies from Terra Ecopreneurs — challenges, solutions and measurable results.',
+//   '/projects': 'Case studies from Terra Eco — challenges, solutions and measurable results.',
 //   '/agriculture': 'The TRANSFORM programme — building farmer capacity, FPOs and rural infrastructure.',
 //   '/insights': 'Field notes and perspectives on energy, engineering, agriculture and sustainability.',
-//   '/contact': 'Start a conversation with Terra Ecopreneurs — enquiries and partnerships.',
+//   '/contact': 'Start a conversation with Terra Eco — enquiries and partnerships.',
 // };
 
 // export function usePageMeta(pathname: string) {
 //   useEffect(() => {
-//     document.title = DOC_TITLES[pathname] ?? 'Terra Ecopreneurs';
+//     document.title = DOC_TITLES[pathname] ?? 'Terra Eco';
 //     const desc = META_DESCRIPTIONS[pathname];
 //     if (desc) {
 //       let tag = document.querySelector('meta[name="description"]');
@@ -53,46 +53,46 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 export const DOC_TITLES: Record<string, string> = {
-  '/': 'Terra Ecopreneurs — Engineering a Sustainable Future',
-  '/about': 'About Terra — Terra Ecopreneurs',
-  '/impact': 'Our Impact — Terra Ecopreneurs',
-  '/solutions': 'Solutions — Terra Ecopreneurs',
-  '/energy-engineering': 'Energy & Engineering — Terra Ecopreneurs',
-  '/agriculture': 'Agriculture & TRANSFORM — Terra Ecopreneurs',
-  '/projects': 'Projects & Case Studies — Terra Ecopreneurs',
-  '/insights': 'Insights — Terra Ecopreneurs',
-  '/contact': 'Contact — Terra Ecopreneurs',
+  '/': 'Terra Eco — Engineering a Sustainable Future',
+  '/about': 'About Terra — Terra Eco',
+  '/impact': 'Our Impact — Terra Eco',
+  '/solutions': 'Solutions — Terra Eco',
+  '/energy-engineering': 'Energy & Engineering — Terra Eco',
+  '/agriculture': 'Agriculture & TRANSFORM — Terra Eco',
+  '/projects': 'Projects & Case Studies — Terra Eco',
+  '/insights': 'Insights — Terra Eco',
+  '/contact': 'Contact — Terra Eco',
 
   // ─────────────── Service pages ───────────────
   '/services/renewable-energy':
-    'Captive & Group Captive Renewable Energy — Terra Ecopreneurs',
+    'Captive & Group Captive Renewable Energy — Terra Eco',
   '/services/waste-heat-recovery':
-    'Waste Heat Recovery (WHR) Systems — Terra Ecopreneurs',
+    'Waste Heat Recovery (WHR) Systems — Terra Eco',
   '/services/industrial-heat-pumps':
-    'Industrial Heat Pumps (Heating & Cooling) — Terra Ecopreneurs',
+    'Industrial Heat Pumps (Heating & Cooling) — Terra Eco',
   '/services/hvac-optimization':
-    'Advanced HVAC & Utility Optimization — Terra Ecopreneurs',
+    'Advanced HVAC & Utility Optimization — Terra Eco',
   '/services/smart-digital':
-    'IBMS & AI-Integrated Smart Digital Solutions — Terra Ecopreneurs',
+    'IBMS & AI-Integrated Smart Digital Solutions — Terra Eco',
   '/services/esg-consulting':
-    'Sustainability Management & ESG Consulting — Terra Ecopreneurs',
+    'Sustainability Management & ESG Consulting — Terra Eco',
 };
 
 const META_DESCRIPTIONS: Record<string, string> = {
   '/about':
-    'The Terra Ecopreneurs story — from Coimbatore energy services to a multi-vertical sustainability enterprise.',
+    'The Terra Eco story — from Coimbatore energy services to a multi-vertical sustainability enterprise.',
   '/impact':
     'Verified achievements: energy saved, emissions avoided, farmers supported, communities reached.',
   '/solutions':
     'Energy efficiency, clean energy, IBMS, automation, prefab structures and sustainability management.',
   '/projects':
-    'Case studies from Terra Ecopreneurs — challenges, solutions and measurable results.',
+    'Case studies from Terra Eco — challenges, solutions and measurable results.',
   '/agriculture':
     'The TRANSFORM programme — building farmer capacity, FPOs and rural infrastructure.',
   '/insights':
     'Field notes and perspectives on energy, engineering, agriculture and sustainability.',
   '/contact':
-    'Start a conversation with Terra Ecopreneurs — enquiries and partnerships.',
+    'Start a conversation with Terra Eco — enquiries and partnerships.',
 
   // ─────────────── Service pages ───────────────
   '/services/renewable-energy':
@@ -111,7 +111,7 @@ const META_DESCRIPTIONS: Record<string, string> = {
 
 export function usePageMeta(pathname: string) {
   useEffect(() => {
-    document.title = DOC_TITLES[pathname] ?? 'Terra Ecopreneurs';
+    document.title = DOC_TITLES[pathname] ?? 'Terra Eco';
     const desc = META_DESCRIPTIONS[pathname];
     if (desc) {
       let tag = document.querySelector('meta[name="description"]');

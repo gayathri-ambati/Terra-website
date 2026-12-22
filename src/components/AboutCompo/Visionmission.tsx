@@ -110,7 +110,7 @@ export default function Visionmission() {
           <div className="flex items-center justify-center gap-4">
             <span className="h-px w-12 bg-green-800 sm:w-20" />
             <span className="text-[13px] font-semibold uppercase tracking-[0.28em] text-green-900">
-                WHY TERRAECOPRENEURS LLP
+                WHY Terra Eco
             </span>
             <span className="h-px w-12 bg-green-800 sm:w-20" />
           </div>
@@ -126,7 +126,7 @@ export default function Visionmission() {
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-gray-600 sm:text-lg">
             Rising power tariffs, tightening ESG mandates and high thermal losses challenge every
-            modern facility. Terraecopreneurs LLP takes an engineering-first, whole-facility approach—
+            modern facility. Terra Eco takes an engineering-first, whole-facility approach—
             reducing waste, digitizing operations and transitioning remaining loads to renewable energy.
           </p>
         </motion.div>

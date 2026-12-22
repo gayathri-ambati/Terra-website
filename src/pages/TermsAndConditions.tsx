@@ -49,7 +49,7 @@ export default function TermsAndConditions() {
             </h2>
             <p className="mt-3">
               These Terms &amp; Conditions (&quot;Terms&quot;) govern your access
-              to and use of the Terra Ecopreneurs website and services
+              to and use of the Terra Eco website and services
               (collectively, the &quot;Services&quot;). By accessing or using
               our Services, you agree to be bound by these Terms. If you do not
               agree, please do not use our Services.
@@ -58,10 +58,10 @@ export default function TermsAndConditions() {
 
           <section>
             <h2 className="font-heading text-2xl font-bold text-[#0A3B24]">
-              2. About Terra Ecopreneurs
+              2. About Terra Eco
             </h2>
             <p className="mt-3">
-              Terra Ecopreneurs is a sustainability-focused organization based
+              Terra Eco is a sustainability-focused organization based
               in Coimbatore, Tamil Nadu, India, delivering solutions in
               engineering, clean energy, and smart technologies for a greener
               tomorrow. These Terms apply to all visitors, clients, partners,
@@ -103,7 +103,7 @@ export default function TermsAndConditions() {
             </h2>
             <p className="mt-3">
               All content on this website — including text, graphics, logos,
-              icons, images, and software — is the property of Terra Ecopreneurs
+              icons, images, and software — is the property of Terra Eco
               or its licensors and is protected by applicable intellectual
               property laws. You may not use, reproduce, modify, or distribute
               any content without our express written permission.
@@ -155,7 +155,7 @@ export default function TermsAndConditions() {
               9. Limitation of Liability
             </h2>
             <p className="mt-3">
-              To the maximum extent permitted by law, Terra Ecopreneurs and its
+              To the maximum extent permitted by law, Terra Eco and its
               affiliates, directors, employees, and agents shall not be liable
               for any indirect, incidental, special, consequential, or punitive
               damages, including loss of profits, data, or goodwill, arising out
@@ -169,7 +169,7 @@ export default function TermsAndConditions() {
               10. Indemnification
             </h2>
             <p className="mt-3">
-              You agree to indemnify, defend, and hold harmless Terra Ecopreneurs
+              You agree to indemnify, defend, and hold harmless Terra Eco
               and its affiliates from any claims, damages, losses, liabilities,
               and expenses (including reasonable legal fees) arising out of your
               violation of these Terms or your misuse of the Services.

@@ -284,7 +284,7 @@
 //         <div className="terra-topbar">
 //           <div className="terra-brand">
 //             <span className="terra-brand-symbol">T.</span>
-//             <span>TERRA ECOPRENEURS</span>
+//             <span>Terra Eco</span>
 //           </div>
 
 //           <div className="terra-top-label">
@@ -716,7 +716,7 @@
 //         <div className="terra-topbar">
 //           <div className="terra-brand">
 //             <span className="terra-brand-symbol">T.</span>
-//             <span>TERRA ECOPRENEURS</span>
+//             <span>Terra Eco</span>
 //           </div>
 
 //           <div className="terra-top-label">
@@ -1155,7 +1155,7 @@ const TerraCinematicHero: React.FC = () => {
         <div className="terra-topbar">
           <div className="terra-brand">
             <span className="terra-brand-symbol">T.</span>
-            <span>TERRA ECOPRENEURS</span>
+            <span>Terra Eco</span>
           </div>
 
           <div className="terra-top-label">

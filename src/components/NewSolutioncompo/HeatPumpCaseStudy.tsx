@@ -84,7 +84,7 @@ export function HeatPumpCaseStudy() {
 
               <div className="border-l-2 border-[#39804B] pl-5">
                 <h4 className="font-medium text-[#172B20]">
-                  Anthem Bio – Heat Pump Technology
+                 Heat Pump Technology
                 </h4>
 
                 <p className="mt-2 text-sm leading-7 text-[#66736A]">

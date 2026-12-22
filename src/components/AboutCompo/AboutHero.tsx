@@ -185,7 +185,7 @@ export function AboutHero() {
                     className="text-base font-bold leading-none tracking-tight"
                     style={{ color: INK }}
                   >
-                    Terra Ecopreneurs
+                    Terra Eco
                   </p>
                   <p className="mt-1 text-[9px] tracking-[0.18em] text-slate-500">
                     ENERGY I AIR I WATER I SUSTAINABILITY
@@ -392,7 +392,7 @@ export function AboutHero() {
               {/* SECOND IMAGE */}
               <a
                 href={currentSlide.href}
-                aria-label="Terra Ecopreneurs sustainable project"
+                aria-label="Terra Eco sustainable project"
                 className="absolute block rotate-45 overflow-hidden rounded-[28px] border-[6px] border-white shadow-2xl transition-transform duration-300 hover:scale-[1.03]"
                 style={{
                   left: 'calc(var(--s) * 0.947)',
@@ -403,7 +403,7 @@ export function AboutHero() {
               >
                 <img
                   src={secondImages[activeSlide]}
-                  alt="Terra Ecopreneurs sustainable project"
+                  alt="Terra Eco sustainable project"
                   className="h-full w-full -rotate-45 scale-[1.5] object-cover transition-all duration-700"
                 />
               </a>
@@ -411,7 +411,7 @@ export function AboutHero() {
               {/* THIRD IMAGE */}
               <a
                 href={currentSlide.href}
-                aria-label="Terra Ecopreneurs project highlight"
+                aria-label="Terra Eco project highlight"
                 className="absolute block rotate-45 overflow-hidden rounded-[28px] border-[6px] border-white shadow-2xl transition-transform duration-300 hover:scale-[1.03]"
                 style={{
                   left: 'calc(var(--s) * 0.947)',
@@ -422,7 +422,7 @@ export function AboutHero() {
               >
                 <img
                   src={thirdImages[activeSlide]}
-                  alt="Terra Ecopreneurs project highlight"
+                  alt="Terra Eco project highlight"
                   className="h-full w-full -rotate-45 scale-[1.5] object-cover transition-all duration-700"
                 />
               </a>
@@ -448,7 +448,7 @@ export function AboutHero() {
               className="group absolute bottom-6 right-6 z-20 text-right text-white sm:bottom-8 sm:right-10"
             >
               <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/70">
-                Terra Ecopreneurs
+                Terra Eco
               </p>
               <p className="text-xl font-extrabold transition-colors group-hover:text-white/80 sm:text-2xl">
                 {currentSlide.imageLabel}

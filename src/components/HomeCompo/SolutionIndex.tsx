@@ -482,7 +482,7 @@
 //             <svg
 //               viewBox={`0 0 ${W} ${H}`}
 //               role="img"
-//               aria-label="Five industries surrounding the Terra Ecopreneurs approach"
+//               aria-label="Five industries surrounding the Terra Eco approach"
 //               className="h-full w-full overflow-visible"
 //             >
 //               <defs>
@@ -1230,7 +1230,7 @@ export function SolutionIndex() {
             <svg
               viewBox={`0 0 ${W} ${H}`}
               role="img"
-              aria-label="Five industries surrounding the Terra Ecopreneurs approach"
+              aria-label="Five industries surrounding the Terra Eco approach"
               className="h-full w-full overflow-visible"
             >
               <defs>

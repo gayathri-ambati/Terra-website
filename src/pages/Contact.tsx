@@ -354,7 +354,7 @@
 //                   <div>
 //                     <span className="block text-xs uppercase tracking-wider text-ivory/50">Visit</span>
 //                     <span className="mt-1 block text-sm leading-relaxed">
-//                       Terra Ecopreneurs<br />Coimbatore, Tamil Nadu, India
+//                       Terra Eco<br />Coimbatore, Tamil Nadu, India
 //                     </span>
 //                   </div>
 //                 </li>
@@ -623,7 +623,7 @@
 //                   <MapPin size={19} />
 //                 </span>
 //                 <div>
-//                   <p className="font-semibold text-forest-900">Terra Ecopreneurs</p>
+//                   <p className="font-semibold text-forest-900">Terra Eco</p>
 //                   <p className="mt-1 text-sm text-charcoal/65">
 //                     Coimbatore, Tamil Nadu, India
 //                   </p>
@@ -648,7 +648,7 @@
 //                   className="h-full w-full border-0"
 //                   allowFullScreen
 //                   loading="lazy"
-//                   title="Terra Ecopreneurs office location"
+//                   title="Terra Eco office location"
 //                 />
 //               </div>
 //               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-4 rounded-xl bg-white/95 p-4 shadow-lg backdrop-blur sm:bottom-6 sm:left-6 sm:right-6 sm:p-5">
@@ -1378,7 +1378,7 @@ export function ContactPage() {
                   <MapPin size={19} />
                 </span>
                 <div>
-                  <p className="font-semibold text-forest-900">Terra Ecopreneurs</p>
+                  <p className="font-semibold text-forest-900">Terra Eco</p>
                   <p className="mt-1 text-sm text-charcoal/65">
                     #117 KPSC Layout, Jnanabharathi 2nd Stage,<br />
                     Nagadevanahalli, Bangalore 560056
@@ -1404,7 +1404,7 @@ export function ContactPage() {
                   className="h-full w-full border-0"
                   allowFullScreen
                   loading="lazy"
-                  title="Terra Ecopreneurs office location"
+                  title="Terra Eco office location"
                 />
               </div>
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-4 rounded-xl bg-white/95 p-4 shadow-lg backdrop-blur sm:bottom-6 sm:left-6 sm:right-6 sm:p-5">

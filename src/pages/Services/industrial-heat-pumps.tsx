@@ -79,7 +79,7 @@ export default function IndustrialHeatPumpsPage() {
         </h2>
         <p className="mt-4 max-w-4xl text-lg leading-relaxed text-slate-700">
           Conventional fossil-fuel boilers and electric resistance heaters are
-          expensive and carbon-heavy. Terraecopreneurs LLP deploys advanced,
+          expensive and carbon-heavy. Terra Eco deploys advanced,
           high-temperature industrial heat pumps that extract ambient or waste
           heat to generate hot water/air while simultaneously producing chilled
           water for your facility—doubling your energy value from a single unit

@@ -85,7 +85,7 @@ export default function SmartDigitalPage() {
         <p className="mt-4 max-w-4xl text-lg leading-relaxed text-slate-700">
           You cannot optimize what you cannot see. Static meters and manual
           logbooks miss hidden energy leaks, peak demand spikes, and equipment
-          degradation. Terraecopreneurs LLP bridges operational technology (OT)
+          degradation. Terra Eco bridges operational technology (OT)
           and artificial intelligence—giving plant and facility teams real-time
           visibility and automated control over every utility asset.
         </p>

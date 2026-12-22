@@ -85,7 +85,7 @@ const chapterMedia: Record<string, MediaItem[]> = {
     { kind: "image", n: "ahu119-panels", c: "Electrical panels" },
   ],
   "chapter-seven": [
-    { kind: "image", n: "about-team", c: "The Terra Ecopreneurs engineering team" },
+    { kind: "image", n: "about-team", c: "The Terra Eco engineering team" },
     { kind: "image", n: "ahu115-exhaust", c: "On site at Adugodi" },
     { kind: "image", n: "ahu119-panels", c: "Commissioning the panels" },
   ],
@@ -181,7 +181,7 @@ const chapters: Chapter[] = [
       "The numbers tell a stark story. Heating, ventilation, and air-conditioning (HVAC) systems are becoming one of the predominant consumers of electrical energy worldwide, and their demand is expected to rise further as ambient temperatures climb. The International Energy Agency estimates that space cooling alone accounted for roughly 7% of global electricity consumption and about 1 billion tonnes of CO₂ emissions from electricity use in 2022.",
       "For industrial facilities that require large quantities of fresh air—engine test laboratories, manufacturing floors, once-through-air applications—the challenge is even sharper. Conventional chiller-based AHUs must cool enormous volumes of outside air, often under brutal Indian summers where ambient temperatures soar past 40°C. The energy penalty is staggering.",
       "But what if there was a way to cool air that didn't rely on compressors at all? What if, instead of mechanical refrigeration, we could harness the oldest cooling mechanism known to nature—the evaporation of water?",
-      "This is the story of how a team at Terra Ecopreneurs, working with BMS College of Engineering and Bosch Limited, turned that ancient principle into a modern engineering solution. It is a story of thermodynamics, thoughtful design, and measured results. And it begins, as all good engineering stories do, with a very specific problem in a very specific room.",
+      "This is the story of how a team at Terra Eco, working with BMS College of Engineering and Bosch Limited, turned that ancient principle into a modern engineering solution. It is a story of thermodynamics, thoughtful design, and measured results. And it begins, as all good engineering stories do, with a very specific problem in a very specific room.",
     ],
   },
   {
@@ -195,7 +195,7 @@ const chapters: Chapter[] = [
       "The equipment load alone is 60 kilowatts. Add occupancy, lighting, and transmission gains through walls and windows, and the total heat load climbs to 289,865 BTU per hour—roughly 24.2 tons of refrigeration. The room demands approximately 16,700 cubic feet per minute of supply air, with a total fresh-air requirement of 22,500 CFM once secondary air is accounted for.",
       "The target: maintain the lab between 23°C and 25°C, even when the Bengaluru sun pushes ambient temperatures to 34–35°C. And the room requires substantial fresh air—not recirculated air, but once-through ventilation to keep the environment clean and safe.",
       "The conventional solution would have been an air-cooled chiller system, with its compressors, refrigerant circuits, condenser fans, and belt-driven centrifugal fans. Such systems typically operate at 0.9 to 1.3 kW per ton of refrigeration—call it 1.1 kW/TR on average. For a 24-TR load, that means roughly 26 kW of connected power, running all day, every day. The energy bills would be substantial. The carbon footprint would be significant. And the maintenance—compressors, belts, refrigerant—would be ongoing.",
-      "The team at Terra Ecopreneurs believed there was a better way. They believed in evaporative cooling.",
+      "The team at Terra Eco believed there was a better way. They believed in evaporative cooling.",
     ],
     table: {
       headers: ["Parameter", "Unit", "Value"],
@@ -227,7 +227,7 @@ const chapters: Chapter[] = [
       "In the first stage—indirect evaporative cooling (IDEC)—the primary air stream is pre-cooled without adding any moisture. Here's how it works: outdoor air passes through one side of a heat exchanger as a secondary airstream. This secondary air is cooled by evaporation as it passes through wetted media, and in doing so, it cools the surfaces of the heat exchanger. On the other side of those surfaces, the primary airstream is sensibly cooled—its temperature drops, but no moisture is added. The enthalpy of the primary air decreases. The leaving dry-bulb temperature of the primary air must always be above the entering wet-bulb temperature of the secondary airstream—that's the thermodynamic limit—but the primary air emerges cooler and no damper than it entered.",
       "In the second stage—direct evaporative cooling (DEC)—the now pre-cooled primary air is drawn through porous wetted pads. As it passes, some of the water evaporates, absorbing sensible heat from the air and lowering its dry-bulb temperature further. The heat and mass transfer between air and water is adiabatic—no sensible cooling occurs externally—but the air's dry-bulb temperature drops while its wet-bulb temperature stays constant. The air approaches saturation.",
       "Together, these two stages can lower the supply air dry-bulb temperature by 10°F (5.5°C) or more below the secondary air wet-bulb temperature. And they do it with a fraction of the electrical energy required by a compressor.",
-      "This was the principle the Terra Ecopreneurs team set out to implement at industrial scale.",
+      "This was the principle the Terra Eco team set out to implement at industrial scale.",
     ],
     dark: true,
     formula: {
@@ -347,10 +347,10 @@ const chapters: Chapter[] = [
     subtitle: "This story is not just about thermodynamics and equipment.",
     paras: [
       "It is about people who believed that engineering could be a force for sustainability.",
-      "Rajendra Sagar is a specialist practitioner in Energy & Environment, Energy Efficiency, Sustainability, and Industry 4.0, with over 20 years of professional experience spanning consulting, sales and business development, technology solutions, and project management. He is the Director of Terra Ecopreneurs LLP, an organization focused on developing and implementing innovative solutions in energy efficiency, sustainability, and smart agriculture. Rajendra holds a Bachelor of Engineering in Mechanical Engineering from Jawaharlal National College of Engineering (JNNC), Kuvempu University, India, and is a Certified Energy Auditor accredited by the Bureau of Energy Efficiency (BEE), Government of India.",
-      "Prior to establishing Terra Ecopreneurs, he worked as a Regional Sales Manager at Bosch Limited, where he was responsible for developing and disseminating advanced energy-efficiency, HVAC, and digital solutions across industrial and commercial sectors. His experience at Bosch gave him extensive exposure to industrial energy systems, technology adoption, customer engagement, solution development, and business development.",
+      "Rajendra Sagar is a specialist practitioner in Energy & Environment, Energy Efficiency, Sustainability, and Industry 4.0, with over 20 years of professional experience spanning consulting, sales and business development, technology solutions, and project management. He is the Director of Terra Eco LLP, an organization focused on developing and implementing innovative solutions in energy efficiency, sustainability, and smart agriculture. Rajendra holds a Bachelor of Engineering in Mechanical Engineering from Jawaharlal National College of Engineering (JNNC), Kuvempu University, India, and is a Certified Energy Auditor accredited by the Bureau of Energy Efficiency (BEE), Government of India.",
+      "Prior to establishing Terra Eco, he worked as a Regional Sales Manager at Bosch Limited, where he was responsible for developing and disseminating advanced energy-efficiency, HVAC, and digital solutions across industrial and commercial sectors. His experience at Bosch gave him extensive exposure to industrial energy systems, technology adoption, customer engagement, solution development, and business development.",
       "Shyam V Nambiar, Tom Joby, and Dr. Sudarshan B from the Department of Mechanical Engineering at BMS College of Engineering, Bengaluru, brought academic rigor and research discipline to the project. Their involvement ensured that the design was grounded in sound thermodynamic principles and that the performance analysis was rigorous and defensible.",
-      "And behind them, the team at Terra Ecopreneurs—engineers, technicians, project managers—who turned drawings into ductwork, calculations into commissioned systems, and promises into measured results.",
+      "And behind them, the team at Terra Eco—engineers, technicians, project managers—who turned drawings into ductwork, calculations into commissioned systems, and promises into measured results.",
     ],
     dark: true,
   },
@@ -362,7 +362,7 @@ const chapters: Chapter[] = [
     subtitle: "The Bosch Adugodi project is a proof point.",
     paras: [
       "It demonstrates that two-stage evaporative cooling can provide a viable low-energy cooling solution for industrial laboratories and other once-through-air applications where the required indoor conditions fall within the operating capability of evaporative cooling technology.",
-      "But the story is far from over. Terra Ecopreneurs is already applying these principles across other sectors. The company's portfolio includes multi-effect evaporative cooling for AHUs and ECUs, EC/EC Plus fan retrofits, heat pumps for hot water up to 90°C, air-compressor heat recovery, waste heat recovery from boilers, furnaces, test beds, and DG exhaust, IBMS with AI platforms and Industry 4.0 automation, solar and wind solutions, and energy audits aligned with ISO 50001 and carbon footprint studies.",
+      "But the story is far from over. Terra Eco is already applying these principles across other sectors. The company's portfolio includes multi-effect evaporative cooling for AHUs and ECUs, EC/EC Plus fan retrofits, heat pumps for hot water up to 90°C, air-compressor heat recovery, waste heat recovery from boilers, furnaces, test beds, and DG exhaust, IBMS with AI platforms and Industry 4.0 automation, solar and wind solutions, and energy audits aligned with ISO 50001 and carbon footprint studies.",
       "The clients include Bosch, UTC, SRF, BidP, JaP, Biocon, and Anthem Bio—industrial leaders who understand that energy efficiency is not just an environmental imperative but an economic one. The technologies deliver measurable savings: 40–50% for multi-effect evaporative cooling, 40–70% for EC/EC Plus fans, 40–60% for heat pumps, 80–90% for air-compressor heat recovery, 60–80% for waste heat recovery. Payback periods range from 1.5 to 3.5 years.",
       "The company was founded in 2024 by Rajendra Sagar and Ashwin Kumar, with Tier-1 contractor partners. Their philosophy is technology-neutral: they choose what saves the most at each site, deliver it turnkey, and stand behind savings they measure. They don't leave until it's right.",
     ],
@@ -511,7 +511,7 @@ const Epilogue = () => (
           <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.25em]" style={{ color: C.lime }}>Contact</p>
           <h3 className="tv-big mb-6 text-3xl">let's build something that matters.</h3>
           <address className="not-italic text-sm leading-relaxed text-white/75">
-            <strong className="text-white">Terra Ecopreneurs LLP</strong><br />
+            <strong className="text-white">Terra Eco LLP</strong><br />
             #117 KPSC Layout, Jnanabharathi 2nd Stage,<br />
             Nagadevanahalli, Bangalore 560056
           </address>
@@ -673,7 +673,7 @@ function HeroSlider({ ready }: { ready: boolean }) {
     };
   }, [ready, auto, N, go]);
 
-  const labels = ["A Terra Ecopreneurs story", ...PANELS.map((p) => p.label)];
+  const labels = ["A Terra Eco story", ...PANELS.map((p) => p.label)];
   const slideState = (k: number) => (k === i && ready ? "s-on" : k < i ? "s-before" : "s-after");
 
   return (
@@ -694,7 +694,7 @@ function HeroSlider({ ready }: { ready: boolean }) {
           the story of<br />cooling a<br /><span style={{ color: C.lime }}>greener future.</span>
         </h1>
         <div className="tv-copy absolute bottom-[14vh] left-6 right-6 z-10 text-[13px] leading-relaxed md:bottom-auto md:left-auto md:right-[clamp(24px,8vw,130px)] md:top-[42%] md:w-[min(300px,30vw)] md:-translate-y-1/2">
-          <span className="mb-2 block text-xs font-medium opacity-70">A Terra Ecopreneurs story</span>
+          <span className="mb-2 block text-xs font-medium opacity-70">A Terra Eco story</span>
           From a 40 °C test-bench lab in Bengaluru to 21 °C without a compressor: the design, implementation and measured performance of a two-stage evaporative cooling AHU.
           <button onClick={() => goTo("prologue")} className="mt-4 block w-fit border-b-2 border-current pb-0.5 text-xs font-extrabold">READ THE STORY</button>
         </div>
@@ -778,12 +778,12 @@ const Intro = ({ onReveal }: { onReveal: () => void }) => {
   const t = (40 - n) / 19;
   const mix = (a: number[], b: number[]) => `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",")})`;
   return (
-    <div role="status" aria-label="Loading Terra Ecopreneurs"
+    <div role="status" aria-label="Loading Terra Eco"
       className="tv-intro fixed inset-0 z-[100] flex flex-col justify-between p-7 text-white"
       style={{ background: mix([58, 26, 16], [11, 32, 21]), clipPath: out ? "inset(0 0 100% 0)" : "inset(0)" }}>
       <div className="flex items-center gap-4">
         <span className="flex h-9 w-9 items-center justify-center rounded-full text-[11px] font-extrabold text-[#0B2015]" style={{ background: C.lime }}>TE</span>
-        <span className="text-[11px] font-extrabold tracking-wider">TERRA ECOPRENEURS</span>
+        <span className="text-[11px] font-extrabold tracking-wider">Terra Eco</span>
       </div>
       <div>
         <div className="tv-big text-[clamp(84px,22.4vw,322px)]" style={{ color: out ? "#fff" : C.lime }}>{n}°</div>

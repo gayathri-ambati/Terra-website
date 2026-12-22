@@ -24,7 +24,7 @@ export function SolutionsHero() {
             className="mb-7 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#B4D5B4] mt-6"
           >
             <span className="h-px w-12 bg-[#B4D5B4]" />
-            Terra Ecopreneurs
+            Terra Eco
           </motion.p>
 
           <motion.h1

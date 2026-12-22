@@ -20,7 +20,7 @@ export default function PageShell({
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <Link href="/" className="text-lg font-bold text-emerald-700">
-            Terraecopreneurs LLP
+            Terra Eco
           </Link>
           <nav className="hidden gap-5 text-sm md:flex">
             {services.map((s) => (
@@ -38,7 +38,7 @@ export default function PageShell({
       <main>{children}</main>
       <footer className="mt-20 border-t border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-7xl px-6 py-10 text-sm text-slate-500">
-          © {new Date().getFullYear()} Terraecopreneurs LLP. All rights reserved.
+          © {new Date().getFullYear()} Terra Eco. All rights reserved.
         </div>
       </footer>
     </div>

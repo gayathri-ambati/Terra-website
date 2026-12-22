@@ -99,7 +99,7 @@
 //           </h2>
 
 //           <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#555]">
-//             Terra Ecopreneurs LLP builds smart, eco-friendly technology and
+//             Terra Eco LLP builds smart, eco-friendly technology and
 //             automation solutions that help businesses cut waste, lower costs
 //             and grow with less impact on the environment.
 //           </p>
@@ -184,7 +184,7 @@
 //               loop
 //               playsInline
 //               preload="metadata"
-//               aria-label="Terra Ecopreneurs projects video"
+//               aria-label="Terra Eco projects video"
 //             />
 //           </div>
 
@@ -349,7 +349,7 @@ export function AboutIntroSection() {
           </h2>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#555]">
-            Terra Ecopreneurs LLP builds smart, eco-friendly technology and
+            Terra Eco LLP builds smart, eco-friendly technology and
             automation solutions that help businesses cut waste, lower costs
             and grow with less impact on the environment.
           </p>
@@ -464,7 +464,7 @@ export function AboutProcessSection() {
               loop
               playsInline
               preload="metadata"
-              aria-label="Terra Ecopreneurs projects video"
+              aria-label="Terra Eco projects video"
             />
 
             {/* Floating caption chip */}

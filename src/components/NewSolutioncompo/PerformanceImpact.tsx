@@ -103,7 +103,7 @@ export function PerformanceImpact() {
 
             <p className="mt-8 text-xs leading-7 text-[#8A948A]">
               Indicative savings and ROI figures
-              extracted from Terra Ecopreneurs'
+              extracted from Terra Eco'
               solution portfolio. These values are
               not guarantees and should not be
               interpreted as universally achievable
