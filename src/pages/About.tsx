@@ -25,9 +25,9 @@ export function AboutPage() {
     <main>
       {/* <AboutHero /> */}
       <AboutTerra />
+      <AboutPurpose />
       <SolarEnergyVideo />
       <WhoWeServe />
-      <AboutPurpose />
       <WhyPartnerTerra />
       {/* <Visionmission /> */}
       {/* <IdentitySection /> */}

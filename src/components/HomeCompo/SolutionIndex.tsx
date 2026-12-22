@@ -1184,6 +1184,7 @@ export function SolutionIndex() {
                   <p className="mb-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-lime-300 sm:text-xs">
                     <span className="h-px w-10 bg-lime-300" />
                     SECTORS WE EMPOWER
+                     <span className="h-px w-10 bg-lime-300" />
                   </p>
                   <h2 className="font-display text-[clamp(1.8rem,4vw,3.2rem)] leading-[1.08] tracking-[-0.035em] text-white">
                     Engineered for High-Precision{" "}
@@ -1196,15 +1197,7 @@ export function SolutionIndex() {
                     Select your industry to see how we solve sector-specific
                     energy and compliance challenges.
                   </p>
-                  <Link
-                    to="/industries"
-                    className="group mt-6 inline-flex items-center gap-3 rounded-full border border-lime-300/80 py-1 pl-4 pr-1 text-xs font-semibold text-white transition-colors hover:bg-lime-300/10 sm:text-sm"
-                  >
-                    Explore all industries
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-lime-300 text-forest-900 transition-transform duration-300 group-hover:translate-x-0.5">
-                      <ArrowRight size={16} />
-                    </span>
-                  </Link>
+                 
                 </Reveal>
               </div>
             </div>

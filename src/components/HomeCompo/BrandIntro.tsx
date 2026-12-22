@@ -45,6 +45,12 @@
 // /* HELPERS                                                                    */
 // /* -------------------------------------------------------------------------- */
 
+// /*
+//   FIX: descenders (g, p, y) were clipped because this wrapper is overflow-hidden
+//   (needed for the slide-up reveal) and the line box is only ~1.08em tall.
+//   pb-[0.2em] extends the clipping box below the text, and -mb-[0.2em] pulls the
+//   next line back up so the visual line spacing doesn't change.
+// */
 // function Line({
 //   children,
 //   className = "",
@@ -53,7 +59,7 @@
 //   className?: string;
 // }) {
 //   return (
-//     <span className={`block overflow-hidden ${className}`}>
+//     <span className={`block overflow-hidden pb-[0.2em] -mb-[0.2em] ${className}`}>
 //       <span className="line-inner block will-change-transform">
 //         {children}
 //       </span>
@@ -149,7 +155,8 @@
 
 //           heroTl
 //             .from(q(".hero-line .line-inner"), {
-//               yPercent: 115,
+//               // FIX: wrapper is taller now, so start further down to stay hidden
+//               yPercent: 135,
 //               rotate: 3,
 //               duration: 1.3,
 //               stagger: 0.12,
@@ -575,7 +582,7 @@
 
 //               <h1
 //                 aria-label="We are a team of engineers, energy specialists, and sustainability strategists committed to decarbonizing Indian industry through measurable ROI."
-//                 className="mt-7 font-heading text-[clamp(1.35rem,2.4vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-0.055em] text-charcoal sm:text-[clamp(1.65rem,2.4vw,2.9rem)]"
+//                 className="mt-7 font-heading text-[clamp(1.35rem,2.4vw,2.9rem)] font-extrabold leading-[1.12] tracking-[-0.055em] text-charcoal sm:text-[clamp(1.65rem,2.4vw,2.9rem)]"
 //               >
 //                 <span aria-hidden="true">
 //                   <Line className="hero-line">
@@ -923,15 +930,12 @@
 
 
 
-
-
 import { useLayoutEffect, useRef } from "react";
 import {
   ArrowUpRight,
   Handshake,
   Leaf,
   Building2,
-  Globe2,
   Sun,
 } from "lucide-react";
 import gsap from "gsap";
@@ -944,9 +948,6 @@ gsap.registerPlugin(ScrollTrigger);
 /* -------------------------------------------------------------------------- */
 
 const images = {
-  aerial:
-    "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2400&q=90",
-
   landscape:
     "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=2400&q=90",
 
@@ -958,7 +959,6 @@ const images = {
 };
 
 const ARCH_VIDEO = "https://pixabay.com/videos/download/x-228847_medium.mp4";
-const GROW_VIDEO = "https://www.pexels.com/download/video/28443568/";
 
 const HERO_TAGS = [
   { label: "Industry", icon: Building2 },
@@ -972,10 +972,8 @@ const HERO_TAGS = [
 /* -------------------------------------------------------------------------- */
 
 /*
-  FIX: descenders (g, p, y) were clipped because this wrapper is overflow-hidden
-  (needed for the slide-up reveal) and the line box is only ~1.08em tall.
-  pb-[0.2em] extends the clipping box below the text, and -mb-[0.2em] pulls the
-  next line back up so the visual line spacing doesn't change.
+  pb-[0.2em] keeps descenders (g, p, y) from being clipped by overflow-hidden,
+  and -mb-[0.2em] keeps the visual line spacing unchanged.
 */
 function Line({
   children,
@@ -1038,7 +1036,6 @@ function SpinBadge() {
 export function BrandIntro() {
   const root = useRef<HTMLElement>(null);
   const archVideoRef = useRef<HTMLVideoElement>(null);
-  const growVideoRef = useRef<HTMLVideoElement>(null);
 
   useLayoutEffect(() => {
     const element = root.current;
@@ -1049,402 +1046,216 @@ export function BrandIntro() {
       const mm = gsap.matchMedia();
       const q = gsap.utils.selector(element);
 
-      /* ---------- MOTION PREFERENCE ---------- */
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
 
-      mm.add(
-        "(prefers-reduced-motion: no-preference)",
-        () => {
-          const isDesktop = window.matchMedia(
-            "(min-width: 1024px)"
-          ).matches;
+        const cleanups: Array<() => void> = [];
 
-          const cleanups: Array<() => void> = [];
+        /* ---------- SCROLL PROGRESS ---------- */
 
-          /* ---------- SCROLL PROGRESS ---------- */
+        gsap.to(q(".scroll-progress"), {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: element,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.3,
+          },
+        });
 
-          gsap.to(q(".scroll-progress"), {
-            scaleX: 1,
+        /* ---------- HERO ENTRANCE ---------- */
+
+        const heroTl = gsap.timeline({
+          defaults: { ease: "power4.out" },
+        });
+
+        heroTl
+          .from(q(".hero-line .line-inner"), {
+            yPercent: 135,
+            rotate: 3,
+            duration: 1.3,
+            stagger: 0.12,
+          })
+          .from(
+            q(".hero-fade"),
+            {
+              y: 24,
+              opacity: 0,
+              duration: 1,
+              stagger: 0.08,
+              ease: "power3.out",
+            },
+            0.7
+          )
+          .from(
+            q(".hero-shape"),
+            {
+              clipPath: "inset(100% 0% 0% 0%)",
+              duration: 1.5,
+              stagger: 0.14,
+              ease: "power4.inOut",
+              clearProps: "clipPath",
+            },
+            0.5
+          )
+          .from(
+            q(".hero-shape-img"),
+            {
+              scale: 1.2,
+              duration: 1.8,
+              stagger: 0.14,
+              ease: "power3.out",
+            },
+            0.5
+          )
+          .from(
+            q(".hero-pop"),
+            {
+              scale: 0,
+              opacity: 0,
+              duration: 0.9,
+              stagger: 0.12,
+              ease: "back.out(1.7)",
+            },
+            1.4
+          )
+          .from(
+            q(".hero-ring"),
+            {
+              scale: 0.7,
+              opacity: 0,
+              duration: 1.6,
+              ease: "power3.out",
+            },
+            0.4
+          );
+
+        /* ---------- IMAGE PARALLAX ---------- */
+
+        q(".hero-shape-img").forEach((media, i) => {
+          gsap.to(media, {
+            yPercent: i % 2 === 0 ? -5 : 5,
             ease: "none",
             scrollTrigger: {
-              trigger: element,
-              start: "top top",
-              end: "bottom bottom",
-              scrub: 0.3,
+              trigger: q(".hero-gallery")[0],
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1,
             },
           });
+        });
 
-          /* ---------- HERO ENTRANCE ---------- */
+        /* ---------- AMBIENT ANIMATIONS ---------- */
 
-          const heroTl = gsap.timeline({
-            defaults: { ease: "power4.out" },
-          });
+        gsap.to(q(".spin-badge"), {
+          rotate: 360,
+          duration: 20,
+          ease: "none",
+          repeat: -1,
+          transformOrigin: "50% 50%",
+        });
 
-          heroTl
-            .from(q(".hero-line .line-inner"), {
-              // FIX: wrapper is taller now, so start further down to stay hidden
-              yPercent: 135,
-              rotate: 3,
-              duration: 1.3,
-              stagger: 0.12,
-            })
-            .from(
-              q(".hero-fade"),
-              {
-                y: 24,
-                opacity: 0,
-                duration: 1,
-                stagger: 0.08,
-                ease: "power3.out",
-              },
-              0.7
-            )
-            .from(
-              q(".hero-shape"),
-              {
-                clipPath: "inset(100% 0% 0% 0%)",
-                duration: 1.5,
-                stagger: 0.14,
-                ease: "power4.inOut",
-                clearProps: "clipPath",
-              },
-              0.5
-            )
-            .from(
-              q(".hero-shape-img"),
-              {
-                scale: 1.2,
-                duration: 1.8,
-                stagger: 0.14,
-                ease: "power3.out",
-              },
-              0.5
-            )
-            .from(
-              q(".hero-pop"),
-              {
-                scale: 0,
-                opacity: 0,
-                duration: 0.9,
-                stagger: 0.12,
-                ease: "back.out(1.7)",
-              },
-              1.4
-            )
-            .from(
-              q(".hero-ring"),
-              {
-                scale: 0.7,
-                opacity: 0,
-                duration: 1.6,
-                ease: "power3.out",
-              },
-              0.4
-            );
+        gsap.to(q(".hero-ring"), {
+          rotate: 360,
+          duration: 90,
+          ease: "none",
+          repeat: -1,
+          transformOrigin: "50% 50%",
+        });
 
-          /* ---------- IMAGE PARALLAX ---------- */
+        gsap.to(q(".organic-float"), {
+          y: -16,
+          rotation: 8,
+          duration: 4,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+          stagger: 0.7,
+        });
 
-          q(".hero-shape-img").forEach((media, i) => {
-            gsap.to(media, {
-              yPercent: i % 2 === 0 ? -5 : 5,
-              ease: "none",
-              scrollTrigger: {
-                trigger: q(".hero-gallery")[0],
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1,
-              },
-            });
-          });
+        /* ---------- MOUSE DEPTH ---------- */
 
-          /* ---------- AMBIENT ANIMATIONS ---------- */
+        if (isDesktop && window.matchMedia("(hover: hover)").matches) {
+          const heroRoot = q(".hero-root")[0] as HTMLElement | undefined;
 
-          gsap.to(q(".spin-badge"), {
-            rotate: 360,
-            duration: 20,
-            ease: "none",
-            repeat: -1,
-            transformOrigin: "50% 50%",
-          });
+          const depthEls = q(".depth") as HTMLElement[];
 
-          gsap.to(q(".hero-ring"), {
-            rotate: 360,
-            duration: 90,
-            ease: "none",
-            repeat: -1,
-            transformOrigin: "50% 50%",
-          });
+          if (heroRoot && depthEls.length) {
+            const movers = depthEls.map((el) => ({
+              depth: parseFloat(el.dataset.depth || "0"),
+              x: gsap.quickTo(el, "x", { duration: 1, ease: "power3.out" }),
+              y: gsap.quickTo(el, "y", { duration: 1, ease: "power3.out" }),
+            }));
 
-          gsap.to(q(".organic-float"), {
-            y: -16,
-            rotation: 8,
-            duration: 4,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-            stagger: 0.7,
-          });
+            const onMove = (e: PointerEvent) => {
+              const r = heroRoot.getBoundingClientRect();
 
-          /* ---------- MOUSE DEPTH ---------- */
+              const nx = (e.clientX - r.left) / r.width - 0.5;
+              const ny = (e.clientY - r.top) / r.height - 0.5;
 
-          if (
-            isDesktop &&
-            window.matchMedia("(hover: hover)").matches
-          ) {
-            const heroRoot = q(".hero-root")[0] as
-              | HTMLElement
-              | undefined;
-
-            const depthEls = q(".depth") as HTMLElement[];
-
-            if (heroRoot && depthEls.length) {
-              const movers = depthEls.map((el) => ({
-                depth: parseFloat(el.dataset.depth || "0"),
-                x: gsap.quickTo(el, "x", {
-                  duration: 1,
-                  ease: "power3.out",
-                }),
-                y: gsap.quickTo(el, "y", {
-                  duration: 1,
-                  ease: "power3.out",
-                }),
-              }));
-
-              const onMove = (e: PointerEvent) => {
-                const r = heroRoot.getBoundingClientRect();
-
-                const nx = (e.clientX - r.left) / r.width - 0.5;
-                const ny = (e.clientY - r.top) / r.height - 0.5;
-
-                movers.forEach((m) => {
-                  m.x(-nx * m.depth * 60);
-                  m.y(-ny * m.depth * 60);
-                });
-              };
-
-              const onLeave = () => {
-                movers.forEach((m) => {
-                  m.x(0);
-                  m.y(0);
-                });
-              };
-
-              heroRoot.addEventListener("pointermove", onMove);
-              heroRoot.addEventListener("pointerleave", onLeave);
-
-              cleanups.push(() => {
-                heroRoot.removeEventListener("pointermove", onMove);
-                heroRoot.removeEventListener("pointerleave", onLeave);
+              movers.forEach((m) => {
+                m.x(-nx * m.depth * 60);
+                m.y(-ny * m.depth * 60);
               });
-            }
-          }
-
-          /* ---------- ARCH VIDEO PLAYBACK ---------- */
-
-          const archVideo = archVideoRef.current;
-
-          if (archVideo) {
-            archVideo.muted = true;
-            archVideo.defaultMuted = true;
-            archVideo.playsInline = true;
-
-            const playArchVideo = () => {
-              if (document.visibilityState !== "visible") return;
-
-              if (archVideo.paused && archVideo.readyState >= 2) {
-                void archVideo.play().catch((error: unknown) => {
-                  console.warn("Arch video playback:", error);
-                });
-              }
             };
 
-            archVideo.addEventListener("loadeddata", playArchVideo);
-            archVideo.addEventListener("canplay", playArchVideo);
+            const onLeave = () => {
+              movers.forEach((m) => {
+                m.x(0);
+                m.y(0);
+              });
+            };
 
-            document.addEventListener(
-              "visibilitychange",
-              playArchVideo
-            );
-
-            if (archVideo.readyState >= 2) {
-              playArchVideo();
-            }
+            heroRoot.addEventListener("pointermove", onMove);
+            heroRoot.addEventListener("pointerleave", onLeave);
 
             cleanups.push(() => {
-              archVideo.removeEventListener("loadeddata", playArchVideo);
-              archVideo.removeEventListener("canplay", playArchVideo);
-
-              document.removeEventListener(
-                "visibilitychange",
-                playArchVideo
-              );
-
-              archVideo.pause();
+              heroRoot.removeEventListener("pointermove", onMove);
+              heroRoot.removeEventListener("pointerleave", onLeave);
             });
           }
-
-          /* ---------- GROW PINNED ANIMATION ---------- */
-
-          const growPin = q(".grow-pin")[0];
-          const growFrame = q(".grow-frame")[0];
-          const growImg = q(".grow-img")[0];
-
-          const growVideo = growVideoRef.current;
-
-          if (growPin && growFrame && growImg) {
-            let videoPlayAttempted = false;
-
-            const tl = gsap.timeline({
-              scrollTrigger: {
-                trigger: growPin,
-                start: "top top",
-                end: isDesktop ? "+=140%" : "+=90%",
-                pin: true,
-                scrub: 1,
-                anticipatePin: 1,
-
-                onUpdate: (self) => {
-                  if (!growVideo) return;
-
-                  if (
-                    self.progress >= 0.84 &&
-                    !videoPlayAttempted
-                  ) {
-                    videoPlayAttempted = true;
-
-                    void growVideo.play().catch((error: unknown) => {
-                      if (
-                        error instanceof DOMException &&
-                        error.name === "AbortError"
-                      ) {
-                        return;
-                      }
-
-                      console.warn("Growth video playback:", error);
-                    });
-                  } else if (
-                    self.progress < 0.8 &&
-                    videoPlayAttempted
-                  ) {
-                    growVideo.pause();
-                    videoPlayAttempted = false;
-                  }
-                },
-              },
-            });
-
-            tl.fromTo(
-              growFrame,
-              {
-                clipPath: "inset(22% 34% 22% 34% round 999px)",
-              },
-              {
-                clipPath: "inset(0% 0% 0% 0% round 0px)",
-                ease: "none",
-                duration: 0.66,
-              },
-              0
-            )
-              .fromTo(
-                growImg,
-                { scale: 1.4 },
-                { scale: 1, ease: "none", duration: 0.66 },
-                0
-              )
-              .fromTo(
-                q(".grow-word-l"),
-                { xPercent: 0 },
-                { xPercent: -38, ease: "none", duration: 0.66 },
-                0
-              )
-              .fromTo(
-                q(".grow-word-r"),
-                { xPercent: 0 },
-                { xPercent: 38, ease: "none", duration: 0.66 },
-                0
-              )
-              .to(
-                q(".grow-word-l, .grow-word-r, .grow-annotation"),
-                {
-                  autoAlpha: 0,
-                  ease: "none",
-                  duration: 0.2,
-                },
-                0.8
-              )
-              .to(
-                growFrame,
-                {
-                  autoAlpha: 0,
-                  ease: "none",
-                  duration: 0.2,
-                },
-                0.8
-              )
-              .fromTo(
-                growVideo ?? [],
-                { autoAlpha: 0 },
-                {
-                  autoAlpha: 1,
-                  ease: "none",
-                  duration: 0.2,
-                },
-                0.8
-              )
-              .fromTo(
-                q(".grow-caption"),
-                {
-                  y: 50,
-                  opacity: 0,
-                },
-                {
-                  y: 0,
-                  opacity: 1,
-                  ease: "power3.out",
-                  duration: 0.45,
-                },
-                0.6
-              );
-
-            if (growVideo) {
-              cleanups.push(() => growVideo.pause());
-            }
-          }
-
-          return () => {
-            cleanups.forEach((fn) => fn());
-          };
         }
-      );
 
-      /* ---------- REDUCED MOTION ---------- */
+        /* ---------- ARCH VIDEO PLAYBACK ---------- */
 
-      mm.add(
-        "(prefers-reduced-motion: reduce)",
-        () => {
-          const growFrame = q(".grow-frame")[0];
-          const growVideo = growVideoRef.current;
+        const archVideo = archVideoRef.current;
 
-          if (growFrame) {
-            gsap.set(growFrame, { autoAlpha: 0 });
-          }
+        if (archVideo) {
+          archVideo.muted = true;
+          archVideo.defaultMuted = true;
+          archVideo.playsInline = true;
 
-          gsap.set(q(".grow-word-l"), { autoAlpha: 0 });
-          gsap.set(q(".grow-word-r"), { autoAlpha: 0 });
-          gsap.set(q(".grow-annotation"), { autoAlpha: 0 });
+          const playArchVideo = () => {
+            if (document.visibilityState !== "visible") return;
 
-          if (growVideo) {
-            gsap.set(growVideo, { autoAlpha: 1 });
-            growVideo.controls = true;
-          }
-
-          return () => {
-            if (growVideo) {
-              growVideo.pause();
-              growVideo.controls = false;
+            if (archVideo.paused && archVideo.readyState >= 2) {
+              void archVideo.play().catch((error: unknown) => {
+                console.warn("Arch video playback:", error);
+              });
             }
           };
+
+          archVideo.addEventListener("loadeddata", playArchVideo);
+          archVideo.addEventListener("canplay", playArchVideo);
+          document.addEventListener("visibilitychange", playArchVideo);
+
+          if (archVideo.readyState >= 2) {
+            playArchVideo();
+          }
+
+          cleanups.push(() => {
+            archVideo.removeEventListener("loadeddata", playArchVideo);
+            archVideo.removeEventListener("canplay", playArchVideo);
+            document.removeEventListener("visibilitychange", playArchVideo);
+            archVideo.pause();
+          });
         }
-      );
+
+        return () => {
+          cleanups.forEach((fn) => fn());
+        };
+      });
     }, element);
 
     const refresh = () => ScrollTrigger.refresh();
@@ -1469,7 +1280,7 @@ export function BrandIntro() {
       </div>
 
       {/* ================================================================ */}
-      {/* 01 — HERO                                                        */}
+      {/* HERO                                                             */}
       {/* ================================================================ */}
 
       <header className="hero-root relative overflow-hidden px-5 pb-14 pt-24 sm:px-8 sm:pb-20 sm:pt-28 lg:px-14 lg:py-16">
@@ -1502,8 +1313,6 @@ export function BrandIntro() {
                   <Leaf size={19} strokeWidth={1.8} />
                   Engineering a Net-Zero Future
                 </span>
-
-                <span className="hidden h-px w-20 bg-forest-700/45 sm:block" />
               </div>
 
               <h1
@@ -1543,7 +1352,7 @@ export function BrandIntro() {
 
               <div className="hero-fade mt-8 flex flex-wrap items-center gap-x-4 gap-y-6 xl:flex-nowrap">
                 <a
-                  href="#grow"
+                  href="/contact#enquiry"
                   className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-forest-800 py-2 pl-6 pr-2 text-sm font-semibold text-ivory shadow-lg shadow-forest-900/15 transition-all duration-300 hover:-translate-y-0.5 hover:bg-forest-700"
                 >
                   Discover More
@@ -1599,9 +1408,7 @@ export function BrandIntro() {
 
               <div className="pointer-events-none absolute bottom-[12%] left-[8%] h-[55%] w-[40%] rounded-full bg-[#B5F27E]/40 blur-3xl" />
 
-              {/* ======================================================== */}
-              {/* ARCH VIDEO                                                */}
-              {/* ======================================================== */}
+              {/* ARCH VIDEO */}
 
               <div
                 data-depth="0.45"
@@ -1613,7 +1420,6 @@ export function BrandIntro() {
                     ref={archVideoRef}
                     autoPlay
                     muted
-                    defaultMuted
                     loop
                     playsInline
                     preload="auto"
@@ -1732,122 +1538,8 @@ export function BrandIntro() {
         </div>
       </header>
 
-      {/* ================================================================ */}
-      {/* 02 — GROW                                                        */}
-      {/* ================================================================ */}
-
-      <div
-        id="grow"
-        className="grow-pin relative h-[100svh] min-h-[620px] overflow-hidden bg-forest-900"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(33,82,52,0.9)_0%,#09271c_42%,#041711_100%)]"
-        />
-
-        <video
-          ref={growVideoRef}
-          className="grow-video absolute inset-0 z-0 h-full w-full object-cover opacity-0"
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster={images.aerial}
-          aria-label="Clean energy infrastructure supporting a sustainable industrial future"
-        >
-          <source src={GROW_VIDEO} type="video/mp4" />
-        </video>
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[5]"
-          style={{
-            background:
-              "linear-gradient(to top, rgba(4, 24, 17, 0.82) 0%, rgba(4, 24, 17, 0.12) 48%, rgba(4, 24, 17, 0.22) 100%)",
-          }}
-        />
-
-        {/* SPLIT WORDS */}
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center gap-[1.2vw] px-3"
-        >
-          <div className="grow-annotation absolute left-1/2 top-[19%] flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-full border border-white/20 bg-white/[0.06] px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.28em] text-white/80 backdrop-blur-md sm:text-[10px]">
-            <span className="text-[#B5F27E]">01</span>
-            <span className="h-px w-6 bg-[#B5F27E]/70" />
-            <span>Powered by nature</span>
-          </div>
-
-          <span className="grow-word-l font-display text-[clamp(4.5rem,15.5vw,17rem)] leading-none tracking-[-0.09em] text-[#F5F3EA] drop-shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
-            CLE
-          </span>
-
-          <span className="grow-word-r font-display text-[clamp(4.5rem,15.5vw,17rem)] leading-none tracking-[-0.09em] text-[#F5F3EA] drop-shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
-            AN
-          </span>
-
-          <div className="grow-annotation absolute bottom-[13%] left-1/2 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.25em] text-white/65 sm:text-[10px]">
-            <span className="h-px w-8 bg-[#B5F27E]/80" />
-            Scroll to reveal
-            <ArrowUpRight
-              size={14}
-              className="rotate-45 text-[#B5F27E]"
-            />
-          </div>
-        </div>
-
-        {/* EXPANDING IMAGE */}
-
-        <div className="grow-frame absolute inset-0 z-10 overflow-hidden">
-          <img
-            src={images.aerial}
-            alt="Solar panels under a clear sky"
-            className="grow-img h-full w-full object-cover"
-          />
-
-          <div className="absolute inset-0 bg-[#122B20]/35" />
-
-          <div className="absolute inset-0 bg-gradient-to-t from-[#122B20]/85 via-transparent to-[#122B20]/10" />
-        </div>
-
-        {/* CAPTION */}
-
-        <div className="grow-caption absolute inset-x-0 bottom-0 z-40 flex flex-col gap-8 px-6 pb-10 sm:px-12 sm:pb-16 lg:flex-row lg:items-end lg:justify-between lg:px-20">
-          <div className="max-w-4xl">
-            <p className="mb-5 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#D9E7C9] sm:mb-6">
-              <span className="h-px w-10 bg-[#D9E7C9]" />
-              Engineering for a cleaner future
-            </p>
-
-            <h2 className="font-display text-[clamp(3rem,8vw,9rem)] leading-[0.88] tracking-[-0.075em] text-white">
-              Industry meets
-              <br />
-              <span className="italic text-[#D9E7C9]">
-                clean energy.
-              </span>
-            </h2>
-          </div>
-
-          <div className="flex max-w-[360px] items-center gap-4 rounded-2xl border border-white/15 bg-[#061D16]/40 p-4 text-white/85 shadow-2xl shadow-black/10 backdrop-blur-md sm:p-5">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#B5F27E]/30 bg-[#B5F27E]/10 text-[#D9E7C9]">
-              <Globe2 size={25} strokeWidth={1.2} />
-            </span>
-
-            <div>
-              <p className="mb-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#B5F27E]">
-                Shared progress
-              </p>
-
-              <p className="text-xs leading-5 sm:text-[13px] sm:leading-6">
-                Building resilient, low-carbon industrial ecosystems
-                through renewable energy, smart engineering, and
-                measurable impact.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* Scroll target for the "Discover More" button */}
+      <div id="after-hero" />
     </section>
   );
 }

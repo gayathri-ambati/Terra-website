@@ -2639,7 +2639,7 @@ export function Hero() {
                       <span className="min-w-0 truncate text-[10px] font-semibold uppercase tracking-[0.08em] sm:text-xs md:text-sm">
                         {index === 0 ? (
                           <span style={{ color: GREEN }}>
-                            BENGALURU'S END-TO-END INDUSTRIAL DECARBONIZATION PARTNER
+                            YOUR TRUSTED INDUSTRIAL DECARBONIZATION PARTNER
                           </span>
                         ) : (
                           <>

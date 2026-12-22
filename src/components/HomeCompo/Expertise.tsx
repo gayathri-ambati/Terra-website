@@ -506,6 +506,7 @@ export function Expertise() {
           <p className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-forest-700">
             <span className="h-px w-9 bg-forest-700" />
             OUR SOLUTIONS
+            <span className="h-px w-9 bg-forest-700" />
           </p>
           <span className="font-mono text-[10px] tracking-[0.18em] text-forest-800/55">
             06 EXPERTISE AREAS

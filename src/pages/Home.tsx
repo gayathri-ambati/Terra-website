@@ -418,7 +418,7 @@ export function HomePage() {
       {/* <Journey /> */}
       {/* <SuccessStories /> */}
       <Testimonials />
-      <ClosingCta />
+      {/* <ClosingCta /> */}
     </main>
   );
 }

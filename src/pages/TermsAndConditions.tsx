@@ -36,10 +36,6 @@ export default function TermsAndConditions() {
           <h1 className="mt-3 font-heading text-4xl font-bold leading-tight text-[#0A3B24] sm:text-5xl">
             Terms &amp; Conditions
           </h1>
-          <p className="mt-3 font-body text-sm text-[#3D5145]">
-            Last updated: <span className="font-semibold text-[#10271E]">{lastUpdated}</span>
-          </p>
-          <span className="mt-5 block h-[2px] w-16 bg-[#4A9A2B]" />
         </header>
 
         <article className="mt-10 space-y-8 font-body text-[15px] leading-7 text-[#21372C]">
@@ -123,116 +119,11 @@ export default function TermsAndConditions() {
             </p>
           </section>
 
-          <section>
-            <h2 className="font-heading text-2xl font-bold text-[#0A3B24]">
-              7. Third-Party Links and Services
-            </h2>
-            <p className="mt-3">
-              Our website may contain links to third-party websites or services.
-              We do not control and are not responsible for the content,
-              policies, or practices of those third parties. Your use of
-              third-party services is at your own risk and subject to their
-              terms.
-            </p>
-          </section>
+        
 
           <section>
             <h2 className="font-heading text-2xl font-bold text-[#0A3B24]">
-              8. Disclaimer of Warranties
-            </h2>
-            <p className="mt-3">
-              The Services are provided &quot;as is&quot; and &quot;as
-              available&quot; without warranties of any kind, whether express or
-              implied, including but not limited to warranties of
-              merchantability, fitness for a particular purpose,
-              non-infringement, or uninterrupted availability. We do not
-              guarantee that the Services will be error-free or secure.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-heading text-2xl font-bold text-[#0A3B24]">
-              9. Limitation of Liability
-            </h2>
-            <p className="mt-3">
-              To the maximum extent permitted by law, Terra Eco and its
-              affiliates, directors, employees, and agents shall not be liable
-              for any indirect, incidental, special, consequential, or punitive
-              damages, including loss of profits, data, or goodwill, arising out
-              of or related to your use of the Services, even if advised of the
-              possibility of such damages.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-heading text-2xl font-bold text-[#0A3B24]">
-              10. Indemnification
-            </h2>
-            <p className="mt-3">
-              You agree to indemnify, defend, and hold harmless Terra Eco
-              and its affiliates from any claims, damages, losses, liabilities,
-              and expenses (including reasonable legal fees) arising out of your
-              violation of these Terms or your misuse of the Services.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-heading text-2xl font-bold text-[#0A3B24]">
-              11. Privacy
-            </h2>
-            <p className="mt-3">
-              Your use of the Services is also governed by our{" "}
-              <Link
-                to="/privacy-policy"
-                className="font-semibold text-[#3E8C2F] underline decoration-[#8EBB62] underline-offset-4 hover:text-[#2f6f24]"
-              >
-                Privacy Policy
-              </Link>
-              , which explains how we collect, use, and protect your personal
-              information.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-heading text-2xl font-bold text-[#0A3B24]">
-              12. Changes to These Terms
-            </h2>
-            <p className="mt-3">
-              We may update these Terms from time to time. The &quot;Last
-              updated&quot; date at the top of this page indicates the most
-              recent revision. Your continued use of the Services after any
-              changes constitutes your acceptance of the revised Terms.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-heading text-2xl font-bold text-[#0A3B24]">
-              13. Governing Law &amp; Jurisdiction
-            </h2>
-            <p className="mt-3">
-              These Terms shall be governed by and construed in accordance with
-              the laws of India. Any disputes arising out of or relating to
-              these Terms or the Services shall be subject to the exclusive
-              jurisdiction of the courts located in Coimbatore, Tamil Nadu,
-              India.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-heading text-2xl font-bold text-[#0A3B24]">
-              14. Termination
-            </h2>
-            <p className="mt-3">
-              We reserve the right to suspend or terminate your access to the
-              Services at our sole discretion, without notice, if we believe you
-              have violated these Terms or engaged in conduct harmful to us or
-              others.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-heading text-2xl font-bold text-[#0A3B24]">
-              15. Contact Us
+              7. Contact Us
             </h2>
             <p className="mt-3">
               For questions about these Terms &amp; Conditions, please contact
@@ -272,12 +163,7 @@ export default function TermsAndConditions() {
             </div>
           </section>
 
-          <p className="rounded-xl border border-[#CADDB4] bg-[#EFF6E2] p-4 text-sm text-[#3D5145]">
-            <strong className="text-[#0A3B24]">Note:</strong> This template is
-            provided for informational purposes and does not constitute legal
-            advice. Please consult a qualified legal professional to ensure
-            compliance with the laws applicable to your business.
-          </p>
+         
         </article>
       </div>
     </main>

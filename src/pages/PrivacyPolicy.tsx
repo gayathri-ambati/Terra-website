@@ -37,10 +37,6 @@ export default function PrivacyPolicy() {
           <h1 className="mt-3 font-heading text-4xl font-bold leading-tight text-[#0A3B24] sm:text-5xl">
             Privacy Policy
           </h1>
-          <p className="mt-3 font-body text-sm text-[#3D5145]">
-            Last updated: <span className="font-semibold text-[#10271E]">{lastUpdated}</span>
-          </p>
-          <span className="mt-5 block h-[2px] w-16 bg-[#4A9A2B]" />
         </header>
 
         <article className="mt-10 space-y-8 font-body text-[15px] leading-7 text-[#21372C]">
@@ -153,91 +149,10 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
+         
           <section>
             <h2 className="font-heading text-2xl font-bold text-[#0A3B24]">
-              7. Data Retention
-            </h2>
-            <p className="mt-3">
-              We retain your personal information only for as long as necessary
-              to fulfill the purposes outlined in this policy, comply with legal
-              obligations, resolve disputes, and enforce our agreements. When
-              data is no longer needed, we securely delete or anonymize it.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-heading text-2xl font-bold text-[#0A3B24]">
-              8. Data Security
-            </h2>
-            <p className="mt-3">
-              We implement reasonable technical and organizational measures to
-              protect your personal information against unauthorized access,
-              alteration, disclosure, or destruction. However, no method of
-              transmission over the internet or electronic storage is 100%
-              secure, and we cannot guarantee absolute security.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-heading text-2xl font-bold text-[#0A3B24]">
-              9. Your Rights
-            </h2>
-            <p className="mt-3">
-              Depending on your location, you may have the right to:
-            </p>
-            <ul className="mt-3 list-disc space-y-2 pl-6 marker:text-[#4A9A2B]">
-              <li>Access the personal information we hold about you.</li>
-              <li>Request correction of inaccurate information.</li>
-              <li>Request deletion of your personal information.</li>
-              <li>Object to or restrict our processing of your data.</li>
-              <li>Withdraw consent at any time (without affecting prior processing).</li>
-              <li>Request data portability.</li>
-            </ul>
-            <p className="mt-3">
-              To exercise any of these rights, please contact us using the
-              details below.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-heading text-2xl font-bold text-[#0A3B24]">
-              10. Third-Party Links
-            </h2>
-            <p className="mt-3">
-              Our website may contain links to third-party sites. We are not
-              responsible for the privacy practices of those sites, and we
-              encourage you to review their privacy policies before providing
-              any personal information.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-heading text-2xl font-bold text-[#0A3B24]">
-              11. Children&apos;s Privacy
-            </h2>
-            <p className="mt-3">
-              Our services are not directed to individuals under the age of 18.
-              We do not knowingly collect personal information from children. If
-              you believe we have inadvertently collected such information,
-              please contact us, and we will delete it promptly.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-heading text-2xl font-bold text-[#0A3B24]">
-              12. Changes to This Policy
-            </h2>
-            <p className="mt-3">
-              We may update this Privacy Policy from time to time. The
-              &quot;Last updated&quot; date at the top of this page reflects the
-              most recent revision. We encourage you to review this page
-              periodically for any changes.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-heading text-2xl font-bold text-[#0A3B24]">
-              13. Contact Us
+              7. Contact Us
             </h2>
             <p className="mt-3">
               If you have questions or concerns about this Privacy Policy or our
@@ -277,12 +192,7 @@ export default function PrivacyPolicy() {
             </div>
           </section>
 
-          <p className="rounded-xl border border-[#CADDB4] bg-[#EFF6E2] p-4 text-sm text-[#3D5145]">
-            <strong className="text-[#0A3B24]">Note:</strong> This template is
-            provided for informational purposes and does not constitute legal
-            advice. Please consult a qualified legal professional to ensure
-            compliance with the laws applicable to your business.
-          </p>
+        
         </article>
       </div>
     </main>

@@ -53,6 +53,7 @@ export function VisionSection() {
               <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-forest-700 sm:text-xs">
                 <span className="h-px w-10 bg-forest-600/70" />
                 OUR PURPOSE
+                 <span className="h-px w-10 bg-forest-600/70" />
               </p>
             </Reveal>
 

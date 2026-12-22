@@ -51,29 +51,6 @@ export function IndustrySolutions() {
         </div>
 
        
-      
-      {/* INDUSTRY TABS */}
-      <div className="mb-12 border-y border-[#D9DED6] py-5">
-
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 sm:justify-start sm:gap-x-6 lg:gap-x-7">
-
-          {industryTabs.map((tab, index) => (
-            <button
-              key={tab}
-              onClick={() => setActive(index)}
-              className={`whitespace-nowrap rounded-full px-6 py-3 text-sm transition-all duration-300 ${
-                active === index
-                  ? "bg-[#18372A] font-semibold text-white"
-                  : "bg-transparent font-medium text-[#536258] hover:bg-[#E8ECE5] hover:text-[#18372A]"
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
-
-        </div>
-
-      </div>
 
 
         {/* IMAGE LEFT + CONTENT RIGHT */}

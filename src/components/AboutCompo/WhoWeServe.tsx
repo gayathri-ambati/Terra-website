@@ -83,6 +83,7 @@ export default function WhoWeServe() {
               <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#648B36]">
                 Industries We Empower
               </span>
+               <span className="h-[2px] w-10 bg-[#6D9E38]" />
             </div>
 
             <h2 className="max-w-2xl text-5xl font-semibold leading-[1.08] tracking-tight text-[#193D2B] sm:text-6xl lg:text-7xl">
@@ -91,37 +92,10 @@ export default function WhoWeServe() {
             </h2>
           </div>
 
-          <p className="max-w-xl text-base leading-8 text-[#607465] lg:ml-auto lg:text-lg">
-            From Bengaluru’s manufacturing clusters (Peenya, Bommasandra,
-            Bidadi, Dobbaspet, Aerospace SEZ) to industrial hubs across
-            Karnataka and India, our solutions are engineered for
-            high-precision manufacturing and continuous, mission-critical
-            facilities.
-          </p>
+         
         </div>
 
-        {/* Location Strip */}
-        <div className="mt-14 flex flex-wrap items-center gap-x-7 gap-y-4 border-y border-[#D8E3D1] py-6">
-
-          <div className="flex items-center gap-2 text-sm font-bold text-[#234D35]">
-            <MapPin size={17} className="text-[#78A943]" />
-            Industrial Reach
-          </div>
-
-          {locations.map((location) => (
-            <div key={location} className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#83A94F]" />
-              <span className="text-sm font-medium text-[#66796A]">
-                {location}
-              </span>
-            </div>
-          ))}
-
-          <span className="rounded-full bg-[#E3EDD9] px-4 py-2 text-xs font-bold text-[#416C2F]">
-            Karnataka & Across India
-          </span>
-        </div>
-
+       
         {/* Industry Section */}
         <div className="mt-20 grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
 

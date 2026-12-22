@@ -25,6 +25,7 @@ export function SolutionsHero() {
           >
             <span className="h-px w-12 bg-[#B4D5B4]" />
             Terra Eco
+             <span className="h-px w-12 bg-[#B4D5B4]" />
           </motion.p>
 
           <motion.h1
@@ -69,20 +70,17 @@ export function SolutionsHero() {
               />
             </a>
 
-            <a
-              href="/contact"
-              className="inline-flex items-center gap-3 border border-white/30 px-7 py-4 text-sm font-semibold transition hover:bg-white hover:text-[#10251B]"
-            >
-              Discuss Your Project
-            </a>
+                <a
+        href="/contact#enquiry"
+        className="inline-flex items-center gap-3 border border-white/30 px-7 py-4 text-sm font-semibold transition hover:bg-white hover:text-[#10251B]"
+      >
+        Discuss Your Project
+      </a>
           </motion.div>
         </div>
       </div>
 
-      <div className="absolute bottom-8 right-8 hidden items-center gap-3 text-xs uppercase tracking-widest text-white/70 lg:flex">
-        Scroll to explore
-        <ArrowDown size={16} />
-      </div>
+    
     </section>
   );
 }
