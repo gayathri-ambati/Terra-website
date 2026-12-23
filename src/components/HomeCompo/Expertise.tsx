@@ -527,7 +527,7 @@ export function Expertise() {
               Integrated engineering and advisory tailored to your facility’s load profile and sustainability targets.
             </p>
 
-            <Link
+            {/* <Link
               to="/solutions"
               className="group mt-3 inline-flex max-w-full items-center gap-1 rounded-full bg-forest-900 py-1 pl-3 pr-1 text-xs font-semibold text-white shadow-lg shadow-forest-900/15 transition-colors duration-300 hover:bg-forest-700 sm:mt-3"
             >
@@ -537,11 +537,11 @@ export function Expertise() {
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-lime-200 text-forest-900 transition-transform duration-300 group-hover:translate-x-0.5">
                 <ArrowRight size={15} />
               </span>
-            </Link>
+            </Link> */}
           </div>
         </div>
 
-        <div className="mb-1.5 mt-2 flex items-center justify-between gap-4 sm:mb-1.5 sm:mt-2">
+        {/* <div className="mb-1.5 mt-2 flex items-center justify-between gap-4 sm:mb-1.5 sm:mt-2">
           <p className="text-xs leading-5 text-charcoal/65 sm:text-sm">
             Integrated expertise. Thoughtful engineering. Sustainable impact.
           </p>
@@ -555,7 +555,7 @@ export function Expertise() {
               className="transition-transform duration-300 group-hover:translate-x-1"
             />
           </Link>
-        </div>
+        </div> */}
 
         {/* SERVICE GRID */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-x-8 lg:gap-y-5">

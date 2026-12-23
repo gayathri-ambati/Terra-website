@@ -573,7 +573,9 @@ export function ContactPage() {
           <div className="lg:col-span-4">
             <Reveal>
               <p className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-sage-400">
-                <span className="h-px w-8 bg-sage-400" /> FAQ
+                <span className="h-px w-8 bg-sage-400" /> 
+                FAQ
+                <span className="h-px w-8 bg-sage-400" />
               </p>
               <h2 className="font-display text-4xl leading-[1.08] md:text-5xl">
                 Before we get started.

@@ -417,8 +417,8 @@ export function HomePage() {
       <AgricultureStrip />
       {/* <Journey /> */}
       {/* <SuccessStories /> */}
-      <Testimonials />
-      {/* <ClosingCta /> */}
+      {/* <Testimonials /> */}
+      <ClosingCta />
     </main>
   );
 }
