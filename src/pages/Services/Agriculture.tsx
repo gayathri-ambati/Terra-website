@@ -258,15 +258,6 @@ export default function Agriculture() {
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </a>
 
-                <a
-                href="#impact"
-                className="inline-flex items-center gap-2 text-sm font-medium text-white transition-colors duration-300 hover:text-[#B9D39B]"
-                >
-                Discover Our Impact
-
-                <ArrowDown className="h-4 w-4" />
-                </a>
-
             </motion.div>
 
             </motion.div>
@@ -275,7 +266,7 @@ export default function Agriculture() {
 
         </section>
 
-
+        
       {/* INTRODUCTION */}
       <section className="px-6 py-24 sm:px-10 lg:px-20 lg:py-32">
         <div className="mx-auto grid max-w-[1280px] items-center gap-16 lg:grid-cols-2 lg:gap-24">
@@ -468,8 +459,376 @@ export default function Agriculture() {
         </div>
       </section>
 
-      {/* FOUR FOCUS AREAS */}
+        {/* IMPACT APPROACH */}
       <section className="px-6 py-24 sm:px-10 lg:px-20 lg:py-32">
+        <div className="mx-auto max-w-[1280px]">
+
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#78965C]">
+              Our Impact Model
+            </span>
+
+            <h2 className="mt-6 text-4xl font-semibold leading-tight tracking-[-0.04em] text-[#183B2B] sm:text-5xl lg:text-[56px]">
+              Creating impact at
+              <br />
+              <span className="font-serif italic font-normal text-[#78965C]">
+                every stage.
+              </span>
+            </h2>
+          </div>
+
+          <div className="relative mt-20">
+            <div className="absolute left-[25px] top-8 hidden h-px w-[calc(100%-50px)] bg-[#CAD8C4] lg:block" />
+
+            <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+
+              {[
+                {
+                  number: "01",
+                  title: "Empower",
+                  description:
+                    "Strengthening farmers and FPOs through training, knowledge and organizational support.",
+                  icon: Users,
+                },
+                {
+                  number: "02",
+                  title: "Improve",
+                  description:
+                    "Introducing better inputs, scientific practices and quality-focused production.",
+                  icon: TrendingUp,
+                },
+                {
+                  number: "03",
+                  title: "Connect",
+                  description:
+                    "Building partnerships between farmer organizations and commercial market players.",
+                  icon: Handshake,
+                },
+                {
+                  number: "04",
+                  title: "Sustain",
+                  description:
+                    "Creating scalable agricultural models that support long-term environmental and social value.",
+                  icon: Globe2,
+                },
+              ].map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <motion.div
+                    key={item.number}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true }}
+                    variants={fadeUp}
+                    className="relative"
+                  >
+                    <div className="relative z-10 flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[#B9CDAF] bg-[#F7F8F2]">
+                      <Icon className="h-5 w-5 text-[#547B46]" />
+                    </div>
+
+                    <span className="mt-8 block text-xs font-bold tracking-[0.2em] text-[#91A187]">
+                      {item.number}
+                    </span>
+
+                    <h3 className="mt-3 text-2xl font-semibold text-[#183B2B]">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-4 text-sm leading-7 text-[#758276]">
+                      {item.description}
+                    </p>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* WHAT WE DO */}
+      <section className="bg-[#EDF1E8] px-6 py-24 sm:px-10 lg:px-20 lg:py-32">
+        <div className="mx-auto max-w-[1280px]">
+
+          <div className="grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#78965C]">
+                From Field to Market
+              </span>
+
+              <h2 className="mt-6 text-4xl font-semibold leading-tight tracking-[-0.04em] text-[#183B2B] sm:text-5xl lg:text-[58px]">
+                Practical solutions.
+                <br />
+                <span className="font-serif italic font-normal text-[#78965C]">
+                  Meaningful change.
+                </span>
+              </h2>
+            </div>
+
+            <p className="max-w-lg text-base leading-8 text-[#647568]">
+              We work alongside farming communities and FPOs to
+              translate sustainable agricultural practices into
+              measurable improvements across the farming ecosystem.
+            </p>
+          </div>
+
+          <div className="mt-16 grid gap-x-12 gap-y-12 md:grid-cols-2">
+
+            {activities.map((item, index) => {
+              const Icon = item.icon;
+
+              return (
+                <motion.div
+                  key={item.number}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  variants={fadeUp}
+                  className="group flex gap-6 border-b border-[#CDD8CA] pb-10"
+                >
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#183B2B] transition duration-300 group-hover:bg-[#78965C]">
+                    <Icon className="h-6 w-6 text-white" />
+                  </div>
+
+                  <div>
+                    <div className="mb-3 text-xs font-bold tracking-[0.2em] text-[#91A187]">
+                      {item.number}
+                    </div>
+
+                    <h3 className="text-2xl font-semibold text-[#183B2B]">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-4 text-sm leading-7 text-[#647568]">
+                      {item.description}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* FARMER GROUPS */}
+      {/* <section
+        id="impact"
+        className="px-6 py-24 sm:px-10 lg:px-20 lg:py-32"
+      >
+        <div className="mx-auto max-w-[1280px]">
+
+          <div className="flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
+
+            <div>
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#78965C]">
+                People at the Heart of Our Work
+              </span>
+
+              <h2 className="mt-6 max-w-3xl text-4xl font-semibold leading-tight tracking-[-0.04em] text-[#183B2B] sm:text-5xl lg:text-[58px]">
+                Empowering farmers.
+                <br />
+                <span className="font-serif italic font-normal text-[#78965C]">
+                  Transforming livelihoods.
+                </span>
+              </h2>
+            </div>
+
+            <p className="max-w-md text-sm leading-7 text-[#647568]">
+              Through partnerships with Farmer Producer Organizations,
+              we support collective growth, stronger market access
+              and more inclusive rural development.
+            </p>
+          </div>
+
+          <div className="mt-16 grid gap-7 lg:grid-cols-3">
+
+            {farmerGroups.map((group, index) => (
+              <motion.article
+                key={group.name}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.15 }}
+                variants={fadeUp}
+                className="group overflow-hidden border border-[#E1E7DD] bg-white"
+              >
+                <div className="relative h-[260px] overflow-hidden">
+                  <img
+                    src={group.image}
+                    alt={group.name}
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                  />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#102C20]/60 to-transparent" />
+
+                  <span className="absolute bottom-5 left-5 rounded-full bg-[#B9D39B] px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-[#183B2B]">
+                    {group.tag}
+                  </span>
+                </div>
+
+                <div className="p-7">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#78965C]">
+                    {group.location}
+                  </p>
+
+                  <h3 className="mt-4 min-h-[64px] text-xl font-semibold leading-7 text-[#183B2B]">
+                    {group.name}
+                  </h3>
+
+                  <p className="mt-4 min-h-[105px] text-sm leading-7 text-[#758276]">
+                    {group.description}
+                  </p>
+
+                  <div className="mt-7 flex items-center justify-between border-t border-[#E5EAE1] pt-6">
+                    <div>
+                      <span className="text-3xl font-semibold text-[#183B2B]">
+                        {group.count}
+                      </span>
+                      <p className="mt-1 text-[11px] text-[#829082]">
+                        {group.label}
+                      </p>
+                    </div>
+
+                  
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section> */}
+
+      {/* COFFEE AND PEPPER */}
+      {/* <section className="bg-[#102C20] text-white">
+        <div className="grid lg:grid-cols-2">
+
+          <div className="relative min-h-[450px] overflow-hidden lg:min-h-[650px]">
+            <img
+              src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1200&q=90"
+              alt="Coffee beans and coffee cultivation"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#102C20]/70 via-transparent to-transparent" />
+
+            <div className="absolute bottom-9 left-8 sm:left-12">
+              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#C9DDAE]">
+                Coffee & Black Pepper
+              </span>
+              <h3 className="mt-4 text-4xl font-semibold">
+                From the farm
+                <br />
+                to the world.
+              </h3>
+            </div>
+          </div>
+
+          <div className="flex items-center px-7 py-20 sm:px-14 lg:px-16">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+            >
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#B9D39B]">
+                Building Better Value Chains
+              </span>
+
+              <h2 className="mt-7 text-4xl font-semibold leading-tight tracking-[-0.04em] sm:text-5xl">
+                Beyond cultivation.
+                <br />
+                <span className="font-serif italic font-normal text-[#B9D39B]">
+                  Towards value creation.
+                </span>
+              </h2>
+
+              <p className="mt-7 text-base leading-8 text-white/65">
+                Quality is central to building commercially viable
+                agricultural value chains. Terra Ecopreneurs has
+                supported coffee producers in understanding quality
+                parameters and identifying opportunities to improve
+                pre-harvest and post-harvest practices.
+              </p>
+
+              <p className="mt-5 text-base leading-8 text-white/65">
+                Through technical guidance, processing improvements,
+                value addition and buyer connections, farmers can
+                create differentiated produce and access better
+                commercial opportunities.
+              </p>
+
+              <div className="mt-10 grid grid-cols-2 gap-6 border-t border-white/15 pt-8">
+                <div>
+                  <Coffee className="h-7 w-7 text-[#B9D39B]" />
+                  <h4 className="mt-4 text-lg font-semibold">Coffee</h4>
+                  <p className="mt-2 text-xs leading-6 text-white/50">
+                    Quality enhancement and specialty processing.
+                  </p>
+                </div>
+
+                <div>
+                  <Leaf className="h-7 w-7 text-[#B9D39B]" />
+                  <h4 className="mt-4 text-lg font-semibold">Black Pepper</h4>
+                  <p className="mt-2 text-xs leading-6 text-white/50">
+                    Sustainable cultivation and improved market access.
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section> */}
+
+      {/* PARTNERSHIP */}
+      {/* <section className="bg-[#EDF1E8] px-6 py-20 sm:px-10 lg:px-20">
+        <div className="mx-auto max-w-[1280px]">
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+
+            <div>
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#78965C]">
+                Collaborative Ecosystem
+              </span>
+
+              <h2 className="mt-5 text-3xl font-semibold leading-tight text-[#183B2B] sm:text-4xl">
+                Progress happens
+                <br />
+                <span className="font-serif italic font-normal text-[#78965C]">
+                  through partnership.
+                </span>
+              </h2>
+
+              <p className="mt-5 max-w-lg text-sm leading-7 text-[#647568]">
+                We collaborate with farmer organizations, technical
+                institutions, government bodies and commercial partners
+                to build an enabling ecosystem for sustainable agriculture.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {[
+                { name: "Unilever", sub: "Programme Partner" },
+                { name: "FCDO", sub: "Programme Funder" },
+                { name: "Coffee Board", sub: "Technical Support" },
+                { name: "Spices Board", sub: "Technical Support" },
+              ].map((partner) => (
+                <div
+                  key={partner.name}
+                  className="flex min-h-[145px] flex-col items-center justify-center border border-[#D5DFD0] bg-white p-5 text-center transition hover:-translate-y-1 hover:shadow-lg"
+                >
+                  <span className="text-lg font-bold tracking-tight text-[#183B2B]">
+                    {partner.name}
+                  </span>
+                  <span className="mt-3 text-[10px] uppercase tracking-wider text-[#8A9788]">
+                    {partner.sub}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+          </div>
+        </div>
+      </section> */}
+
+       {/* FOUR FOCUS AREAS */}
+      {/* <section className="px-6 py-24 sm:px-10 lg:px-20 lg:py-32">
         <div className="mx-auto max-w-[1280px]">
 
           <motion.div
@@ -583,377 +942,7 @@ export default function Agriculture() {
             </motion.div>
           </div>
         </div>
-      </section>
-
-      {/* WHAT WE DO */}
-      <section className="bg-[#EDF1E8] px-6 py-24 sm:px-10 lg:px-20 lg:py-32">
-        <div className="mx-auto max-w-[1280px]">
-
-          <div className="grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-end">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#78965C]">
-                From Field to Market
-              </span>
-
-              <h2 className="mt-6 text-4xl font-semibold leading-tight tracking-[-0.04em] text-[#183B2B] sm:text-5xl lg:text-[58px]">
-                Practical solutions.
-                <br />
-                <span className="font-serif italic font-normal text-[#78965C]">
-                  Meaningful change.
-                </span>
-              </h2>
-            </div>
-
-            <p className="max-w-lg text-base leading-8 text-[#647568]">
-              We work alongside farming communities and FPOs to
-              translate sustainable agricultural practices into
-              measurable improvements across the farming ecosystem.
-            </p>
-          </div>
-
-          <div className="mt-16 grid gap-x-12 gap-y-12 md:grid-cols-2">
-
-            {activities.map((item, index) => {
-              const Icon = item.icon;
-
-              return (
-                <motion.div
-                  key={item.number}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, amount: 0.2 }}
-                  variants={fadeUp}
-                  className="group flex gap-6 border-b border-[#CDD8CA] pb-10"
-                >
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#183B2B] transition duration-300 group-hover:bg-[#78965C]">
-                    <Icon className="h-6 w-6 text-white" />
-                  </div>
-
-                  <div>
-                    <div className="mb-3 text-xs font-bold tracking-[0.2em] text-[#91A187]">
-                      {item.number}
-                    </div>
-
-                    <h3 className="text-2xl font-semibold text-[#183B2B]">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-4 text-sm leading-7 text-[#647568]">
-                      {item.description}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* FARMER GROUPS */}
-      <section
-        id="impact"
-        className="px-6 py-24 sm:px-10 lg:px-20 lg:py-32"
-      >
-        <div className="mx-auto max-w-[1280px]">
-
-          <div className="flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
-
-            <div>
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#78965C]">
-                People at the Heart of Our Work
-              </span>
-
-              <h2 className="mt-6 max-w-3xl text-4xl font-semibold leading-tight tracking-[-0.04em] text-[#183B2B] sm:text-5xl lg:text-[58px]">
-                Empowering farmers.
-                <br />
-                <span className="font-serif italic font-normal text-[#78965C]">
-                  Transforming livelihoods.
-                </span>
-              </h2>
-            </div>
-
-            <p className="max-w-md text-sm leading-7 text-[#647568]">
-              Through partnerships with Farmer Producer Organizations,
-              we support collective growth, stronger market access
-              and more inclusive rural development.
-            </p>
-          </div>
-
-          <div className="mt-16 grid gap-7 lg:grid-cols-3">
-
-            {farmerGroups.map((group, index) => (
-              <motion.article
-                key={group.name}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.15 }}
-                variants={fadeUp}
-                className="group overflow-hidden border border-[#E1E7DD] bg-white"
-              >
-                <div className="relative h-[260px] overflow-hidden">
-                  <img
-                    src={group.image}
-                    alt={group.name}
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#102C20]/60 to-transparent" />
-
-                  <span className="absolute bottom-5 left-5 rounded-full bg-[#B9D39B] px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-[#183B2B]">
-                    {group.tag}
-                  </span>
-                </div>
-
-                <div className="p-7">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#78965C]">
-                    {group.location}
-                  </p>
-
-                  <h3 className="mt-4 min-h-[64px] text-xl font-semibold leading-7 text-[#183B2B]">
-                    {group.name}
-                  </h3>
-
-                  <p className="mt-4 min-h-[105px] text-sm leading-7 text-[#758276]">
-                    {group.description}
-                  </p>
-
-                  <div className="mt-7 flex items-center justify-between border-t border-[#E5EAE1] pt-6">
-                    <div>
-                      <span className="text-3xl font-semibold text-[#183B2B]">
-                        {group.count}
-                      </span>
-                      <p className="mt-1 text-[11px] text-[#829082]">
-                        {group.label}
-                      </p>
-                    </div>
-
-                  
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* COFFEE AND PEPPER */}
-      <section className="bg-[#102C20] text-white">
-        <div className="grid lg:grid-cols-2">
-
-          <div className="relative min-h-[450px] overflow-hidden lg:min-h-[650px]">
-            <img
-              src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1200&q=90"
-              alt="Coffee beans and coffee cultivation"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#102C20]/70 via-transparent to-transparent" />
-
-            <div className="absolute bottom-9 left-8 sm:left-12">
-              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#C9DDAE]">
-                Coffee & Black Pepper
-              </span>
-              <h3 className="mt-4 text-4xl font-semibold">
-                From the farm
-                <br />
-                to the world.
-              </h3>
-            </div>
-          </div>
-
-          <div className="flex items-center px-7 py-20 sm:px-14 lg:px-16">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeUp}
-            >
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#B9D39B]">
-                Building Better Value Chains
-              </span>
-
-              <h2 className="mt-7 text-4xl font-semibold leading-tight tracking-[-0.04em] sm:text-5xl">
-                Beyond cultivation.
-                <br />
-                <span className="font-serif italic font-normal text-[#B9D39B]">
-                  Towards value creation.
-                </span>
-              </h2>
-
-              <p className="mt-7 text-base leading-8 text-white/65">
-                Quality is central to building commercially viable
-                agricultural value chains. Terra Ecopreneurs has
-                supported coffee producers in understanding quality
-                parameters and identifying opportunities to improve
-                pre-harvest and post-harvest practices.
-              </p>
-
-              <p className="mt-5 text-base leading-8 text-white/65">
-                Through technical guidance, processing improvements,
-                value addition and buyer connections, farmers can
-                create differentiated produce and access better
-                commercial opportunities.
-              </p>
-
-              <div className="mt-10 grid grid-cols-2 gap-6 border-t border-white/15 pt-8">
-                <div>
-                  <Coffee className="h-7 w-7 text-[#B9D39B]" />
-                  <h4 className="mt-4 text-lg font-semibold">Coffee</h4>
-                  <p className="mt-2 text-xs leading-6 text-white/50">
-                    Quality enhancement and specialty processing.
-                  </p>
-                </div>
-
-                <div>
-                  <Leaf className="h-7 w-7 text-[#B9D39B]" />
-                  <h4 className="mt-4 text-lg font-semibold">Black Pepper</h4>
-                  <p className="mt-2 text-xs leading-6 text-white/50">
-                    Sustainable cultivation and improved market access.
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* IMPACT APPROACH */}
-      <section className="px-6 py-24 sm:px-10 lg:px-20 lg:py-32">
-        <div className="mx-auto max-w-[1280px]">
-
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#78965C]">
-              Our Impact Model
-            </span>
-
-            <h2 className="mt-6 text-4xl font-semibold leading-tight tracking-[-0.04em] text-[#183B2B] sm:text-5xl lg:text-[56px]">
-              Creating impact at
-              <br />
-              <span className="font-serif italic font-normal text-[#78965C]">
-                every stage.
-              </span>
-            </h2>
-          </div>
-
-          <div className="relative mt-20">
-            <div className="absolute left-[25px] top-8 hidden h-px w-[calc(100%-50px)] bg-[#CAD8C4] lg:block" />
-
-            <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-
-              {[
-                {
-                  number: "01",
-                  title: "Empower",
-                  description:
-                    "Strengthening farmers and FPOs through training, knowledge and organizational support.",
-                  icon: Users,
-                },
-                {
-                  number: "02",
-                  title: "Improve",
-                  description:
-                    "Introducing better inputs, scientific practices and quality-focused production.",
-                  icon: TrendingUp,
-                },
-                {
-                  number: "03",
-                  title: "Connect",
-                  description:
-                    "Building partnerships between farmer organizations and commercial market players.",
-                  icon: Handshake,
-                },
-                {
-                  number: "04",
-                  title: "Sustain",
-                  description:
-                    "Creating scalable agricultural models that support long-term environmental and social value.",
-                  icon: Globe2,
-                },
-              ].map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <motion.div
-                    key={item.number}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={fadeUp}
-                    className="relative"
-                  >
-                    <div className="relative z-10 flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[#B9CDAF] bg-[#F7F8F2]">
-                      <Icon className="h-5 w-5 text-[#547B46]" />
-                    </div>
-
-                    <span className="mt-8 block text-xs font-bold tracking-[0.2em] text-[#91A187]">
-                      {item.number}
-                    </span>
-
-                    <h3 className="mt-3 text-2xl font-semibold text-[#183B2B]">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-4 text-sm leading-7 text-[#758276]">
-                      {item.description}
-                    </p>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PARTNERSHIP */}
-      <section className="bg-[#EDF1E8] px-6 py-20 sm:px-10 lg:px-20">
-        <div className="mx-auto max-w-[1280px]">
-          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-
-            <div>
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#78965C]">
-                Collaborative Ecosystem
-              </span>
-
-              <h2 className="mt-5 text-3xl font-semibold leading-tight text-[#183B2B] sm:text-4xl">
-                Progress happens
-                <br />
-                <span className="font-serif italic font-normal text-[#78965C]">
-                  through partnership.
-                </span>
-              </h2>
-
-              <p className="mt-5 max-w-lg text-sm leading-7 text-[#647568]">
-                We collaborate with farmer organizations, technical
-                institutions, government bodies and commercial partners
-                to build an enabling ecosystem for sustainable agriculture.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {[
-                { name: "Unilever", sub: "Programme Partner" },
-                { name: "FCDO", sub: "Programme Funder" },
-                { name: "Coffee Board", sub: "Technical Support" },
-                { name: "Spices Board", sub: "Technical Support" },
-              ].map((partner) => (
-                <div
-                  key={partner.name}
-                  className="flex min-h-[145px] flex-col items-center justify-center border border-[#D5DFD0] bg-white p-5 text-center transition hover:-translate-y-1 hover:shadow-lg"
-                >
-                  <span className="text-lg font-bold tracking-tight text-[#183B2B]">
-                    {partner.name}
-                  </span>
-                  <span className="mt-3 text-[10px] uppercase tracking-wider text-[#8A9788]">
-                    {partner.sub}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-     
+      </section> */}
 
     </main>
   );
