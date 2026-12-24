@@ -338,7 +338,7 @@ function Shell() {
           {/* ─────────────────────────────────────────── */}
 
           <Route path="/energy-engineering" element={<EnergyPage />} />
-          <Route path="/agriculture" element={<AgriculturePage />} />
+          {/* <Route path="/agriculture" element={<AgriculturePage />} /> */}
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:slug" element={<CaseStudyPage />} />
           <Route path="/insights" element={<InsightsPage />} />
