@@ -68,42 +68,12 @@
 
 // // Each item carries its real URL (these match the routes in App.tsx)
 // const SOLUTIONS = [
-//   {
-//     path: "/services/renewable-energy",
-//     title: "Renewable Energy",
-//     description: "Solar and wind power systems that cut energy costs and emissions.",
-//     icon: Sun,
-//   },
-//   {
-//     path: "/services/waste-heat-recovery",
-//     title: "Waste Heat Recovery",
-//     description: "Capture and reuse process heat that would otherwise be lost.",
-//     icon: Flame,
-//   },
-//   {
-//     path: "/services/industrial-heat-pumps",
-//     title: "Industrial Heat Pumps",
-//     description: "Efficient electric heating and cooling for industrial processes.",
-//     icon: Thermometer,
-//   },
-//   {
-//     path: "/services/hvac-optimization",
-//     title: "HVAC Optimization",
-//     description: "Lower HVAC energy use without compromising comfort.",
-//     icon: Wind,
-//   },
-//   {
-//     path: "/services/smart-digital",
-//     title: "Digital & AI",
-//     description: "Monitoring, automation and AI to find and fix energy waste.",
-//     icon: Cpu,
-//   },
-//   {
-//     path: "/services/esg-consulting",
-//     title: "ESG Consulting",
-//     description: "Reporting, targets and roadmaps for your sustainability goals.",
-//     icon: Globe2,
-//   },
+//   { path: "/services/renewable-energy", title: "Renewable Energy", icon: Sun },
+//   { path: "/services/waste-heat-recovery", title: "Waste Heat Recovery", icon: Flame },
+//   { path: "/services/industrial-heat-pumps", title: "Industrial Heat Pumps", icon: Thermometer },
+//   { path: "/services/hvac-optimization", title: "HVAC Optimization", icon: Wind },
+//   { path: "/services/smart-digital", title: "Digital & AI", icon: Cpu },
+//   { path: "/services/esg-consulting", title: "ESG Consulting", icon: Globe2 },
 // ];
 
 // const GREEN_GRADIENT = "linear-gradient(135deg, #7ED957 0%, #B5F27E 100%)";
@@ -308,7 +278,7 @@
 //   );
 // }
 
-// /* ───────── Desktop "Solutions" dropdown ───────── */
+// /* ───────── Desktop "Solutions" dropdown (headings only) ───────── */
 // function SolutionsDropdown({ icon, label }: { icon: LucideIcon; label: string }) {
 //   const { pathname } = useLocation();
 //   return (
@@ -317,7 +287,7 @@
 //       icon={icon}
 //       label={label}
 //       active={isSolutionsArea(pathname)}
-//       panelClass="w-[min(700px,calc(100vw-2rem))]"
+//       panelClass="w-[min(520px,calc(100vw-2rem))]"
 //     >
 //       <div className="grid grid-cols-2 gap-1">
 //         {SOLUTIONS.map((s) => {
@@ -326,28 +296,18 @@
 //             <Link
 //               key={s.path}
 //               to={s.path}
-//               className="group/item flex items-start gap-3 rounded-2xl p-3 transition hover:bg-[#F1F6EC]"
+//               className="group/item flex items-center gap-3 rounded-2xl p-3 transition hover:bg-[#F1F6EC]"
 //             >
-//               <span className={`mt-0.5 ${iconBubble}`}>
+//               <span className={iconBubble}>
 //                 <SolutionIcon size={16} strokeWidth={2} />
 //               </span>
-//               <span className="min-w-0">
-//                 <span className="block text-base font-semibold text-[#0B1A14] group-hover/item:text-green-700">
-//                   {s.title}
-//                 </span>
-//                 <span className="mt-1 line-clamp-2 block text-sm leading-5 text-black/60">{s.description}</span>
+//               <span className="min-w-0 text-base font-semibold text-[#0B1A14] group-hover/item:text-green-700">
+//                 {s.title}
 //               </span>
 //             </Link>
 //           );
 //         })}
 //       </div>
-//       <Link
-//         to="/solutions"
-//         className="mt-2 flex items-center justify-between rounded-2xl bg-[#06151F] px-5 py-3 text-base font-semibold text-white transition hover:bg-[#0B2A3A]"
-//       >
-//         View all solutions
-//         <ArrowRight size={16} />
-//       </Link>
 //     </DesktopDropdown>
 //   );
 // }
@@ -731,7 +691,6 @@
 
 
 
-
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
@@ -759,6 +718,9 @@ import {
   Wind,
   Cpu,
   Globe2,
+  ClipboardCheck,
+  BatteryCharging,
+  Droplets,
   type LucideIcon,
 } from "lucide-react";
 
@@ -807,6 +769,9 @@ const SOLUTIONS = [
   { path: "/services/hvac-optimization", title: "HVAC Optimization", icon: Wind },
   { path: "/services/smart-digital", title: "Digital & AI", icon: Cpu },
   { path: "/services/esg-consulting", title: "ESG Consulting", icon: Globe2 },
+  { path: "/services/agriculture", title: "Sustainable Farming", icon: ClipboardCheck },
+  // { path: "/services/power-storage", title: "Power Storage", icon: BatteryCharging },
+  // { path: "/services/water-management", title: "Water Management", icon: Droplets },
 ];
 
 const GREEN_GRADIENT = "linear-gradient(135deg, #7ED957 0%, #B5F27E 100%)";
@@ -1020,9 +985,9 @@ function SolutionsDropdown({ icon, label }: { icon: LucideIcon; label: string })
       icon={icon}
       label={label}
       active={isSolutionsArea(pathname)}
-      panelClass="w-[min(520px,calc(100vw-2rem))]"
+      panelClass="w-[min(760px,calc(100vw-2rem))]"
     >
-      <div className="grid grid-cols-2 gap-1">
+      <div className="grid grid-cols-3 gap-1">
         {SOLUTIONS.map((s) => {
           const SolutionIcon = s.icon;
           return (

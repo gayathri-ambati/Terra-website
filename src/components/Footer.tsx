@@ -674,17 +674,17 @@ const COMPANY = [
 const SOCIALS = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/company/terraecopreneurs/",
+    href: "https://www.linkedin.com/posts/terra-ecopreneurs-accelerating-shift-to-ugcPost-7404771550765211650-yFoS/",
     icon: Linkedin,
   },
-  {
-    label: "YouTube",
-    href: "https://www.youtube.com/@TerraEcopreneurs",
-    icon: Youtube,
-  },
+  // {
+  //   label: "YouTube",
+  //   href: "https://www.youtube.com/@TerraEcopreneurs",
+  //   icon: Youtube,
+  // },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/terraecopreneurs/",
+    href: "https://www.instagram.com/reels/DTfkfZ7AFES/",
     icon: Instagram,
   },
   {

@@ -238,7 +238,7 @@ import { HomePage } from '@/pages/Home';
 import { AboutPage } from '@/pages/About';
 import ImpactPage from '@/pages/Impact';
 import { EnergyPage } from '@/pages/EnergyEngineering';
-import { AgriculturePage } from '@/pages/Agriculture';
+import  AgriculturePage  from '@/pages/Services/Agriculture';
 import { ProjectsPage } from '@/pages/Projects';
 import { CaseStudyPage } from '@/pages/CaseStudy';
 import InsightsPage from '@/pages/Insights';
@@ -333,6 +333,8 @@ function Shell() {
           <Route path="/services/hvac-optimization"      element={<HvacOptimizationPage />} />
           <Route path="/services/smart-digital"          element={<SmartDigitalPage />} />
           <Route path="/services/esg-consulting"         element={<EsgConsultingPage />} />
+          <Route path="/services/agriculture"         element={<AgriculturePage />} />
+         
           {/* ─────────────────────────────────────────── */}
 
           <Route path="/energy-engineering" element={<EnergyPage />} />
