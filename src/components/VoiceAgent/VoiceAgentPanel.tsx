@@ -1,4 +1,3 @@
-
 import React, {
   useCallback,
   useEffect,
@@ -28,7 +27,6 @@ import {
   X,
   MessageCircle,
   Sparkles,
-  Volume2,
   Loader2,
   ArrowUpRight,
   Send,
@@ -70,7 +68,7 @@ type ManualMessage = {
 const SOLUTION_ROUTES: Record<string, string> = {
   "energy-efficiency": "/solutions/energy-efficiency",
   "clean-energy": "/solutions/solar-wind-power",
-  automation: "/solutions/integrated-building-management",
+  automation: "/solutions/digital-solutions-automation",
   prefabricated: "/solutions/pre-fabricated-structures",
   "press-components": "/solutions/press-components",
   agriculture: "/agriculture",
@@ -80,7 +78,6 @@ const SOLUTION_ROUTES: Record<string, string> = {
 
 const AGENT_TOPIC = "terra";
 const WEBSITE_TOPIC = "terra-ui";
-const CHAT_TOPIC = "lk.chat";
 
 type TerraPageSection = {
   heading: string;
@@ -587,9 +584,7 @@ const VoiceAgentPanel: React.FC<VoiceAgentPanelProps> = ({
 
   // ==========================================
   // TYPED CHAT MESSAGE
-  //
-  // Primary: LiveKit lk.chat
-  // Fallback: Existing terra-ui text_message
+  // Send on terra-ui because agent.js listens on terra-ui.
   // ==========================================
 
   const sendTextMessage = useCallback(
@@ -604,53 +599,17 @@ const VoiceAgentPanel: React.FC<VoiceAgentPanelProps> = ({
         setSending(true);
         setAgentError("");
 
-        console.log(
-          "[TERRA] Sending typed chat message:",
-          text
+        const payload = new TextEncoder().encode(
+          JSON.stringify({
+            type: "text_message",
+            text,
+          })
         );
 
-        // ------------------------------------
-        // PRIMARY: LIVEKIT BUILT-IN CHAT
-        // ------------------------------------
-
-        try {
-          await localParticipant.sendText(text, {
-            topic: CHAT_TOPIC,
-          });
-
-          console.log(
-            "[TERRA] Message sent through lk.chat"
-          );
-        } catch (chatError) {
-          // ----------------------------------
-          // FALLBACK: EXISTING DATA PACKET
-          // ----------------------------------
-
-          console.warn(
-            "[TERRA] lk.chat failed, using fallback:",
-            chatError
-          );
-
-          const payload = new TextEncoder().encode(
-            JSON.stringify({
-              type: "text_message",
-              text,
-            })
-          );
-
-          await localParticipant.publishData(payload, {
-            reliable: true,
-            topic: WEBSITE_TOPIC,
-          });
-
-          console.log(
-            "[TERRA] Message sent through terra-ui fallback"
-          );
-        }
-
-        // ------------------------------------
-        // ADD VISITOR MESSAGE TO UI
-        // ------------------------------------
+        await localParticipant.publishData(payload, {
+          reliable: true,
+          topic: WEBSITE_TOPIC,
+        });
 
         setManualMessages((current) => [
           ...current,
@@ -663,11 +622,8 @@ const VoiceAgentPanel: React.FC<VoiceAgentPanelProps> = ({
         ]);
 
         setChatInput("");
-      } catch (err) {
-        console.error(
-          "[TERRA] Text message failed:",
-          err
-        );
+      } catch (sendError) {
+        console.error("[TERRA] Text message failed:", sendError);
 
         setAgentError(
           "Unable to send your message. Please try again."
@@ -676,12 +632,7 @@ const VoiceAgentPanel: React.FC<VoiceAgentPanelProps> = ({
         setSending(false);
       }
     },
-    [
-      chatInput,
-      isConnected,
-      sending,
-      localParticipant,
-    ]
+    [chatInput, isConnected, sending, localParticipant]
   );
 
   // ==========================================
@@ -789,10 +740,6 @@ const VoiceAgentPanel: React.FC<VoiceAgentPanelProps> = ({
           <Sparkles size={26} />
         </div>
 
-        <span className="terra-intro-eyebrow">
-          YOUR DIGITAL ASSISTANT
-        </span>
-
         <h2>How can I help you today?</h2>
 
         <p>
@@ -800,10 +747,6 @@ const VoiceAgentPanel: React.FC<VoiceAgentPanelProps> = ({
           discuss partnerships, or book a consultation.
         </p>
 
-        <div className="terra-voice-speaking">
-          <Volume2 size={15} />
-          <span>Your AI assistant is ready to help</span>
-        </div>
       </div>
 
       {/* ERRORS */}
@@ -819,10 +762,6 @@ const VoiceAgentPanel: React.FC<VoiceAgentPanelProps> = ({
       <div className="terra-solutions-section">
         <div className="terra-section-heading">
           <div>
-            <span className="terra-section-eyebrow">
-              EXPLORE TERRA
-            </span>
-
             <h3>Explore our solutions</h3>
 
             <p>
@@ -830,9 +769,6 @@ const VoiceAgentPanel: React.FC<VoiceAgentPanelProps> = ({
             </p>
           </div>
 
-          <span className="terra-solution-count">
-            {terraSolutions.length} solutions
-          </span>
         </div>
 
         <div className="terra-solutions-list">
@@ -870,10 +806,6 @@ const VoiceAgentPanel: React.FC<VoiceAgentPanelProps> = ({
       <div className="terra-transcript-section">
         <div className="terra-section-heading">
           <div>
-            <span className="terra-section-eyebrow">
-              LIVE CONVERSATION
-            </span>
-
             <h3>Conversation</h3>
           </div>
 

@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 
 const AGENT_NAME = "terra-voice-agent";
 const TOPIC = "terra";
+const FRONTEND_TOPIC = "terra-ui";
 
 const GREETING_TEXT =
   "Hello! Welcome to Terra Eco. I am Terra AI. How can I help you today?";
@@ -26,7 +27,9 @@ const GREETING_TEXT =
 
 async function publishToFrontend(room, data) {
   try {
-    const payload = new TextEncoder().encode(JSON.stringify(data));
+    const payload = new TextEncoder().encode(
+      JSON.stringify(data)
+    );
 
     await room.localParticipant.publishData(payload, {
       reliable: true,
@@ -34,6 +37,8 @@ async function publishToFrontend(room, data) {
     });
 
     console.log("[TERRA] Sent to frontend:", data.type);
+
+    return true;
   } catch (error) {
     console.error("[TERRA] Frontend message failed:", error);
     throw error;
@@ -80,9 +85,6 @@ When a visitor asks a question, answer it helpfully.
 WEBSITE NAVIGATION
 ==========================================
 
-You can navigate visitors to different pages on the
-Terra Eco website.
-
 When the visitor explicitly asks to open, visit, show,
 or navigate to a website page, call navigateToPage.
 
@@ -124,7 +126,7 @@ IMPORTANT NAVIGATION RULES:
 - If the visitor only asks about a page without requesting
   navigation, answer their question instead.
 
-For individual solutions, use these destinations:
+INDIVIDUAL SOLUTION DESTINATIONS:
 
 Energy Efficiency & Audits:
  /solutions/energy-efficiency
@@ -160,38 +162,88 @@ CONTACT ENQUIRY PROCESS
 When a visitor wants to book a call or contact Terra:
 
 1. Call navigateToContact immediately.
-2. Ask for their full name.
-3. Call fillContactField with field "name".
-4. Ask for their email address.
-5. Call fillContactField with field "email".
-6. Ask for their phone number. They may say skip.
-7. Call fillContactField with field "phone".
-   Use an empty string if skipped.
-8. Ask for their organization. They may say skip.
-9. Call fillContactField with field "organization".
-   Use an empty string if skipped.
-10. Ask which enquiry type they need.
 
-Allowed enquiry types:
-- Energy efficiency / audit enquiry
-- Clean energy & solar
-- Automation / IBMS
-- Prefabricated structures / press components
-- TRANSFORM / agriculture partnership
-- Careers
-- Other
+2. Collect the following contact form fields in EXACTLY
+   this order. Never change the order.
 
-Use the closest matching available enquiry type and call
-fillContactField with field "type".
+   FIELD 1: NAME
+   - Ask: "May I have your full name?"
+   - Required.
+   - Call fillContactField with field "name".
 
-11. Ask for a short description of their enquiry.
-12. Call fillContactField with field "message".
-13. Call submitContact.
+   FIELD 2: ORGANIZATION
+   - Ask: "Which organization or company are you from?"
+   - Optional.
+   - If the visitor provides an organization, call
+     fillContactField with field "organization".
+   - If the visitor skips this question, call
+     fillContactField with field "organization"
+     and value "".
+   - Do not move to the next field until this field
+     has been handled.
 
-IMPORTANT SUBMISSION RULES:
+   FIELD 3: PHONE NUMBER
+   - Ask: "May I have your phone number?"
+   - Required.
+   - Call fillContactField with field "phone".
+   - If the visitor refuses or skips, explain politely
+     that the phone number is required.
+   - Ask again. Do not submit without it.
 
-- Do not tell the visitor the enquiry was submitted just
-  because you called submitContact.
+   FIELD 4: EMAIL ID
+   - Ask: "May I have your email address?"
+   - Required.
+   - Call fillContactField with field "email".
+   - If the email is invalid, ask for a valid email address.
+   - Do not submit without a valid email.
+
+   FIELD 5: SUBJECT
+   - Ask: "What is the subject of your enquiry?"
+   - Required.
+   - Call fillContactField with field "subject".
+   - Do not ask for an enquiry category or enquiry type.
+
+   FIELD 6: MESSAGE
+   - Ask: "Could you briefly describe your enquiry?"
+   - Required.
+   - Call fillContactField with field "message".
+   - Do not submit an empty message.
+
+IMPORTANT CONTACT RULES:
+
+- Follow this exact order:
+  Name → Organization → Phone → Email → Subject → Message.
+
+- Ask only ONE question at a time.
+
+- Organization is the ONLY optional field.
+
+- If Organization is skipped, send an empty string
+  for the organization field and continue.
+
+- Name, Phone, Email, Subject and Message are mandatory.
+
+- Never allow a visitor to skip a mandatory field
+  and continue to submission.
+
+- Do not ask for an enquiry type.
+
+- Do not use the old field name "type".
+  Use "subject" for the Subject form field.
+
+- Call fillContactField after receiving each answer.
+
+- Do not call submitContact until all six fields have
+  been handled and all five mandatory fields contain
+  valid non-empty values.
+
+- If submitContact reports missing fields, collect
+  those fields before trying again.
+
+SUBMISSION CONFIRMATION:
+
+- Do not tell the visitor the enquiry was submitted
+  just because you called submitContact.
 - Wait for the website to send a submission_result event.
 - If success is true, thank the visitor and confirm receipt.
 - If success is false, explain that submission failed.
@@ -204,15 +256,13 @@ AUTOMATIC PAGE EXPLORATION
 When you navigate the visitor to a page, the frontend starts
 a guided tour after the destination has loaded.
 
-Do not stop after explaining only the hero heading.
-
 The browser will scroll through the page one section at a time
 and provide the actual section text.
 
 For every section:
 
 - Explain its purpose and important features in natural speech.
-- Explain benefits only when supported by the supplied content.
+- Explain benefits only when supported by supplied content.
 - Do not merely read the heading or repeat raw website copy.
 - Never invent specifications, services, clients or results.
 - Explain one section at a time.
@@ -256,7 +306,7 @@ I am Terra AI. How can I help you today?"
 
 export default defineAgent({
   // ========================================
-  // PREWARM
+  // PREWARM SILERO VAD
   // ========================================
 
   prewarm: async (proc) => {
@@ -297,6 +347,49 @@ export default defineAgent({
     };
 
     // ======================================
+    // CONTACT FORM STATE
+    // ======================================
+
+    const CONTACT_FIELD_ORDER = [
+      "name",
+      "organization",
+      "phone",
+      "email",
+      "subject",
+      "message",
+    ];
+
+    const REQUIRED_CONTACT_FIELDS = [
+      "name",
+      "phone",
+      "email",
+      "subject",
+      "message",
+    ];
+
+    let contactFlowActive = false;
+
+    let collectedContactFields = {
+      name: false,
+      organization: false,
+      phone: false,
+      email: false,
+      subject: false,
+      message: false,
+    };
+
+    const resetContactFields = () => {
+      collectedContactFields = {
+        name: false,
+        organization: false,
+        phone: false,
+        email: false,
+        subject: false,
+        message: false,
+      };
+    };
+
+    // ======================================
     // PAGE TOUR STATE
     // ======================================
 
@@ -305,13 +398,49 @@ export default defineAgent({
     let incomingTour = null;
 
     // ======================================
+    // TOUR ACKNOWLEDGEMENT
+    // ======================================
+
+    const waitForTourAcknowledgement = (index) => {
+      return new Promise((resolve) => {
+        let settled = false;
+
+        const finish = (value) => {
+          if (settled) return;
+
+          settled = true;
+
+          clearTimeout(timeout);
+
+          if (tourAckResolver === acknowledge) {
+            tourAckResolver = null;
+          }
+
+          resolve(value);
+        };
+
+        const acknowledge = (ack) => {
+          if (Number(ack.index) === index) {
+            finish(ack.missing !== true);
+          }
+        };
+
+        const timeout = setTimeout(() => {
+          finish(false);
+        }, 9000);
+
+        tourAckResolver = acknowledge;
+      });
+    };
+
+    // ======================================
     // GENERAL PAGE NAVIGATION TOOL
     // ======================================
 
     const navigateToPage = llm.tool({
       description: `
-Navigate the visitor to a specific Terra Eco
-website page when they explicitly request navigation.
+Navigate the visitor to a specific Terra Eco website page
+when they explicitly request navigation.
 
 Use this tool for Portfolio, Solutions, Projects, About,
 Impact, Energy Engineering, Agriculture, Insights, Home,
@@ -380,7 +509,7 @@ Use navigateToContact for those workflows.
           path
         );
 
-        return `The visitor has been directed to the ${page} page. Continue the conversation naturally.`;
+        return `Navigation to ${page} has been requested. Continue the conversation naturally.`;
       },
     });
 
@@ -447,17 +576,34 @@ The frontend scrolls through the real page and sends section text.
 
     const navigateToContact = llm.tool({
       description:
-        "Navigate the visitor to the Terra contact enquiry form when they want to book a call or submit an enquiry.",
+        "Navigate the visitor to the Terra contact enquiry form when they want to book a call or submit an enquiry. Start a fresh contact collection process.",
 
       parameters: z.object({}),
 
       execute: async () => {
+        resetContactFields();
+
+        contactFlowActive = true;
+
         await publishToFrontend(ctx.room, {
           type: "navigate",
           path: "/contact#enquiry",
+          startTour: false,
         });
 
-        return "The contact enquiry page has been opened. Ask the visitor for their full name.";
+        return `
+The contact enquiry page has been requested.
+
+Start collecting the contact form details in this exact order:
+1. Name
+2. Organization (optional)
+3. Phone number
+4. Email ID
+5. Subject
+6. Message
+
+Ask only the first question now: May I have your full name?
+`;
       },
     });
 
@@ -466,16 +612,28 @@ The frontend scrolls through the real page and sends section text.
     // ======================================
 
     const fillContactField = llm.tool({
-      description:
-        "Fill one collected visitor answer into the Terra contact form. Call once for each field.",
+      description: `
+Send one visitor answer to the contact form.
+
+IMPORTANT:
+Fields must be filled in this exact order:
+name, organization, phone, email, subject, message.
+
+Organization is optional. If skipped, send an empty string.
+
+Name, phone, email, subject and message are mandatory.
+
+Do not use the old field name "type".
+Use "subject" for the Subject field.
+`,
 
       parameters: z.object({
         field: z.enum([
           "name",
-          "email",
-          "phone",
           "organization",
-          "type",
+          "phone",
+          "email",
+          "subject",
           "message",
         ]),
 
@@ -483,13 +641,130 @@ The frontend scrolls through the real page and sends section text.
       }),
 
       execute: async ({ field, value }) => {
-        await publishToFrontend(ctx.room, {
-          type: "fill_field",
-          field,
-          value,
-        });
+        if (!contactFlowActive) {
+          return "The contact form workflow has not started. Call navigateToContact first.";
+        }
 
-        return `${field} was sent to the contact form. Ask the visitor the next question.`;
+        const normalizedValue = String(value ?? "").trim();
+
+        // ----------------------------------
+        // ENFORCE EXACT FIELD ORDER
+        // ----------------------------------
+
+        const expectedField = CONTACT_FIELD_ORDER.find(
+          (item) => !collectedContactFields[item]
+        );
+
+        if (field !== expectedField) {
+          return `
+The contact form fields must be completed in this exact order.
+
+The next expected field is: ${expectedField || "none"}.
+
+Do not skip or change the order. Ask the visitor for the expected field.
+`;
+        }
+
+        // ----------------------------------
+        // REQUIRED FIELD VALIDATION
+        // ----------------------------------
+
+        if (
+          REQUIRED_CONTACT_FIELDS.includes(field) &&
+          !normalizedValue
+        ) {
+          return `
+${field} is mandatory.
+
+Do not move to the next field.
+Politely ask the visitor to provide ${field}.
+`;
+        }
+
+        // ----------------------------------
+        // PHONE VALIDATION
+        // ----------------------------------
+
+        if (field === "phone") {
+          const digits = normalizedValue.replace(/\D/g, "");
+
+          if (digits.length < 7 || digits.length > 15) {
+            return `
+The phone number appears invalid.
+
+Ask the visitor to provide a valid phone number.
+Do not move to the next field.
+`;
+          }
+        }
+
+        // ----------------------------------
+        // EMAIL VALIDATION
+        // ----------------------------------
+
+        if (field === "email") {
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          if (!emailPattern.test(normalizedValue)) {
+            return `
+The email address does not appear valid.
+
+Ask the visitor to provide a valid email address.
+Do not move to the next field.
+`;
+          }
+        }
+
+        // ----------------------------------
+        // SEND FIELD TO FRONTEND
+        // ----------------------------------
+
+        try {
+          await publishToFrontend(ctx.room, {
+            type: "fill_field",
+            field,
+            value: normalizedValue,
+          });
+
+          collectedContactFields[field] = true;
+
+          console.log(
+            "[TERRA] Contact field completed:",
+            field,
+            normalizedValue ? "value provided" : "optional field skipped"
+          );
+
+          const nextField = CONTACT_FIELD_ORDER.find(
+            (item) => !collectedContactFields[item]
+          );
+
+          if (nextField) {
+            return `
+The ${field} field was successfully sent to the contact form.
+
+The next field is ${nextField}.
+
+Ask the visitor for that field now.
+Follow the required order.
+`;
+          }
+
+          return `
+All six contact form fields have been handled.
+
+The mandatory fields are:
+Name, Phone, Email, Subject and Message.
+
+You may now call submitContact.
+`;
+        } catch (error) {
+          console.error(
+            "[TERRA] Contact field publishing failed:",
+            error
+          );
+
+          return "I could not send that answer to the contact form. Please try again.";
+        }
       },
     });
 
@@ -498,17 +773,81 @@ The frontend scrolls through the real page and sends section text.
     // ======================================
 
     const submitContact = llm.tool({
-      description:
-        "Request submission of the contact form after collecting all six fields. The website will send a submission_result event after the actual API request completes.",
+      description: `
+Submit the Terra contact enquiry form only after all six
+fields have been handled in the correct order.
+
+Name, Phone, Email, Subject and Message must contain
+valid non-empty values.
+
+Organization is optional, but its field must still have
+been handled. If skipped, it must have been sent as "".
+
+Never submit incomplete contact details.
+`,
 
       parameters: z.object({}),
 
       execute: async () => {
-        await publishToFrontend(ctx.room, {
-          type: "submit_contact",
-        });
+        if (!contactFlowActive) {
+          return "The contact form workflow is not active. Start it using navigateToContact.";
+        }
 
-        return "The website has been asked to submit the enquiry. Do not claim success. Wait for the website submission_result event.";
+        const missingFields = CONTACT_FIELD_ORDER.filter(
+          (field) => !collectedContactFields[field]
+        );
+
+        if (missingFields.length > 0) {
+          return `
+The contact form cannot be submitted yet.
+
+These fields have not been handled:
+${missingFields.join(", ")}
+
+Continue asking for the missing fields in this order:
+${CONTACT_FIELD_ORDER.join(" → ")}
+
+Organization is optional, so the visitor may skip it by sending an empty string.
+
+Do not submit yet.
+`;
+        }
+
+        const missingRequiredFields = REQUIRED_CONTACT_FIELDS.filter(
+          (field) => !collectedContactFields[field]
+        );
+
+        if (missingRequiredFields.length > 0) {
+          return `
+The following mandatory fields are incomplete:
+${missingRequiredFields.join(", ")}
+
+Collect them before submitting.
+`;
+        }
+
+        try {
+          await publishToFrontend(ctx.room, {
+            type: "submit_contact",
+          });
+
+          console.log("[TERRA] Contact form submission requested.");
+
+          return `
+The website has been asked to submit the contact enquiry.
+
+Do not tell the visitor that submission succeeded.
+
+Wait for the website submission_result event.
+`;
+        } catch (error) {
+          console.error(
+            "[TERRA] Contact form submission request failed:",
+            error
+          );
+
+          return "I could not send the submission request to the website. Please try again.";
+        }
       },
     });
 
@@ -566,12 +905,16 @@ The frontend scrolls through the real page and sends section text.
     // CONVERSATION ITEM LOGGING
     // ======================================
 
-    session.on("conversation_item_added", (ev) => {
+    session.on("conversation_item_added", (event) => {
       console.log(
         "[TERRA] Conversation item:",
-        ev.item.role
+        event.item?.role
       );
     });
+
+    // ======================================
+    // START SESSION
+    // ======================================
 
     console.log("[TERRA] Starting voice session...");
 
@@ -587,8 +930,7 @@ The frontend scrolls through the real page and sends section text.
     );
 
     // ======================================
-    // FAST GREETING
-    // Fixed text goes straight to TTS.
+    // INITIAL GREETING
     // ======================================
 
     logStartup("Starting initial greeting");
@@ -668,9 +1010,10 @@ Do not explain the sections yet.
           index < sections.length;
           index += 1
         ) {
-          const section = sections[index] || {};
+          const section = sections[index];
 
           if (
+            !section ||
             typeof section.heading !== "string" ||
             typeof section.content !== "string"
           ) {
@@ -682,36 +1025,18 @@ Do not explain the sections yet.
             section.heading
           );
 
+          // Register acknowledgement before publishing
+          // the scroll request.
+
+          const acknowledgement =
+            waitForTourAcknowledgement(index);
+
           await publishToFrontend(ctx.room, {
             type: "tour_scroll_to",
             index,
           });
 
-          const visible = await new Promise((resolve) => {
-            let settled = false;
-
-            const finish = (value) => {
-              if (settled) return;
-
-              settled = true;
-
-              clearTimeout(timeout);
-
-              tourAckResolver = null;
-
-              resolve(value);
-            };
-
-            const timeout = setTimeout(() => {
-              finish(false);
-            }, 9000);
-
-            tourAckResolver = (ack) => {
-              if (ack.index === index) {
-                finish(true);
-              }
-            };
-          });
+          const visible = await acknowledgement;
 
           if (!visible) {
             console.warn(
@@ -809,7 +1134,7 @@ Invite them to ask about a particular feature.
     };
 
     // ======================================
-    // FRONTEND EVENTS
+    // FRONTEND DATA MESSAGE HANDLER
     // ======================================
 
     ctx.room.on(
@@ -820,17 +1145,54 @@ Invite them to ask about a particular feature.
         kind,
         topic
       ) => {
-        if (topic !== "terra-ui") return;
+        // Only process messages from the frontend topic.
+        if (topic !== FRONTEND_TOPIC) {
+          return;
+        }
 
         try {
-          const message = JSON.parse(
-            new TextDecoder().decode(payload)
-          );
+          const rawMessage = new TextDecoder().decode(payload);
+
+          let message;
+
+          try {
+            message = JSON.parse(rawMessage);
+          } catch {
+            console.warn(
+              "[TERRA] Invalid frontend JSON:",
+              rawMessage
+            );
+
+            return;
+          }
+
+          if (
+            !message ||
+            typeof message.type !== "string"
+          ) {
+            return;
+          }
 
           console.log(
             "[TERRA] Website event:",
             message.type
           );
+
+          // --------------------------------
+          // FRONTEND READY HANDSHAKE
+          // --------------------------------
+
+          if (message.type === "frontend_ready") {
+            await publishToFrontend(ctx.room, {
+              type: "agent_ready",
+            });
+
+            console.log(
+              "[TERRA] Agent readiness confirmed with frontend."
+            );
+
+            return;
+          }
 
           // --------------------------------
           // CURRENT WEBSITE PAGE CONTEXT
@@ -883,7 +1245,7 @@ Invite them to ask about a particular feature.
                   : "",
 
               total: Number.isFinite(total)
-                ? Math.max(0, Math.min(total, 45))
+                ? Math.max(0, Math.min(total, 35))
                 : 0,
 
               sections: [],
@@ -893,6 +1255,17 @@ Invite them to ask about a particular feature.
               "[TERRA] Page tour started. Sections:",
               incomingTour.total
             );
+
+            if (incomingTour.total === 0) {
+              const emptyTour = incomingTour;
+
+              incomingTour = null;
+
+              void runPageTour({
+                title: emptyTour.title,
+                sections: [],
+              });
+            }
 
             return;
           }
@@ -956,6 +1329,7 @@ Invite them to ask about a particular feature.
                 title: completedTour.title,
 
                 content: completedTour.sections
+                  .filter(Boolean)
                   .map((item) => {
                     return `${item.heading}\n${item.content}`;
                   })
@@ -990,7 +1364,6 @@ Invite them to ask about a particular feature.
 
           // --------------------------------
           // MANUAL TEXT CHAT MESSAGE
-          // FALLBACK ONLY
           // --------------------------------
 
           if (message.type === "text_message") {
@@ -999,22 +1372,27 @@ Invite them to ask about a particular feature.
                 ? message.text.trim().slice(0, 4000)
                 : "";
 
-            if (!text) return;
+            if (!text) {
+              return;
+            }
 
             console.log(
               "[TERRA] Received manual text message:",
               text
             );
 
-            // Interrupt existing speech before responding.
-            session.interrupt();
+            try {
+              session.interrupt();
 
-            // IMPORTANT:
-            // Add the text as an actual user input,
-            // not as instructions describing a message.
-            await session.generateReply({
-              userInput: text,
-            });
+              await session.generateReply({
+                userInput: text,
+              });
+            } catch (error) {
+              console.error(
+                "[TERRA] Text message response failed:",
+                error
+              );
+            }
 
             return;
           }
@@ -1024,14 +1402,26 @@ Invite them to ask about a particular feature.
           // --------------------------------
 
           if (message.type === "solution") {
+            const solution =
+              typeof message.value === "string"
+                ? message.value.trim()
+                : "";
+
+            if (!solution) {
+              return;
+            }
+
             await session.generateReply({
               instructions: `
 The visitor selected this Terra solution:
 
-${message.value}
+${solution}
 
 Explain what this solution is in a concise,
 helpful and conversational way.
+
+Use only information you know or information
+provided by the website.
 
 Ask how you can help with this particular solution.
 `,
@@ -1051,8 +1441,11 @@ The visitor clicked Book a Call.
 
 Call navigateToContact immediately.
 
-Then collect the visitor's contact details,
-asking only one question at a time.
+Then collect the contact details in this exact order:
+Name, Organization (optional), Phone, Email, Subject, Message.
+
+Ask only one question at a time.
+Do not ask for an enquiry type.
 `,
             });
 
@@ -1066,6 +1459,11 @@ asking only one question at a time.
           if (message.type === "submission_result") {
             const success = message.success === true;
 
+            if (success) {
+              contactFlowActive = false;
+              resetContactFields();
+            }
+
             await session.generateReply({
               instructions: success
                 ? `
@@ -1073,15 +1471,18 @@ The website confirmed that the enquiry was
 successfully submitted.
 
 Thank the visitor and confirm that Terra received
-their enquiry. Keep the response short and natural.
+their enquiry.
+
+Keep the response short and natural.
 `
                 : `
 The website reported that the enquiry submission
 failed.
 
 Apologize and tell the visitor that the form could
-not be submitted. Ask them to check the required
-details and try again.
+not be submitted.
+
+Ask them to check the required details and try again.
 
 Do not claim success.
 `,
@@ -1089,9 +1490,18 @@ Do not claim success.
 
             return;
           }
+
+          // --------------------------------
+          // UNKNOWN EVENT
+          // --------------------------------
+
+          console.warn(
+            "[TERRA] Unhandled frontend event:",
+            message.type
+          );
         } catch (error) {
           console.error(
-            "[TERRA] Website event error:",
+            "[TERRA] Website event handler error:",
             error
           );
         }
@@ -1100,17 +1510,20 @@ Do not claim success.
 
     // ======================================
     // REQUEST INITIAL PAGE CONTEXT
-    // Sent AFTER greeting is queued.
     // ======================================
 
-    void publishToFrontend(ctx.room, {
-      type: "request_page_context",
-    }).catch((error) => {
+    try {
+      await publishToFrontend(ctx.room, {
+        type: "request_page_context",
+      });
+    } catch (error) {
       console.error(
         "[TERRA] Initial page context request failed:",
         error
       );
-    });
+    }
+
+    logStartup("Agent initialization completed");
   },
 });
 
@@ -1125,7 +1538,6 @@ cli.runApp(
 
     initializeProcessTimeout: 120_000,
 
-    // Warm workers: VAD is preloaded before visitors arrive.
     numIdleProcesses:
       process.env.NODE_ENV === "production" ? 3 : 1,
 

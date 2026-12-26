@@ -1,12 +1,21 @@
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   LiveKitRoom,
   RoomAudioRenderer,
   StartAudio,
+  useConnectionState,
+  useLocalParticipant,
+  useRoomContext,
 } from "@livekit/components-react";
 
+import {
+  ConnectionState,
+  RoomEvent,
+  type Participant,
+} from "livekit-client";
+
 import "@livekit/components-styles";
-import { Mic, X, Sparkles, ArrowRight, Loader2 } from "lucide-react";
+import { Mic, X, ArrowRight, Loader2 } from "lucide-react";
 
 import VoiceAgentPanel from "./VoiceAgentPanel";
 import "./VoiceAgent.css";
@@ -29,6 +38,167 @@ type VoiceTokenResponse = {
 
 // Backend token TTL is 15 minutes; reuse a prefetched token for 8 minutes max.
 const TOKEN_MAX_AGE_MS = 8 * 60 * 1000;
+
+
+/**
+ * Keep the conversation UI hidden until the LiveKit agent has started
+ * its session, registered its data listener, and acknowledged the frontend.
+ */
+function AgentConnectionGate({
+  onClose,
+  onEnd,
+  error,
+}: {
+  onClose: () => void;
+  onEnd: () => void;
+  error: string;
+}) {
+  const room = useRoomContext();
+  const connectionState = useConnectionState();
+  const { localParticipant } = useLocalParticipant();
+
+  const [agentReady, setAgentReady] = useState(false);
+  const [startupError, setStartupError] = useState("");
+  const readyRef = useRef(false);
+
+  useEffect(() => {
+    if (connectionState !== ConnectionState.Connected) return;
+
+    let active = true;
+    let retryTimer: number | undefined;
+    let startupTimer: number | undefined;
+
+    const handleAgentData = (
+      payload: Uint8Array,
+      _participant?: Participant,
+      _kind?: unknown,
+      topic?: string
+    ) => {
+      if (topic !== "terra") return;
+
+      try {
+        const message = JSON.parse(
+          new TextDecoder().decode(payload)
+        );
+
+        if (message.type === "agent_ready") {
+          readyRef.current = true;
+          setAgentReady(true);
+          setStartupError("");
+          console.log("[TERRA] Agent readiness confirmed.");
+        }
+      } catch (readError) {
+        console.error("[TERRA] Readiness message error:", readError);
+      }
+    };
+
+    room.on(RoomEvent.DataReceived, handleAgentData);
+
+    const sendFrontendReady = async () => {
+      if (!active || readyRef.current) return;
+
+      try {
+        const payload = new TextEncoder().encode(
+          JSON.stringify({ type: "frontend_ready" })
+        );
+
+        await localParticipant.publishData(payload, {
+          reliable: true,
+          topic: "terra-ui",
+        });
+      } catch (sendError) {
+        console.warn("[TERRA] Readiness handshake retry:", sendError);
+      }
+    };
+
+    // The agent listener is registered after session.start().
+    // Retry until the agent acknowledges, so the first packet cannot be lost.
+    void sendFrontendReady();
+
+    retryTimer = window.setInterval(() => {
+      if (!readyRef.current) void sendFrontendReady();
+    }, 1000);
+
+    startupTimer = window.setTimeout(() => {
+      if (!readyRef.current && active) {
+        setStartupError(
+          "Terra AI is taking longer than expected to start. Please close this window and try again."
+        );
+      }
+    }, 30000);
+
+    return () => {
+      active = false;
+      room.off(RoomEvent.DataReceived, handleAgentData);
+
+      if (retryTimer !== undefined) {
+        window.clearInterval(retryTimer);
+      }
+
+      if (startupTimer !== undefined) {
+        window.clearTimeout(startupTimer);
+      }
+    };
+  }, [connectionState, room, localParticipant]);
+
+  if (!agentReady) {
+    return (
+      <div className="terra-ai-welcome">
+        <button
+          type="button"
+          className="terra-ai-close"
+          onClick={onClose}
+          aria-label="Close Terra AI"
+        >
+          <X size={20} />
+        </button>
+
+        <div className="terra-ai-avatar">
+          <Mic size={37} strokeWidth={1.8} />
+          <span className="terra-ai-avatar-pulse" />
+        </div>
+
+        <h2>{startupError ? "Terra AI is not ready yet" : "Preparing Terra AI..."}</h2>
+
+        <p>
+          {startupError ||
+            "Connecting the voice assistant and preparing the conversation."}
+        </p>
+
+        {error && (
+          <div className="terra-ai-error" role="alert">
+            {error}
+          </div>
+        )}
+
+        {!startupError && (
+          <Loader2 className="terra-ai-spinner" size={22} />
+        )}
+
+        {startupError && (
+          <button
+            type="button"
+            className="terra-ai-start"
+            onClick={onEnd}
+          >
+            Close assistant
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <StartAudio label="Enable audio" />
+      <VoiceAgentPanel
+        onClose={onClose}
+        onEnd={onEnd}
+        error={error}
+      />
+    </>
+  );
+}
 
 export default function VoiceAgent() {
   const [open, setOpen] = useState(false);
@@ -181,10 +351,10 @@ export default function VoiceAgent() {
               onDisconnected={closeConversation}
               onError={handleLiveKitError}
             >
+              {/* Keep audio rendering mounted while the agent initializes. */}
               <RoomAudioRenderer />
-              <StartAudio label="Enable audio" />
 
-              <VoiceAgentPanel
+              <AgentConnectionGate
                 onClose={closeConversation}
                 onEnd={closeConversation}
                 error={error}
@@ -206,9 +376,7 @@ export default function VoiceAgent() {
                 <span className="terra-ai-avatar-pulse" />
               </div>
 
-              <span className="terra-ai-eyebrow">TERRA INTELLIGENCE</span>
-
-              <h2>How can I help you today?</h2>
+                            <h2>How can I help you today?</h2>
 
               <p>
                 Talk with Terra AI to explore our solutions, understand our
@@ -241,10 +409,6 @@ export default function VoiceAgent() {
                 )}
               </button>
 
-              <span className="terra-ai-privacy">
-                <Sparkles size={12} />
-                Your AI assistant is ready to help
-              </span>
             </div>
           )}
         </div>
